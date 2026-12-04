@@ -355,9 +355,9 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 .tile .ghost { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; }
 /* wordmark (Ziyao 12-04): Robo in a warm orange, Code in the ink colour, Verse keeps the gradient; Robo contrast:
    light #d9480f 3.95:1 on --bg, 4.30:1 on --surface; dark #ff8a4c 8.3:1 on --bg, 7.7:1 on --surface (large text >= 3:1) */
-:root { --wm-robo: #d9480f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo: #ff8a4c; } }
-:root[data-theme="dark"] { --wm-robo: #ff8a4c; }
+:root { --wm-robo: #0f766e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo: #2dd4bf; } }
+:root[data-theme="dark"] { --wm-robo: #2dd4bf; }
 .wm-robo { color: var(--wm-robo); } .wm-code { color: var(--ink); }
 .brand b { font-weight: inherit; } .brand .wm-robo, .brand .wm-code { background: none; -webkit-text-fill-color: currentColor; }
 .mosaic.swap .tile { animation: tilein 0.42s ease both; animation-delay: calc(var(--i, 0) * 35ms); }
@@ -1250,7 +1250,9 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
 }, { rootMargin: "120px 0px", threshold: 0.15 }) : null;
 
 // ------------------------------------------------------------ hero: scene tabs (Overview first), one reused 3x3 grid of 9 videos.
-// Auto-advance: Overview holds two clip loops, every other tab one loop plus the fade; a progress bar runs on the active tab.
+// Auto-advance (Ziyao 12-04 22:50: "每个 asset 动一个来回，就可以自动切到下一个tab了"): all 9 clips start together from rest and
+// the tab advances after exactly one open-and-close loop of playback (time counts only while the clips are playing); a
+// progress bar runs on the active tab.
 // It pauses on hover, off screen and in hidden tabs, never runs with reduced motion, and stops for good on any click on
 // the tabs or the grid.  Swaps crossfade: the outgoing frame is frozen on a canvas over each cell and faded out once the
 // new clip (or its preloaded poster) is there, so the grid is never blank.
@@ -1260,10 +1262,10 @@ Object.entries(SCENES).forEach(([s, rows]) => rows.forEach(([k, l]) => { HOME[k]
 const TABS = [["Overview", OVERVIEW.map(k => [k, HOME[k][1]])], ...Object.entries(SCENES)];
 const TAB = Object.fromEntries(TABS), tabNames = TABS.map(t => t[0]);
 const LOOP = 104 / 24;                                        // every hero clip: 104 frames at 24 fps
-const HOLD = { first: 2 * LOOP + 0.4, other: LOOP + 0.9 };    // seconds on screen per tab
+const HOLD = { first: LOOP + 0.3, other: LOOP + 0.3 };       // one full loop of playback per tab
 const mosaic = document.getElementById("mosaic"), scenesEl = document.getElementById("scenes");
 mosaic.innerHTML = Array.from({ length: 9 }, (_, i) =>
-  `<figure class="tile" style="--i:${i}"><video data-auto muted loop playsinline preload="none" data-off="${(i * 0.48).toFixed(2)}"></video>` +
+  `<figure class="tile" style="--i:${i}"><video data-auto muted loop playsinline preload="none" data-off="0"></video>` +
   `<canvas class="ghost" aria-hidden="true"></canvas><button type="button" class="codebtn">&lt;/&gt;</button><figcaption class="lbl"></figcaption></figure>`).join("");
 const tiles = [...mosaic.querySelectorAll(".tile")];
 let curScene = tabNames[0];
@@ -1320,7 +1322,7 @@ function showScene(name, how) {
   if (auto.on && active) { bar.style.transform = "scaleX(0)"; active.appendChild(bar); }
   keepTabVisible();
 }
-const auto = { on: !reduce && !STATIC, t: 0, last: 0, hover: false, vis: true };
+const auto = { on: !reduce && !STATIC, t: 0, wall: 0, last: 0, hover: false, vis: true };
 function stopAuto() {
   if (!auto.on) return;
   auto.on = false; scenesEl.classList.remove("auto"); bar.remove();
@@ -1331,9 +1333,11 @@ function autoStep(now) {
   auto.last = now;
   if (!auto.hover && auto.vis && !document.hidden) {
     const hold = curScene === tabNames[0] ? HOLD.first : HOLD.other, next = tabNames[(tabNames.indexOf(curScene) + 1) % tabNames.length];
-    auto.t += dt;
+    const playing = tiles.reduce((n, t) => { const v = t.querySelector("video"); return n + (!v.paused && v.readyState >= 3 ? 1 : 0); }, 0);
+    auto.wall += dt;
+    if (playing >= 6 || auto.wall > 3 * LOOP) auto.t += dt;   // count playback time; never stall for good on a slow network
     if (auto.t > hold - 2.2) warm(next);
-    if (auto.t >= hold) { auto.t = 0; showScene(next, "auto"); }
+    if (auto.t >= hold) { auto.t = 0; auto.wall = 0; showScene(next, "auto"); }
     bar.style.transform = `scaleX(${Math.min(1, auto.t / hold).toFixed(4)})`;
   }
   requestAnimationFrame(autoStep);
