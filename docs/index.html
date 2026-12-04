@@ -9,7 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b4ee6'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects">
-<meta property="og:image" content="assets/video/hero/k_wall_oven.jpg">
+<meta property="og:image" content="assets/v2/video/hero/k_wall_oven.jpg">
+<meta name="rcv-page" content="v2">
 <style>
 /* RoboCodeVerse project page v2 (2026-12-04; v1 2026-12-03). Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
    hero with a live media card, big-number stats, sections with a gradient rule, cards with a gradient top edge), with a
@@ -278,10 +279,87 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 
 /* ---------------- v2 additions ---------------- */
 /* hero scene tabs: the authors' Ego2Wrist pattern (chips swap the media), here one 3x3 grid per scene */
-.scenes { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 2px 0; }
+.scenes { position: relative; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 2px 0; }
 .scenes button { font-family: var(--font-display); font-size: 13.5px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink-soft); border-radius: 999px; padding: 4px 11px; cursor: pointer; line-height: 1.3; }
 .scenes button:hover { border-color: var(--acc); }
 .scenes button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.scenes button { position: relative; overflow: hidden; }
+/* item 13: ten category tabs, two rows of five on wider screens (a zero-height break after the fifth), one scrolling row on phones */
+.scenes .row-break { flex-basis: 100%; height: 0; }
+@media (min-width: 641px) { .scenes button { font-size: 13px; padding: 4px 10px; white-space: nowrap; } }
+@media (max-width: 640px) { .scenes .row-break { display: none; } }
+@media (min-width: 941px) { .hero .wrap { grid-template-columns: 1fr 1.04fr; gap: 44px; } }
+@media (min-width: 941px) and (max-width: 1180px) { .hero .wrap { grid-template-columns: 1fr 1.12fr; gap: 36px; } .scenes { gap: 5px; } .scenes button { font-size: 12px; padding: 4px 7px; } }
+.scenes .pbar { position: absolute; left: 9px; right: 9px; bottom: 2px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.75; transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+@media (max-width: 640px) { .scenes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 2px; } .scenes::-webkit-scrollbar { display: none; } .scenes button { flex: none; } }
+/* first-view scaling chart (gen:minichart from page_numbers.py): pooled curve, decades only, names only */
+.minichart { display: block; margin-top: 18px; max-width: 440px; color: inherit; text-decoration: none; border-radius: 12px; }
+.minichart .mini-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-display); font-size: 14px; color: var(--ink); padding: 0 2px 2px 4px; }
+.minichart .mini-h b { font-weight: 700; }
+.minichart .more { font-size: 13px; color: var(--acc); white-space: nowrap; }
+.minichart:hover .more { text-decoration: underline; }
+.minichart { cursor: pointer; }
+/* chart point tooltips (chart_tips.js; Ziyao 12-04 21:50): a box at the point, a ring on the point */
+.chartbox, .minichart { position: relative; }
+svg.chart .ring { fill: none; stroke-width: 2; opacity: 0; transform: scale(0.55); transform-box: fill-box; transform-origin: center; transition: opacity 0.15s ease, transform 0.15s ease; pointer-events: none; }
+svg.chart .pt.ours .ring { stroke: var(--c-ours); }
+svg.chart .pt.art .ring { stroke: var(--c-art); }
+svg.chart .pt.pn .ring { stroke: var(--c-pn); }
+svg.chart .pt.on .ring, svg.chart .pt:focus-visible .ring { opacity: 1; transform: none; }
+svg.chart .pt:focus { outline: none; }
+svg.chart .pt.ref.on line.ref, svg.chart .pt.ref:focus-visible line.ref { stroke: var(--ink-soft); stroke-width: 2.6; }
+.ptip { position: absolute; z-index: 6; width: max-content; padding: 6px 9px; border-radius: 8px; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-size: 12.5px; line-height: 1.35; text-align: left; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+.ptip b, .ptip span { display: block; }
+.ptip b { font-weight: 700; margin-bottom: 1px; }
+@media (max-width: 480px) { .ptip { font-size: 12px; padding: 5px 8px; } }
+@media (prefers-reduced-motion: reduce) { svg.chart .ring { transition: none; } }
+svg.chart.mini .tick { font-size: 11.5px; }
+svg.chart.mini .axt { font-size: 11.5px; fill: var(--muted); }
+svg.chart.mini .lab { font-size: 12px; }
+svg.chart.mini .lab-b { font-size: 12.5px; }
+svg.chart.mini .line { stroke-width: 2.4; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.4, 0, .2, 1) 0.15s; }
+svg.chart.mini .pt, svg.chart.mini .lab { opacity: 0; transition: opacity 0.35s ease; }
+svg.chart.mini .pt.ours { transition-delay: calc(0.2s + var(--i, 0) * 0.42s); }
+svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-delay: 1.5s; }
+.minichart.on svg.chart.mini .line { stroke-dashoffset: 0; }
+.minichart.on svg.chart.mini .pt, .minichart.on svg.chart.mini .lab { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { svg.chart.mini .line, svg.chart.mini .pt, svg.chart.mini .lab { transition: none; } }
+@media (min-width: 941px) { .hero .wrap { padding-block: 46px 48px; } .hero .links { margin-top: 20px; } .authors { margin-top: 20px; } }
+@media (max-width: 940px) { .minichart { max-width: 520px; } }
+@media (max-width: 480px) { .hero .wrap { padding-block: 24px 36px; gap: 26px; } .hero .sub { font-size: 16.5px; margin-top: 10px; } .authors { margin-top: 14px; font-size: 15px; line-height: 1.55; } .affil { margin-top: 6px; font-size: 13px; line-height: 1.5; } .notes { font-size: 13px; } .links { margin-top: 14px; gap: 8px; } .btn { height: 36px; padding: 0 11px; gap: 6px; font-size: 14px; } .btn .tag { font-size: 10px; } .minichart { margin-top: 12px; } .minichart .mini-h { font-size: 13.5px; } }
+/* "Why a simulator": native 100 % stacked bar (gen:gates); neutral = also caught elsewhere, accent = simulator only */
+.gates { margin: 0; display: grid; gap: 10px; max-width: 760px; }
+.gates { --g1: #8a90ab; --g2: var(--acc); }
+:root[data-theme="dark"] .gates { --g1: #5d6385; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gates { --g1: #5d6385; } }
+.gates-t { margin: 0; font-family: var(--font-display); font-size: 16px; color: var(--ink); }
+.gates-t b { font-weight: 700; }
+.gates-leg { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-display); font-size: 13px; color: var(--ink-soft); }
+.gates-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.gates-leg i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.gates-leg i.s1 { background: var(--g1); } .gates-leg i.s2 { background: var(--g2); }
+.gates-rows { display: grid; gap: 10px; }
+.grow { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 12px; }
+.gname { font-family: var(--font-display); font-size: 14px; color: var(--ink); text-align: right; }
+.gbar { display: flex; gap: 2px; height: 26px; }
+.gbar .seg { position: relative; flex: 0 1 0; transition: flex-basis 0.9s cubic-bezier(.3, .7, .2, 1); display: flex; align-items: center; justify-content: flex-end; outline-offset: 2px; cursor: default; min-width: 0; }
+.gbar .seg.s1 { background: var(--g1); border-radius: 4px 0 0 4px; }
+.gbar .seg.s2 { background: var(--g2); border-radius: 0 4px 4px 0; transition-delay: 0.25s; }
+.gbar .seg b { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--surface); padding-right: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gates.in .gbar .seg { flex-basis: var(--w); }
+.gbar .seg:hover, .gbar .seg:focus-visible { filter: brightness(1.08); }
+.gates .sub { margin: 2px 0 0; font-family: var(--font-display); font-size: 13px; color: var(--muted); }
+.gtip { position: fixed; z-index: 30; max-width: 280px; padding: 7px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-size: 12.5px; line-height: 1.35; pointer-events: none; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
+@media (max-width: 520px) { .grow { grid-template-columns: 1fr; gap: 4px; } .gname { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .gbar .seg { transition: none; } }
+.tile .ghost { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; }
+/* wordmark (Ziyao 12-04): Robo in a warm orange, Code in the ink colour, Verse keeps the gradient; Robo contrast:
+   light #d9480f 3.95:1 on --bg, 4.30:1 on --surface; dark #ff8a4c 8.3:1 on --bg, 7.7:1 on --surface (large text >= 3:1) */
+:root { --wm-robo: #d9480f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo: #ff8a4c; } }
+:root[data-theme="dark"] { --wm-robo: #ff8a4c; }
+.wm-robo { color: var(--wm-robo); } .wm-code { color: var(--ink); }
+.brand b { font-weight: inherit; } .brand .wm-robo, .brand .wm-code { background: none; -webkit-text-fill-color: currentColor; }
 .mosaic.swap .tile { animation: tilein 0.42s ease both; animation-delay: calc(var(--i, 0) * 35ms); }
 @keyframes tilein { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 .tile .codebtn { position: absolute; top: 6px; right: 6px; z-index: 2; font-family: var(--font-mono); font-size: 11px; font-weight: 600; line-height: 1; padding: 5px 7px; border-radius: 6px; border: 0; background: rgba(10, 12, 24, 0.72); color: #eef0fa; cursor: pointer; opacity: 0; transform: translateY(-3px); transition: opacity 0.18s, transform 0.18s, background 0.18s; }
@@ -299,6 +377,11 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 .stage video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .stage .chip.bl { font-family: var(--font-mono); font-size: 12px; transition: background 0.2s; }
 .stage .chip.bl.on { background: rgba(74, 79, 224, 0.92); }
+.stage .part { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
+.stage .part.on { opacity: 1; }
+.stage .chip.bl { max-width: calc(100% - 18px); white-space: normal; line-height: 1.35; }
+@media (max-width: 480px) { .stage .chip.bl { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .stage .part { transition: none; } }
 .stage .prompt { font-family: var(--font-display); font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); margin: 12px 2px 0; }
 .stage .prompt span { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc); margin-right: 8px; }
 .editor { contain: size; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1.55fr) auto minmax(0, 1fr); background: #0e1122; color: #d7dbf2; border: 1px solid #23284a; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
@@ -338,14 +421,28 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 @media (max-width: 400px) { .picker .seg button { font-size: 12.5px; padding: 5px 8px; } }
 
 /* robot clips */
-.fgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .fgrid .vcard video, .fgrid .vcard img { aspect-ratio: 1; }
 .fgrid .vcard.wide { grid-column: span 2; }
 .fgrid .vcard.wide video { aspect-ratio: auto; height: 100%; }
 .fgrid .chip.tl { max-width: calc(100% - 18px); white-space: normal; font-weight: 600; }
-.fgrid .chip.bl { font-weight: 500; }
+.fgrid .chip.bl { font-weight: 500; max-width: calc(100% - 18px); white-space: normal; }
 .rgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .rgrid .vcard video { aspect-ratio: 1; }
+@media (max-width: 1000px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Franka detail panels: beside the clip on wide screens (never over it), over the clip's lower part on narrow ones */
+.fitem { position: relative; min-width: 0; }
+.fgrid .info { position: absolute; top: 9px; right: 9px; width: 20px; height: 20px; border-radius: 50%; background: rgba(10, 12, 24, 0.72); color: #eef0fa; font: italic 600 12px/20px Georgia, serif; text-align: center; pointer-events: none; }
+.fgrid .chip.tl { max-width: calc(100% - 46px); }
+.fpanel { position: absolute; top: 0; left: calc(100% + 10px); width: 290px; z-index: 6; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 14px 36px rgba(17, 19, 42, 0.20); padding: 12px 14px; font-family: var(--font-display); font-size: 13.5px; line-height: 1.42; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.16s, transform 0.16s, visibility 0s linear 0.16s; }
+.fpanel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.fpanel b { display: block; font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 1px; }
+.fitem.open .fpanel { opacity: 1; visibility: visible; transform: none; transition: opacity 0.16s, transform 0.16s; }
+@media (min-width: 761px) { .fpanel { pointer-events: none; } }   /* beside the card it lies over the next card: never keep itself open or block that card */
+.fitem:nth-child(4n+3) .fpanel, .fitem:nth-child(4n) .fpanel { left: auto; right: calc(100% + 10px); }
+@media (max-width: 1000px) { .fitem:nth-child(odd) .fpanel { left: calc(100% + 10px); right: auto; } .fitem:nth-child(even) .fpanel { left: auto; right: calc(100% + 10px); } }
+@media (max-width: 760px) { .fitem .fpanel, .fitem:nth-child(n) .fpanel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; font-size: 13px; padding: 10px 12px; max-height: calc(100% - 16px); overflow: auto; } }
+@media (prefers-reduced-motion: reduce) { .fpanel { transition: none; } }
 @media (max-width: 820px) { .fgrid, .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .fgrid { grid-template-columns: 1fr; } .fgrid .vcard.wide { grid-column: auto; } .fgrid .vcard.wide video { aspect-ratio: 640 / 334; height: auto; } }
 .sfig { display: grid; gap: 10px; }
@@ -494,14 +591,13 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 <body>
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top">RoboCode<span>Verse</span></a>
+    <a class="brand" href="#top"><b class="wm-robo">Robo</b><b class="wm-code">Code</b><span>Verse</span></a>
     <ul>
       <li><a href="#program">Program</a></li>
       <li><a href="#method">Method</a></li>
       <li><a href="#scaling">Scaling</a></li>
       <li><a href="#robot">Robot arm</a></li>
       <li><a href="#real">Real robot</a></li>
-      <li><a href="#abstract">Abstract</a></li>
       <li><a href="#bibtex">BibTeX</a></li>
     </ul>
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme" title="Theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
@@ -512,7 +608,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
   <canvas id="herofx" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1>RoboCode<span class="grad-text">Verse</span></h1>
+      <h1><span class="wm-robo">Robo</span><span class="wm-code">Code</span><span class="grad-text">Verse</span></h1>
       <p class="sub">Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects</p>
       <div class="authors">
         <span class="a">Ziyao Zeng<sup>1,*,&dagger;</sup></span>, <span class="a">Xinlei Yu<sup>2,*</sup></span>, <span class="a">Yipeng Gao<sup>2,*</sup></span>,
@@ -532,6 +628,57 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
         <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 8 2l6 3v6l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>Assets <span class="tag">coming soon</span></span>
         <a class="btn" href="#bibtex"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3zM6 6h4M6 9h4"/></svg>BibTeX</a>
       </div>
+<!-- gen:minichart -->
+      <div class="minichart" data-href="#scaling">
+        <span class="mini-h"><b>More generated assets, better policy</b><a class="more" href="#scaling">all tests &rarr;</a></span>
+<svg class="chart mini" viewBox="0 0 420 150" role="img" aria-labelledby="mc-t" xmlns="http://www.w3.org/2000/svg">
+<title id="mc-t">Success rate on all 399 held-out tasks versus number of generated training assets</title>
+<line class="grid" x1="50" y1="112.0" x2="404" y2="112.0"/>
+<text class="tick" x="43" y="116.0" text-anchor="end">0</text>
+<line class="grid" x1="50" y1="78.0" x2="404" y2="78.0"/>
+<text class="tick" x="43" y="82.0" text-anchor="end">20</text>
+<line class="grid" x1="50" y1="44.0" x2="404" y2="44.0"/>
+<text class="tick" x="43" y="48.0" text-anchor="end">40</text>
+<line class="grid" x1="50" y1="10.0" x2="404" y2="10.0"/>
+<text class="tick" x="43" y="14.0" text-anchor="end">60</text>
+<line class="axis" x1="50" y1="112" x2="404" y2="112"/>
+<text class="tick" x="50.0" y="129" text-anchor="middle">10</text>
+<text class="tick" x="168.0" y="129" text-anchor="middle">100</text>
+<text class="tick" x="286.0" y="129" text-anchor="middle">1k</text>
+<text class="tick" x="404.0" y="129" text-anchor="middle">10k</text>
+<text class="axt" x="227" y="146" text-anchor="middle">training assets (log)</text>
+<text class="axt" transform="translate(13,61) rotate(-90)" text-anchor="middle">success (%)</text>
+<g class="pt art" tabindex="0" data-x="224.3" data-y="42.5"><title>Articraft (library): 300 assets per test
+Kitchen test: its kitchen categories; other test: the test's product types
+Same policy and training budget
+All 399 held-out tasks, both tests pooled: 40.9%</title><circle class="ring" cx="224.3" cy="42.5" r="10"/><path class="mk-hollow" d="M224.3,35.5 L230.9,47.4 L217.7,47.4 Z"/></g>
+<text class="lab" x="235.3" y="47.0">Articraft</text>
+<g class="pt pn" tabindex="0" data-x="224.3" data-y="60.0"><title>PartNet-Mobility (library): 300 objects per test
+Kitchen test: its kitchen categories; other test: disjoint from the test objects
+Same policy and training budget
+All 399 held-out tasks, both tests pooled: 30.6%</title><circle class="ring" cx="224.3" cy="60.0" r="10"/><path class="mk-hollow" d="M224.3,53.0 L229.9,60.0 L224.3,67.0 L218.7,60.0 Z"/></g>
+<text class="lab" x="235.3" y="64.5">PartNet-Mobility</text>
+<polyline class="line ours" pathLength="1" points="50.0,86.0 168.0,45.5 286.0,23.8 404.0,17.1"/>
+<g class="pt ours" style="--i:0" tabindex="0" data-x="50.0" data-y="86.0"><title>Ours: 10 generated assets
+All 399 held-out tasks, both tests pooled: 15.3%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="50.0" cy="86.0" r="10"/><circle class="mk-ours" cx="50.0" cy="86.0" r="5.5"/></g>
+<g class="pt ours" style="--i:1" tabindex="0" data-x="168.0" data-y="45.5"><title>Ours: 100 generated assets
+All 399 held-out tasks, both tests pooled: 39.1%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="168.0" cy="45.5" r="10"/><circle class="mk-ours" cx="168.0" cy="45.5" r="5.5"/></g>
+<g class="pt ours" style="--i:2" tabindex="0" data-x="286.0" data-y="23.8"><title>Ours: 1,000 generated assets
+All 399 held-out tasks, both tests pooled: 51.9%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="286.0" cy="23.8" r="10"/><circle class="mk-ours" cx="286.0" cy="23.8" r="5.5"/></g>
+<g class="pt ours" style="--i:3" tabindex="0" data-x="404.0" data-y="17.1"><title>Ours: 10,000 generated assets
+All 399 held-out tasks, both tests pooled: 55.8%
+Seeds: 3 kitchen, 2 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="404.0" cy="17.1" r="10"/><circle class="mk-ours" cx="404.0" cy="17.1" r="5.5"/></g>
+<text class="lab lab-b" x="402.0" y="38.1" text-anchor="end">Ours</text>
+</svg>
+      </div>
+<!-- /gen:minichart -->
     </div>
     <div class="demo" id="demo" aria-label="Generated articulated objects opening and closing in simulation, grouped by scene">
       <div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
@@ -566,6 +713,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
       <div class="stage">
         <div class="screen">
           <video id="pvideo" muted loop playsinline preload="none" aria-label="The selected generated asset; its joints open one after another"></video>
+          <img class="part" id="ppa" alt="" aria-hidden="true"><img class="part" id="ppb" alt="" aria-hidden="true">
           <span class="chip tl" id="pname"></span><span class="chip bl" id="pjoint">at rest</span>
         </div>
         <p class="prompt" id="pprompt"></p>
@@ -700,11 +848,17 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
       </div>
     </div>
     <p class="cap"><b>Round 0 fails, round 1 passes.</b> The paper's oven example, re-simulated for this page (the door stops at 17% here, 19% in the logged test).</p>
-    <figure class="figure-small rv">
-      <div class="figcard"><a href="assets/gates.png" class="imglink"><img src="assets/gates.png" width="1100" height="396" loading="lazy"
-        alt="Horizontal stacked bar chart of simulator-found failures for two coding models. Gemini 4 Argon: 60.3% also flagged by geometry checks or a vision-language critic, 39.7% found only by the simulator (n = 1,745). Gemini 3.8 Flash: 58.5% and 41.5% (n = 2,971)."></a></div>
-      <p class="cap"><b>Why a simulator:</b> geometry checks and a vision-language critic miss about 40% of the failures it finds.</p>
+<!-- gen:gates -->
+    <figure class="gates rv" aria-labelledby="gates-t">
+      <p class="gates-t" id="gates-t"><b>Why a simulator:</b> geometry checks and a vision-language critic miss about 40% of the failures the simulator finds.</p>
+      <div class="gates-leg" aria-hidden="true"><span><i class="s1"></i>also flagged by geometry checks or a vision-language critic</span><span><i class="s2"></i>found only by the simulator</span></div>
+      <div class="gates-rows">
+        <div class="grow"><span class="gname">Gemini 4 Argon</span><div class="gbar"><span class="seg s1" style="--w:60.3%" tabindex="0" aria-label="Gemini 4 Argon: 60.3% of 1,745 simulator-found failures were also flagged by geometry checks or a vision-language critic"></span><span class="seg s2" style="--w:39.7%" tabindex="0" aria-label="Gemini 4 Argon: 39.7% of 1,745 simulator-found failures were found only by the simulator"><b>39.7%</b></span></div></div>
+        <div class="grow"><span class="gname">Gemini 3.8 Flash</span><div class="gbar"><span class="seg s1" style="--w:58.5%" tabindex="0" aria-label="Gemini 3.8 Flash: 58.5% of 2,971 simulator-found failures were also flagged by geometry checks or a vision-language critic"></span><span class="seg s2" style="--w:41.5%" tabindex="0" aria-label="Gemini 3.8 Flash: 41.5% of 2,971 simulator-found failures were found only by the simulator"><b>41.5%</b></span></div></div>
+      </div>
+      <p class="sub">Share of the failures the simulator finds in each coding model's assets; hover a bar for the counts.</p>
     </figure>
+<!-- /gen:gates -->
   </div>
 </section>
 
@@ -748,30 +902,40 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 <text class="tick" x="70.0" y="332" text-anchor="middle">10</text>
 <line class="axis" x1="176.7" y1="310" x2="176.7" y2="315"/>
 <text class="tick" x="176.7" y="332" text-anchor="middle">100</text>
-<line class="axis" x1="227.6" y1="310" x2="227.6" y2="315"/>
-<text class="tick" x="227.6" y="332" text-anchor="middle">300</text>
 <line class="axis" x1="283.3" y1="310" x2="283.3" y2="315"/>
 <text class="tick" x="283.3" y="332" text-anchor="middle">1k</text>
-<line class="axis" x1="334.2" y1="310" x2="334.2" y2="315"/>
-<text class="tick" x="334.2" y="332" text-anchor="middle">3k</text>
 <line class="axis" x1="390.0" y1="310" x2="390.0" y2="315"/>
 <text class="tick" x="390.0" y="332" text-anchor="middle">10k</text>
 <text class="axt" x="230" y="364" text-anchor="middle">Number of training assets (log scale)</text>
 <text class="axt" transform="translate(16,163) rotate(-90)" text-anchor="middle">Success rate (%)</text>
-<g class="pt art"><title>Articraft, 300 assets per test, both tests pooled: 40.9%</title><path class="mk-hollow" d="M227.6,131.2 L234.2,143.1 L221.0,143.1 Z"/><circle class="hit" cx="227.6" cy="138.2" r="12"/></g>
-<text class="lab" x="239.6" y="143.2" text-anchor="start">Articraft 300: 40.9</text>
-<g class="pt pn"><title>PartNet-Mobility, 300 objects per test, both tests pooled: 30.6%</title><path class="mk-hollow" d="M227.6,174.5 L233.2,181.5 L227.6,188.5 L222.0,181.5 Z"/><circle class="hit" cx="227.6" cy="181.5" r="12"/></g>
-<text class="lab" x="239.6" y="186.5" text-anchor="start">PartNet-M. 300: 30.6</text>
-<polyline class="line ours" points="70.0,245.7 176.7,145.8 227.6,108.4 283.3,92.0 334.2,95.8 390.0,75.6"/>
-<g class="pt ours"><title>Ours, 10 assets, both tests pooled: 15.3%</title><circle class="mk-ours" cx="70.0" cy="245.7" r="5.5"/><circle class="hit" cx="70.0" cy="245.7" r="12"/></g>
-<g class="pt ours"><title>Ours, 100 assets, both tests pooled: 39.1%</title><circle class="mk-ours" cx="176.7" cy="145.8" r="5.5"/><circle class="hit" cx="176.7" cy="145.8" r="12"/></g>
-<g class="pt ours"><title>Ours, 300 assets, both tests pooled: 48.0%</title><circle class="mk-ours" cx="227.6" cy="108.4" r="5.5"/><circle class="hit" cx="227.6" cy="108.4" r="12"/></g>
-<g class="pt ours"><title>Ours, 1,000 assets, both tests pooled: 51.9%</title><circle class="mk-ours" cx="283.3" cy="92.0" r="5.5"/><circle class="hit" cx="283.3" cy="92.0" r="12"/></g>
-<g class="pt ours"><title>Ours, 3,000 assets, both tests pooled: 51.0%</title><circle class="mk-ours" cx="334.2" cy="95.8" r="5.5"/><circle class="hit" cx="334.2" cy="95.8" r="12"/></g>
-<g class="pt ours"><title>Ours, 10,000 assets, both tests pooled: 55.8%</title><circle class="mk-ours" cx="390.0" cy="75.6" r="5.5"/><circle class="hit" cx="390.0" cy="75.6" r="12"/></g>
-<text class="lab" x="80.0" y="263.7" text-anchor="start">15.3</text>
-<text class="lab" x="390.0" y="61.6" text-anchor="middle">55.8</text>
-<text class="lab lab-b" x="390.0" y="44.6" text-anchor="middle">Ours</text>
+<g class="pt art" tabindex="0" data-x="227.6" data-y="138.2"><title>Articraft (library): 300 assets per test
+Kitchen test: its kitchen categories; other test: the test's product types
+Same policy and training budget
+All 399 held-out tasks, both tests pooled: 40.9%</title><circle class="ring" cx="227.6" cy="138.2" r="11"/><path class="mk-hollow" d="M227.6,131.2 L234.2,143.1 L221.0,143.1 Z"/></g>
+<text class="lab" x="239.6" y="143.2" text-anchor="start">Articraft</text>
+<g class="pt pn" tabindex="0" data-x="227.6" data-y="181.5"><title>PartNet-Mobility (library): 300 objects per test
+Kitchen test: its kitchen categories; other test: disjoint from the test objects
+Same policy and training budget
+All 399 held-out tasks, both tests pooled: 30.6%</title><circle class="ring" cx="227.6" cy="181.5" r="11"/><path class="mk-hollow" d="M227.6,174.5 L233.2,181.5 L227.6,188.5 L222.0,181.5 Z"/></g>
+<text class="lab" x="239.6" y="186.5" text-anchor="start">PartNet-Mobility</text>
+<polyline class="line ours" points="70.0,245.7 176.7,145.8 283.3,92.0 390.0,75.6"/>
+<g class="pt ours" tabindex="0" data-x="70.0" data-y="245.7"><title>Ours: 10 generated assets
+All 399 held-out tasks, both tests pooled: 15.3%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="70.0" cy="245.7" r="11"/><circle class="mk-ours" cx="70.0" cy="245.7" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="176.7" data-y="145.8"><title>Ours: 100 generated assets
+All 399 held-out tasks, both tests pooled: 39.1%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="176.7" cy="145.8" r="11"/><circle class="mk-ours" cx="176.7" cy="145.8" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="283.3" data-y="92.0"><title>Ours: 1,000 generated assets
+All 399 held-out tasks, both tests pooled: 51.9%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="283.3" cy="92.0" r="11"/><circle class="mk-ours" cx="283.3" cy="92.0" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="390.0" data-y="75.6"><title>Ours: 10,000 generated assets
+All 399 held-out tasks, both tests pooled: 55.8%
+Seeds: 3 kitchen, 2 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="390.0" cy="75.6" r="11"/><circle class="mk-ours" cx="390.0" cy="75.6" r="5.5"/></g>
+<text class="lab lab-b" x="390.0" y="59.6" text-anchor="middle">Ours</text>
 </svg>
         <p class="sub">Task-weighted pool of the two tests; each test keeps its own policy.</p>
       </figure>
@@ -799,37 +963,48 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 <line class="axis" x1="54" y1="310" x2="406" y2="310"/>
 <line class="axis" x1="70.0" y1="310" x2="70.0" y2="315"/>
 <text class="tick" x="70.0" y="332" text-anchor="middle">10</text>
-<line class="axis" x1="120.9" y1="310" x2="120.9" y2="315"/>
-<text class="tick" x="120.9" y="332" text-anchor="middle">30</text>
 <line class="axis" x1="176.7" y1="310" x2="176.7" y2="315"/>
 <text class="tick" x="176.7" y="332" text-anchor="middle">100</text>
-<line class="axis" x1="227.6" y1="310" x2="227.6" y2="315"/>
-<text class="tick" x="227.6" y="332" text-anchor="middle">300</text>
 <line class="axis" x1="283.3" y1="310" x2="283.3" y2="315"/>
 <text class="tick" x="283.3" y="332" text-anchor="middle">1k</text>
-<line class="axis" x1="334.2" y1="310" x2="334.2" y2="315"/>
-<text class="tick" x="334.2" y="332" text-anchor="middle">3k</text>
 <line class="axis" x1="390.0" y1="310" x2="390.0" y2="315"/>
 <text class="tick" x="390.0" y="332" text-anchor="middle">10k</text>
 <text class="axt" x="230" y="364" text-anchor="middle">Number of training assets (log scale)</text>
 <text class="axt" transform="translate(16,163) rotate(-90)" text-anchor="middle">Success rate (%)</text>
-<g class="pt ref"><title>RoboCasa native fixtures outside the test (in-distribution reference): 48.1% ± 1.5</title><line class="ref" x1="54" y1="108.0" x2="406" y2="108.0"/><rect class="hit" x="54" y="102.0" width="352" height="12"/></g>
-<text class="lab lab-ref" x="404.0" y="125.0" text-anchor="end">RoboCasa native 48.1</text>
-<g class="pt art"><title>Articraft, 300 assets from its kitchen categories: 41.7% ± 2.6</title><line class="eb art" x1="227.6" y1="145.8" x2="227.6" y2="123.9"/><line class="eb art" x1="223.6" y1="145.8" x2="231.6" y2="145.8"/><line class="eb art" x1="223.6" y1="123.9" x2="231.6" y2="123.9"/><path class="mk-hollow" d="M227.6,127.9 L234.2,139.8 L221.0,139.8 Z"/><circle class="hit" cx="227.6" cy="134.9" r="12"/></g>
-<text class="lab" x="239.6" y="139.9" text-anchor="start">Articraft, kitchen 41.7</text>
-<g class="pt pn"><title>PartNet-Mobility, 300 objects from its kitchen categories: 34.6% ± 0.5</title><line class="eb pn" x1="227.6" y1="166.8" x2="227.6" y2="162.6"/><line class="eb pn" x1="223.6" y1="166.8" x2="231.6" y2="166.8"/><line class="eb pn" x1="223.6" y1="162.6" x2="231.6" y2="162.6"/><path class="mk-hollow" d="M227.6,157.7 L233.2,164.7 L227.6,171.7 L222.0,164.7 Z"/><circle class="hit" cx="227.6" cy="164.7" r="12"/></g>
-<text class="lab" x="239.6" y="169.7" text-anchor="start">PartNet-M., kitchen 34.6</text>
-<polyline class="line ours" points="70.0,223.9 120.9,171.4 176.7,125.2 227.6,93.3 283.3,78.6 334.2,89.1 390.0,66.0"/>
-<g class="pt ours"><title>Ours, 10 assets: 20.5% ± 1.8</title><line class="eb ours" x1="70.0" y1="231.5" x2="70.0" y2="216.3"/><line class="eb ours" x1="66.0" y1="231.5" x2="74.0" y2="231.5"/><line class="eb ours" x1="66.0" y1="216.3" x2="74.0" y2="216.3"/><circle class="mk-ours" cx="70.0" cy="223.9" r="5.5"/><circle class="hit" cx="70.0" cy="223.9" r="12"/></g>
-<g class="pt ours"><title>Ours, 30 assets: 33.0% ± 3.1</title><line class="eb ours" x1="120.9" y1="184.4" x2="120.9" y2="158.4"/><line class="eb ours" x1="116.9" y1="184.4" x2="124.9" y2="184.4"/><line class="eb ours" x1="116.9" y1="158.4" x2="124.9" y2="158.4"/><circle class="mk-ours" cx="120.9" cy="171.4" r="5.5"/><circle class="hit" cx="120.9" cy="171.4" r="12"/></g>
-<g class="pt ours"><title>Ours, 100 assets: 44.0% ± 5.6</title><line class="eb ours" x1="176.7" y1="148.7" x2="176.7" y2="101.7"/><line class="eb ours" x1="172.7" y1="148.7" x2="180.7" y2="148.7"/><line class="eb ours" x1="172.7" y1="101.7" x2="180.7" y2="101.7"/><circle class="mk-ours" cx="176.7" cy="125.2" r="5.5"/><circle class="hit" cx="176.7" cy="125.2" r="12"/></g>
-<g class="pt ours"><title>Ours, 300 assets: 51.6% ± 2.2</title><line class="eb ours" x1="227.6" y1="102.5" x2="227.6" y2="84.0"/><line class="eb ours" x1="223.6" y1="102.5" x2="231.6" y2="102.5"/><line class="eb ours" x1="223.6" y1="84.0" x2="231.6" y2="84.0"/><circle class="mk-ours" cx="227.6" cy="93.3" r="5.5"/><circle class="hit" cx="227.6" cy="93.3" r="12"/></g>
-<g class="pt ours"><title>Ours, 1,000 assets: 55.1% ± 1.3</title><line class="eb ours" x1="283.3" y1="84.0" x2="283.3" y2="73.1"/><line class="eb ours" x1="279.3" y1="84.0" x2="287.3" y2="84.0"/><line class="eb ours" x1="279.3" y1="73.1" x2="287.3" y2="73.1"/><circle class="mk-ours" cx="283.3" cy="78.6" r="5.5"/><circle class="hit" cx="283.3" cy="78.6" r="12"/></g>
-<g class="pt ours"><title>Ours, 3,000 assets: 52.6% ± 2.1</title><line class="eb ours" x1="334.2" y1="97.9" x2="334.2" y2="80.3"/><line class="eb ours" x1="330.2" y1="97.9" x2="338.2" y2="97.9"/><line class="eb ours" x1="330.2" y1="80.3" x2="338.2" y2="80.3"/><circle class="mk-ours" cx="334.2" cy="89.1" r="5.5"/><circle class="hit" cx="334.2" cy="89.1" r="12"/></g>
-<g class="pt ours"><title>Ours, 10,000 assets: 58.1% ± 1.6</title><line class="eb ours" x1="390.0" y1="72.7" x2="390.0" y2="59.3"/><line class="eb ours" x1="386.0" y1="72.7" x2="394.0" y2="72.7"/><line class="eb ours" x1="386.0" y1="59.3" x2="394.0" y2="59.3"/><circle class="mk-ours" cx="390.0" cy="66.0" r="5.5"/><circle class="hit" cx="390.0" cy="66.0" r="12"/></g>
-<text class="lab" x="80.0" y="241.9" text-anchor="start">20.5</text>
-<text class="lab" x="390.0" y="52.0" text-anchor="middle">58.1</text>
-<text class="lab lab-b" x="390.0" y="35.0" text-anchor="middle">Ours</text>
+<g class="pt ref" tabindex="0" data-y="108.0" data-x0="54" data-x1="406"><title>RoboCasa native fixtures (in-distribution reference)
+All 252 RoboCasa fixtures outside the kitchen test (186 yield training data)
+Same policy and training budget
+Test: kitchen, 279 tasks on held-out RoboCasa fixtures
+Success: 48.1% ± 1.5 (s.d. over 3 seeds)</title><line class="ref" x1="54" y1="108.0" x2="406" y2="108.0"/></g>
+<text class="lab lab-ref" x="404.0" y="125.0" text-anchor="end">RoboCasa native</text>
+<g class="pt art" tabindex="0" data-x="227.6" data-y="134.9"><title>Articraft (library): 300 assets from its kitchen categories, highest-rated first
+Same policy and training budget
+Test: kitchen, 279 tasks on held-out RoboCasa fixtures
+Success: 41.7% ± 2.6 (s.d. over 3 seeds)</title><line class="eb art" x1="227.6" y1="145.8" x2="227.6" y2="123.9"/><line class="eb art" x1="223.6" y1="145.8" x2="231.6" y2="145.8"/><line class="eb art" x1="223.6" y1="123.9" x2="231.6" y2="123.9"/><circle class="ring" cx="227.6" cy="134.9" r="11"/><path class="mk-hollow" d="M227.6,127.9 L234.2,139.8 L221.0,139.8 Z"/></g>
+<text class="lab" x="239.6" y="139.9" text-anchor="start">Articraft</text>
+<g class="pt pn" tabindex="0" data-x="227.6" data-y="164.7"><title>PartNet-Mobility (library): 300 objects from its kitchen categories, drawn at random
+Same policy and training budget
+Test: kitchen, 279 tasks on held-out RoboCasa fixtures
+Success: 34.6% ± 0.5 (s.d. over 3 seeds)</title><line class="eb pn" x1="227.6" y1="166.8" x2="227.6" y2="162.6"/><line class="eb pn" x1="223.6" y1="166.8" x2="231.6" y2="166.8"/><line class="eb pn" x1="223.6" y1="162.6" x2="231.6" y2="162.6"/><circle class="ring" cx="227.6" cy="164.7" r="11"/><path class="mk-hollow" d="M227.6,157.7 L233.2,164.7 L227.6,171.7 L222.0,164.7 Z"/></g>
+<text class="lab" x="239.6" y="169.7" text-anchor="start">PartNet-Mobility</text>
+<polyline class="line ours" points="70.0,223.9 176.7,125.2 283.3,78.6 390.0,66.0"/>
+<g class="pt ours" tabindex="0" data-x="70.0" data-y="223.9"><title>Ours: 10 generated kitchen assets, a new random draw per seed
+Test: kitchen, 279 tasks on held-out RoboCasa fixtures
+Success: 20.5% ± 1.8 (s.d. over 3 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="70.0" y1="231.5" x2="70.0" y2="216.3"/><line class="eb ours" x1="66.0" y1="231.5" x2="74.0" y2="231.5"/><line class="eb ours" x1="66.0" y1="216.3" x2="74.0" y2="216.3"/><circle class="ring" cx="70.0" cy="223.9" r="11"/><circle class="mk-ours" cx="70.0" cy="223.9" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="176.7" data-y="125.2"><title>Ours: 100 generated kitchen assets, a new random draw per seed
+Test: kitchen, 279 tasks on held-out RoboCasa fixtures
+Success: 44.0% ± 5.6 (s.d. over 3 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="176.7" y1="148.7" x2="176.7" y2="101.7"/><line class="eb ours" x1="172.7" y1="148.7" x2="180.7" y2="148.7"/><line class="eb ours" x1="172.7" y1="101.7" x2="180.7" y2="101.7"/><circle class="ring" cx="176.7" cy="125.2" r="11"/><circle class="mk-ours" cx="176.7" cy="125.2" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="283.3" data-y="78.6"><title>Ours: 1,000 generated kitchen assets, a new random draw per seed
+Test: kitchen, 279 tasks on held-out RoboCasa fixtures
+Success: 55.1% ± 1.3 (s.d. over 3 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="283.3" y1="84.0" x2="283.3" y2="73.1"/><line class="eb ours" x1="279.3" y1="84.0" x2="287.3" y2="84.0"/><line class="eb ours" x1="279.3" y1="73.1" x2="287.3" y2="73.1"/><circle class="ring" cx="283.3" cy="78.6" r="11"/><circle class="mk-ours" cx="283.3" cy="78.6" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="390.0" data-y="66.0"><title>Ours: 10,000 generated kitchen assets, the full pool
+Test: kitchen, 279 tasks on held-out RoboCasa fixtures
+Success: 58.1% ± 1.6 (s.d. over 3 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="390.0" y1="72.7" x2="390.0" y2="59.3"/><line class="eb ours" x1="386.0" y1="72.7" x2="394.0" y2="72.7"/><line class="eb ours" x1="386.0" y1="59.3" x2="394.0" y2="59.3"/><circle class="ring" cx="390.0" cy="66.0" r="11"/><circle class="mk-ours" cx="390.0" cy="66.0" r="5.5"/></g>
+<text class="lab lab-b" x="390.0" y="50.0" text-anchor="middle">Ours</text>
 </svg>
         <p class="sub">Libraries: 300 assets from their kitchen categories; dotted: RoboCasa's own fixtures.</p>
       </figure>
@@ -859,40 +1034,55 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 <text class="tick" x="70.0" y="332" text-anchor="middle">10</text>
 <line class="axis" x1="176.7" y1="310" x2="176.7" y2="315"/>
 <text class="tick" x="176.7" y="332" text-anchor="middle">100</text>
-<line class="axis" x1="227.6" y1="310" x2="227.6" y2="315"/>
-<text class="tick" x="227.6" y="332" text-anchor="middle">300</text>
 <line class="axis" x1="283.3" y1="310" x2="283.3" y2="315"/>
 <text class="tick" x="283.3" y="332" text-anchor="middle">1k</text>
-<line class="axis" x1="334.2" y1="310" x2="334.2" y2="315"/>
-<text class="tick" x="334.2" y="332" text-anchor="middle">3k</text>
 <line class="axis" x1="390.0" y1="310" x2="390.0" y2="315"/>
 <text class="tick" x="390.0" y="332" text-anchor="middle">10k*</text>
 <text class="axt" x="230" y="364" text-anchor="middle">Number of training assets (log scale)</text>
 <text class="axt" transform="translate(16,163) rotate(-90)" text-anchor="middle">Success rate (%)</text>
-<g class="pt art"><title>Articraft, 300 records of the test's product types: 38.9% ± 2.1</title><line class="eb art" x1="217.6" y1="155.4" x2="217.6" y2="137.8"/><line class="eb art" x1="213.6" y1="155.4" x2="221.6" y2="155.4"/><line class="eb art" x1="213.6" y1="137.8" x2="221.6" y2="137.8"/><path class="mk-hollow" d="M217.6,139.6 L224.2,151.5 L211.0,151.5 Z"/><circle class="hit" cx="217.6" cy="146.6" r="12"/></g>
-<text class="lab" x="206.6" y="151.6" text-anchor="end">Articraft 38.9</text>
-<g class="pt art"><title>Articraft, all 680 usable records of the test's product types: 43.1% ± 2.5</title><line class="eb art" x1="265.5" y1="139.5" x2="265.5" y2="118.5"/><line class="eb art" x1="261.5" y1="139.5" x2="269.5" y2="139.5"/><line class="eb art" x1="261.5" y1="118.5" x2="269.5" y2="118.5"/><rect class="mk-fill" x="259.9" y="123.4" width="11.2" height="11.2" rx="1"/><circle class="hit" cx="265.5" cy="129.0" r="12"/></g>
-<text class="lab" x="259.5" y="107.0" text-anchor="end">Articraft, all 680: 43.1</text>
-<g class="pt pn"><title>PartNet-Mobility, 300 objects disjoint from the test set: 21.1% ± 4.6</title><line class="eb pn" x1="227.6" y1="240.7" x2="227.6" y2="202.1"/><line class="eb pn" x1="223.6" y1="240.7" x2="231.6" y2="240.7"/><line class="eb pn" x1="223.6" y1="202.1" x2="231.6" y2="202.1"/><path class="mk-hollow" d="M227.6,214.4 L233.2,221.4 L227.6,228.4 L222.0,221.4 Z"/><circle class="hit" cx="227.6" cy="221.4" r="12"/></g>
-<text class="lab" x="239.6" y="226.4" text-anchor="start">PartNet-M. 21.1</text>
-<polyline class="line ours" points="70.0,297.0 176.7,193.2 227.6,144.5 283.3,123.5 334.2,111.8"/>
-<polyline class="line ours dash" points="334.2,111.8 390.0,79.0"/>
-<g class="pt ours"><title>Ours, 10 assets: 3.1% ± 2.5</title><line class="eb ours" x1="70.0" y1="307.5" x2="70.0" y2="286.5"/><line class="eb ours" x1="66.0" y1="307.5" x2="74.0" y2="307.5"/><line class="eb ours" x1="66.0" y1="286.5" x2="74.0" y2="286.5"/><circle class="mk-ours" cx="70.0" cy="297.0" r="5.5"/><circle class="hit" cx="70.0" cy="297.0" r="12"/></g>
-<g class="pt ours"><title>Ours, 100 assets: 27.8% ± 2.5</title><line class="eb ours" x1="176.7" y1="203.7" x2="176.7" y2="182.7"/><line class="eb ours" x1="172.7" y1="203.7" x2="180.7" y2="203.7"/><line class="eb ours" x1="172.7" y1="182.7" x2="180.7" y2="182.7"/><circle class="mk-ours" cx="176.7" cy="193.2" r="5.5"/><circle class="hit" cx="176.7" cy="193.2" r="12"/></g>
-<g class="pt ours"><title>Ours, 300 assets: 39.4% ± 2.1</title><line class="eb ours" x1="227.6" y1="153.3" x2="227.6" y2="135.7"/><line class="eb ours" x1="223.6" y1="153.3" x2="231.6" y2="153.3"/><line class="eb ours" x1="223.6" y1="135.7" x2="231.6" y2="135.7"/><circle class="mk-ours" cx="227.6" cy="144.5" r="5.5"/><circle class="hit" cx="227.6" cy="144.5" r="12"/></g>
-<g class="pt ours"><title>Ours, 1,000 assets: 44.4% ± 4.2</title><line class="eb ours" x1="283.3" y1="141.2" x2="283.3" y2="105.9"/><line class="eb ours" x1="279.3" y1="141.2" x2="287.3" y2="141.2"/><line class="eb ours" x1="279.3" y1="105.9" x2="287.3" y2="105.9"/><circle class="mk-ours" cx="283.3" cy="123.5" r="5.5"/><circle class="hit" cx="283.3" cy="123.5" r="12"/></g>
-<g class="pt ours"><title>Ours, 3,000 assets: 47.2% ± 4.8</title><line class="eb ours" x1="334.2" y1="131.9" x2="334.2" y2="91.6"/><line class="eb ours" x1="330.2" y1="131.9" x2="338.2" y2="131.9"/><line class="eb ours" x1="330.2" y1="91.6" x2="338.2" y2="91.6"/><circle class="mk-ours" cx="334.2" cy="111.8" r="5.5"/><circle class="hit" cx="334.2" cy="111.8" r="12"/></g>
-<g class="pt ours"><title>Ours, 10,000 assets at the common training budget: 50.4% ± 2.9 (2 seeds)</title><line class="eb ours" x1="390.0" y1="110.5" x2="390.0" y2="86.1"/><line class="eb ours" x1="386.0" y1="110.5" x2="394.0" y2="110.5"/><line class="eb ours" x1="386.0" y1="86.1" x2="394.0" y2="86.1"/><circle class="mk-ours-hollow" cx="390.0" cy="98.3" r="5"/><circle class="hit" cx="390.0" cy="98.3" r="12"/></g>
-<g class="pt ours"><title>Ours, 10,000 assets*, 4× training steps: 55.0% (one seed)</title><circle class="mk-ours" cx="390.0" cy="79.0" r="5.5"/><circle class="hit" cx="390.0" cy="79.0" r="12"/></g>
-<text class="lab" x="60.0" y="302.0" text-anchor="end">3.1</text>
-<text class="lab" x="380.0" y="122.3" text-anchor="end">50.4</text>
-<text class="lab" x="390.0" y="65.0" text-anchor="middle">55.0*</text>
-<text class="lab lab-b" x="390.0" y="48.0" text-anchor="middle">Ours</text>
+<g class="pt art" tabindex="0" data-x="217.6" data-y="146.6"><title>Articraft (library): 300 records of the test's product types
+Same policy and training budget
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 38.9% ± 2.1 (s.d. over 3 seeds)</title><line class="eb art" x1="217.6" y1="155.4" x2="217.6" y2="137.8"/><line class="eb art" x1="213.6" y1="155.4" x2="221.6" y2="155.4"/><line class="eb art" x1="213.6" y1="137.8" x2="221.6" y2="137.8"/><circle class="ring" cx="217.6" cy="146.6" r="11"/><path class="mk-hollow" d="M217.6,139.6 L224.2,151.5 L211.0,151.5 Z"/></g>
+<text class="lab" x="206.6" y="151.6" text-anchor="end">Articraft</text>
+<g class="pt art" tabindex="0" data-x="265.5" data-y="129.0"><title>Articraft (library): all 805 records of the test's product types (680 yield training data)
+Same policy and training budget
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 43.1% ± 2.5 (s.d. over 3 seeds)</title><line class="eb art" x1="265.5" y1="139.5" x2="265.5" y2="118.5"/><line class="eb art" x1="261.5" y1="139.5" x2="269.5" y2="139.5"/><line class="eb art" x1="261.5" y1="118.5" x2="269.5" y2="118.5"/><circle class="ring" cx="265.5" cy="129.0" r="11"/><rect class="mk-fill" x="259.9" y="123.4" width="11.2" height="11.2" rx="1"/></g>
+<text class="lab" x="259.5" y="107.0" text-anchor="end">Articraft, all</text>
+<g class="pt pn" tabindex="0" data-x="227.6" data-y="221.4"><title>PartNet-Mobility (library): 300 objects disjoint from the test objects
+Same policy and training budget
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 21.1% ± 4.6 (s.d. over 3 seeds)</title><line class="eb pn" x1="227.6" y1="240.7" x2="227.6" y2="202.1"/><line class="eb pn" x1="223.6" y1="240.7" x2="231.6" y2="240.7"/><line class="eb pn" x1="223.6" y1="202.1" x2="231.6" y2="202.1"/><circle class="ring" cx="227.6" cy="221.4" r="11"/><path class="mk-hollow" d="M227.6,214.4 L233.2,221.4 L227.6,228.4 L222.0,221.4 Z"/></g>
+<text class="lab" x="239.6" y="226.4" text-anchor="start">PartNet-M.</text>
+<polyline class="line ours" points="70.0,297.0 176.7,193.2 283.3,123.5"/>
+<polyline class="line ours dash" points="283.3,123.5 390.0,79.0"/>
+<g class="pt ours" tabindex="0" data-x="70.0" data-y="297.0"><title>Ours: the first 10 generated assets delivered
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 3.1% ± 2.5 (s.d. over 3 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="70.0" y1="307.5" x2="70.0" y2="286.5"/><line class="eb ours" x1="66.0" y1="307.5" x2="74.0" y2="307.5"/><line class="eb ours" x1="66.0" y1="286.5" x2="74.0" y2="286.5"/><circle class="ring" cx="70.0" cy="297.0" r="11"/><circle class="mk-ours" cx="70.0" cy="297.0" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="176.7" data-y="193.2"><title>Ours: the first 100 generated assets delivered
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 27.8% ± 2.5 (s.d. over 3 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="176.7" y1="203.7" x2="176.7" y2="182.7"/><line class="eb ours" x1="172.7" y1="203.7" x2="180.7" y2="203.7"/><line class="eb ours" x1="172.7" y1="182.7" x2="180.7" y2="182.7"/><circle class="ring" cx="176.7" cy="193.2" r="11"/><circle class="mk-ours" cx="176.7" cy="193.2" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="283.3" data-y="123.5"><title>Ours: the first 1,000 generated assets delivered
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 44.4% ± 4.2 (s.d. over 3 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="283.3" y1="141.2" x2="283.3" y2="105.9"/><line class="eb ours" x1="279.3" y1="141.2" x2="287.3" y2="141.2"/><line class="eb ours" x1="279.3" y1="105.9" x2="287.3" y2="105.9"/><circle class="ring" cx="283.3" cy="123.5" r="11"/><circle class="mk-ours" cx="283.3" cy="123.5" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="390.0" data-y="98.3"><title>Ours: 10,000 generated assets at the common budget
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 50.4% ± 2.9 (s.d. over 2 seeds)
+Training: 156,300 steps at every point</title><line class="eb ours" x1="390.0" y1="110.5" x2="390.0" y2="86.1"/><line class="eb ours" x1="386.0" y1="110.5" x2="394.0" y2="110.5"/><line class="eb ours" x1="386.0" y1="86.1" x2="394.0" y2="86.1"/><circle class="ring" cx="390.0" cy="98.3" r="11"/><circle class="mk-ours-hollow" cx="390.0" cy="98.3" r="5"/></g>
+<g class="pt ours" tabindex="0" data-x="390.0" data-y="79.0"><title>Ours: 10,000 generated assets* (4× training steps)
+Test: other categories, 120 tasks on held-out PartNet-Mobility objects
+Success: 55.0% (one seed)
+Training: 625,200 steps, four times the common budget</title><circle class="ring" cx="390.0" cy="79.0" r="11"/><circle class="mk-ours" cx="390.0" cy="79.0" r="5.5"/></g>
+<text class="lab lab-b" x="390.0" y="63.0" text-anchor="middle">Ours</text>
 </svg>
         <p class="sub">10k*: four times the training steps (one seed); hollow: the same 10,000 assets at the common budget.</p>
       </figure>
     </div>
-    <p class="cap"><b>Same policy and training budget at every point.</b> Means over training seeds (bars &plusmn;1 s.d. per test); no curve is fitted.</p>
+    <p class="cap"><b>Same policy and training budget at every point.</b> Means over training seeds (bars &plusmn;1 s.d. per test); no curve is fitted. Chart shows decade points; every measured point is in the table.</p>
     <details class="rv">
       <summary>Show the numbers</summary>
       <div class="tbl">
@@ -934,11 +1124,22 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
       <div class="rule"></div>
     </div>
     <div class="fgrid rv">
-      <figure class="vcard"><video data-auto muted loop playsinline preload="none" poster="assets/video/franka/franka_a_oven_rack.jpg" aria-label="In a RoboCasa kitchen, a Franka arm grasps the front bar of the upper rack of a generated wall oven and pulls the rack out toward the robot."><source src="assets/video/franka/franka_a_oven_rack.mp4" type="video/mp4"></video><span class="chip tl">Our demo synthesizer</span><span class="chip bl">Franka pulls out the rack of a generated oven</span></figure>
-      <figure class="vcard"><video data-auto muted loop playsinline preload="none" poster="assets/video/franka/franka_c_oven037.jpg" aria-label="A Franka arm controlled by the fine-tuned policy reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in."><source src="assets/video/franka/franka_c_oven037.mp4" type="video/mp4"></video><span class="chip tl">&pi;0.5 trained on demos from our assets</span><span class="chip bl">Slides the rack into a held-out RoboCasa oven</span></figure>
-      <figure class="vcard"><video data-auto muted loop playsinline preload="none" poster="assets/video/franka/franka_b_toaster.jpg" aria-label="In a RoboCasa kitchen, a Franka arm takes the handle of a red generated toaster oven and swings its door down, revealing the rack inside."><source src="assets/video/franka/franka_b_toaster.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Opens the door of a generated toaster oven</span></figure>
-      <figure class="vcard wide"><video data-auto muted loop playsinline preload="none" poster="assets/video/franka/franka_d_jewelry_box.jpg" aria-label="Rendered in Blender: a Franka Panda on a wooden table pushes the open drawer of a generated wooden jewelry box closed while the box's lid stays open."><source src="assets/video/franka/franka_d_jewelry_box.mp4" type="video/mp4"></video><span class="chip tl">Blender render, earlier pipeline version</span><span class="chip bl">Pushes the drawer of a generated jewelry box closed</span></figure>
-      <figure class="vcard"><video data-auto muted loop playsinline preload="none" poster="assets/video/franka/franka_b_fridge.jpg" aria-label="With both doors of a generated refrigerator open, a Franka arm reaches in and pulls the lower drawer out."><source src="assets/video/franka/franka_b_fridge.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Pulls out a drawer of a generated refrigerator</span></figure>
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_a_oven_rack"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_a_oven_rack.jpg" aria-label="In a RoboCasa kitchen, a Franka arm pinches the front bar of the bottom rack of a generated wall oven and slides the rack fully out." data-px="768"><source src="assets/v2/video/franka_hd/franka_a_oven_rack.mp4" type="video/mp4"></video><span class="chip tl">Our demo synthesizer</span><span class="chip bl">Pulls out the rack of a generated oven</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_a_oven_rack" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack out.</li><li><b>Object</b> One of our generated wall ovens.</li><li><b>Motion</b> Our demo synthesizer: grasp and path planned from the rack's joint and geometry; no human demo, no learned part.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's own success check finds the rack fully out.</li></ul></div>
+      </div>
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_c_oven037"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" aria-label="A Franka arm controlled by the fine-tuned policy reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in." data-px="256"><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="chip tl">&pi;0.5 trained on demos from our assets</span><span class="chip bl">Slides the rack into a held-out RoboCasa oven</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_c_oven037" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack in.</li><li><b>Object</b> A RoboCasa oven made by artists, held out from training.</li><li><b>Motion</b> The &pi;0.5 policy, fine-tuned only on demos collected on our generated assets.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the rack fully in. Played at 1.5&times; speed.</li></ul></div>
+      </div>
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_b_toaster"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_toaster.jpg" aria-label="In a RoboCasa kitchen, a Franka arm takes the handle of a red generated toaster oven and swings its door down, revealing the rack inside." data-px="768"><source src="assets/v2/video/franka_hd/franka_b_toaster.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Opens the door of a generated toaster oven</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_b_toaster" role="tooltip"><ul><li><b>Task</b> Open the toaster oven door.</li><li><b>Object</b> One of our generated toaster ovens.</li><li><b>Motion</b> MimicGen, which adapts RoboCasa's human demos to this asset (not our method).</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the door open.</li></ul></div>
+      </div>
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_b_fridge"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_fridge.jpg" aria-label="With both doors of a generated refrigerator open, a Franka arm reaches in and pulls a drawer out." data-px="768"><source src="assets/v2/video/franka_hd/franka_b_fridge.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Pulls out a drawer of a generated refrigerator</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_b_fridge" role="tooltip"><ul><li><b>Task</b> Fully open the fridge drawer.</li><li><b>Object</b> One of our generated French-door refrigerators.</li><li><b>Motion</b> MimicGen, which adapts RoboCasa's human demos to this asset (not our method).</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the drawer open. Played at 1.25&times; speed.</li></ul></div>
+      </div>
     </div>
     <h3>The point-cloud policy on fixtures it has never seen</h3>
     <div class="rgrid rv" id="rollgrid"></div>
@@ -981,29 +1182,6 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
   </div>
 </section>
 
-<section class="block" id="abstract">
-  <div class="wrap">
-    <div class="shead"><h2>Abstract</h2><div class="rule"></div></div>
-    <div class="text abstract rv">
-<!-- gen:abstract -->
-      <p>Robots learn manipulation in simulation, but simulation-ready articulated assets are scarce: a door, a drawer, or a
-      lid is useful only if a simulated robot can operate it. We present RoboCodeVerse, which writes articulated objects as
-      3D code and verifies them in a physics simulator inside the generation loop. After every revision, a simulated gripper
-      tests whether each articulated part can be opened and closed, and failures are returned to the coding model as
-      quantitative diagnostics. Removing the simulator from the loop lowers the proportion of verified assets from 51.0% to
-      7.5%. Because assets can be generated on demand, we can measure how a policy scales with the number of assets. A
-      policy trained only on generated assets improves as the asset count grows from 10 to 10,000, rising from 20.5% to
-      58.1% success on held-out RoboCasa kitchen fixtures and from 3.1% to 50.4% on held-out PartNet-Mobility objects from
-      other categories. With 300 assets per source and the same training budget, policies trained on our kitchen assets lead
-      those trained on the kitchen categories of Articraft and PartNet-Mobility by 9.9 and 17.0 percentage points. In a
-      blinded real-robot evaluation, a policy trained on 3,000 generated assets opens a microwave door zero-shot in 9 of 10
-      trials, vs at most 5 for policies trained on existing libraries. More simulation-verified assets generated as code
-      thus yield better manipulation policies within the range we tested.</p>
-<!-- /gen:abstract -->
-    </div>
-  </div>
-</section>
-
 <section class="block" id="bibtex">
   <div class="wrap">
     <div class="shead"><h2>BibTeX</h2><div class="rule"></div></div>
@@ -1027,13 +1205,13 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 document.documentElement.classList.add("js");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const STATIC = reduce || /[?&]static\b/.test(location.search);   // ?static: everything shown at once (screenshots, print)
-const V = "assets/video/";
+const V = "assets/video/", V2 = "assets/v2/video/";
 
 // ------------------------------------------------------------ data
 // hero scenes: generated assets that pass the simulator's tests and a self-interpenetration screen of the rendered motion
-const SCENES = {"Kitchen": [["k_wall_oven", "Double wall oven"], ["k_microwave", "Countertop microwave"], ["k_dishwasher", "Dishwasher"], ["k_waffle", "Waffle maker"], ["k_freezer", "Upright freezer"], ["k_pantry", "Pantry cabinet"], ["k_espresso", "Espresso machine"], ["k_wine", "Wine cooler"], ["k_base_cabinet", "Base cabinet"]], "Bedroom": [["b_dresser6", "Six-drawer dresser"], ["b_nightstand", "Nightstand"], ["b_chest5", "Chest of drawers"], ["b_vanity", "Vanity desk"], ["b_blanket", "Blanket chest"], ["b_linen", "Linen press"], ["b_bedside", "Bedside table"], ["b_dresser7", "Seven-drawer dresser"], ["b_chifforobe", "Chifforobe"]], "Living room": [["l_credenza", "Credenza"], ["l_drum", "Drum side table"], ["l_window9", "Three-bay window"], ["l_butler", "Butler's tray table"], ["l_step", "Step end table"], ["l_chairside", "Chairside end table"], ["l_hex", "Hexagonal side table"], ["l_washstand", "Washstand"], ["l_bar", "Bar end table"]], "Office": [["o_study", "Study desk with hutch"], ["o_exec", "Executive desk"], ["o_printer2", "Laser printer"], ["o_writing", "Writing desk"], ["o_printer47", "Countertop printer"], ["o_tandem", "Two-person desk"], ["o_corner", "Corner desk"], ["o_printer34", "Desktop printer"], ["o_bauhaus", "Office desk"]], "Doors & windows": [["d_pocket", "French pocket doors"], ["w_twin", "Single-hung window"], ["d_heritage", "Door with transom"], ["w_box", "Box window"], ["d_bulkhead", "Cellar bulkhead"], ["w_casement", "Casement window"], ["d_closet", "Closet doors"], ["w_slide", "Sliding sash window"], ["d_barn", "Sliding barn door"]], "Small objects": [["s_jewelry", "Jewelry box"], ["s_toolchest", "Tool chest"], ["s_phone", "Flip phone"], ["s_chess", "Chess box"], ["s_watch", "Watch chest"], ["s_picnic", "Picnic basket"], ["s_toy", "Toy chest"], ["s_usb", "USB drive"], ["s_tea", "Wine box"]]};
-const SLUG = {"Kitchen": "kitchen", "Bedroom": "bedroom", "Living room": "living_room", "Office": "office", "Doors & windows": "doors_windows", "Small objects": "small_objects"};
-const FEATURED = [["k_microwave", "Microwave", "Kitchen"], ["s_toolchest", "Tool chest", "Small objects"], ["o_printer2", "Printer", "Office"], ["b_nightstand", "Nightstand", "Bedroom"]];
+const SCENES = {"Large appliances": [["k_wall_oven", "Double wall oven"], ["k_microwave", "Countertop microwave"], ["k_dishwasher", "Dishwasher"], ["k_freezer", "Upright freezer"], ["n_chest_freezer", "Chest freezer"], ["n_top_freezer_refrigerator", "Top-freezer refrigerator"], ["n_freestanding_range", "Freestanding range"], ["k_wine", "Wine cooler"], ["n_washing_machine", "Washing machine"]], "Countertop appliances": [["k_toaster_oven", "Toaster oven"], ["k_espresso", "Espresso machine"], ["k_air_fryer", "Air fryer"], ["k_waffle", "Waffle maker"], ["n_electric_kettle", "Electric kettle"], ["n_drip_coffee_maker", "Drip coffee maker"], ["n_slow_cooker", "Slow cooker"], ["n_bread_maker", "Bread maker"], ["n_panini_press", "Panini press"]], "Cabinets & storage": [["k_base_cabinet", "Base cabinet"], ["k_pantry", "Pantry cabinet"], ["k_trash", "Pull-out trash cabinet"], ["n_wall_cabinet", "Wall cabinet"], ["n_sideboard", "Sideboard"], ["n_china_hutch", "China hutch"], ["n_kitchen_cart", "Kitchen cart"], ["n_kitchen_island", "Kitchen island"], ["n_sink_base_cabinet", "Sink base cabinet"]], "Fixtures": [["n_gas_cooktop", "Gas cooktop"], ["n_range_hood", "Range hood"], ["n_kitchen_faucet", "Kitchen faucet"], ["n_pull_down_faucet", "Pull-down faucet"], ["n_pot_filler_faucet", "Pot filler faucet"], ["n_island_sink", "Island sink"], ["n_dish_rack", "Dish rack"], ["n_toilet", "Toilet"], ["n_island_sink2", "Island sink"]], "Furniture": [["b_nightstand", "Nightstand"], ["b_dresser6", "Dresser"], ["b_chest5", "Chest of drawers"], ["o_exec", "Executive desk"], ["o_writing", "Writing desk"], ["o_study", "Desk with hutch"], ["b_vanity", "Vanity desk"], ["l_drum", "Drum table"], ["l_hex", "Side table"]], "Doors": [["d_heritage", "Door with transom"], ["d_barn", "Barn door"], ["n_front_door", "Front door"], ["n_french_doors", "French doors"], ["d_pocket", "Pocket doors"], ["n_bifold_doors", "Bifold doors"], ["n_pivot_door", "Pivot door"], ["d_terrace", "Patio door"], ["n_automatic_sliding_doors", "Automatic sliding doors"]], "Windows": [["w_twin", "Single-hung window"], ["w_casement", "Casement window"], ["n_bay_window", "Bay window"], ["w_slide", "Sash window"], ["n_transom_window", "Transom window"], ["n_awning_window", "Awning window"], ["n_french_window", "French window"], ["n_steel_frame_window", "Steel-frame window"], ["n_picture_window", "Picture window"]], "Electronics": [["o_printer2", "Laser printer"], ["n_all_in_one_printer", "All-in-one printer"], ["o_laptop", "Laptop"], ["s_phone", "Flip phone"], ["s_usb", "USB drive"], ["n_office_printer", "Office printer"], ["n_laptop", "Laptop"], ["n_swivel_usb_drive", "Swivel USB drive"], ["s_usb1", "USB drive"]], "Cases & containers": [["s_toolchest", "Tool chest"], ["s_jewelry", "Jewelry box"], ["s_watch", "Watch box"], ["b_blanket", "Blanket chest"], ["s_toy", "Toy chest"], ["o_safe", "Safe"], ["n_briefcase", "Briefcase"], ["s_bottle", "Water bottle"], ["n_pump_bottle", "Pump bottle"]]};
+const SLUG = {"Large appliances": "large_appliances", "Countertop appliances": "countertop_appliances", "Cabinets & storage": "cabinets_storage", "Fixtures": "fixtures", "Furniture": "furniture", "Doors": "doors", "Windows": "windows", "Electronics": "electronics", "Cases & containers": "cases_containers"};
+const FEATURED = [["k_microwave", "Microwave", "Large appliances"], ["s_toolchest", "Tool chest", "Cases & containers"], ["o_printer2", "Printer", "Electronics"], ["b_nightstand", "Nightstand", "Furniture"]];
 const FTL = {"k_microwave": [["door_hinge", "door", "hinge", 0.417, 1.375], ["upper_dial_joint", "upper_dial", "hinge", 1.75, 2.708], ["lower_dial_joint", "lower_dial", "hinge", 3.083, 4.042], ["turntable_joint", "turntable", "hinge", 4.417, 5.375]], "s_toolchest": [["carcass_to_lid", "lid", "hinge", 0.417, 1.375], ["carcass_to_drawer_top", "drawer_top", "slide", 1.75, 2.708], ["carcass_to_drawer_mid", "drawer_mid", "slide", 3.083, 4.042], ["carcass_to_drawer_bot", "drawer_bot", "slide", 4.417, 5.375]], "o_printer2": [["cassette_slide", "paper_cassette", "slide", 0.417, 1.375], ["toner_door_hinge", "front_toner_door", "hinge", 1.75, 2.708], ["paper_stop_hinge", "paper_stop_flap", "hinge", 3.083, 4.042]], "b_nightstand": [["upper_drawer_slide", "upper_drawer", "slide", 0.417, 1.375], ["lower_drawer_slide", "lower_drawer", "slide", 1.75, 2.708]]};
 const ROLL = [
   ["microwave", "Microwave", true, "opened 92%"], ["fridge", "Refrigerator", true, "opened 91%"],
@@ -1071,31 +1249,111 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
   }
 }, { rootMargin: "120px 0px", threshold: 0.15 }) : null;
 
-// ------------------------------------------------------------ hero: scene tabs, one 3x3 grid per scene; only the active scene's clips load
-const mosaic = document.getElementById("mosaic"), sceneNames = Object.keys(SCENES);
+// ------------------------------------------------------------ hero: scene tabs (Overview first), one reused 3x3 grid of 9 videos.
+// Auto-advance: Overview holds two clip loops, every other tab one loop plus the fade; a progress bar runs on the active tab.
+// It pauses on hover, off screen and in hidden tabs, never runs with reduced motion, and stops for good on any click on
+// the tabs or the grid.  Swaps crossfade: the outgoing frame is frozen on a canvas over each cell and faded out once the
+// new clip (or its preloaded poster) is there, so the grid is never blank.
+const OVERVIEW = ["k_wall_oven", "n_china_hutch", "s_toolchest", "d_barn", "k_espresso", "b_dresser6", "n_bay_window", "o_printer2", "n_island_sink"];
+const HOME = {};
+Object.entries(SCENES).forEach(([s, rows]) => rows.forEach(([k, l]) => { HOME[k] = [s, l]; }));
+const TABS = [["Overview", OVERVIEW.map(k => [k, HOME[k][1]])], ...Object.entries(SCENES)];
+const TAB = Object.fromEntries(TABS), tabNames = TABS.map(t => t[0]);
+const LOOP = 104 / 24;                                        // every hero clip: 104 frames at 24 fps
+const HOLD = { first: 2 * LOOP + 0.4, other: LOOP + 0.9 };    // seconds on screen per tab
+const mosaic = document.getElementById("mosaic"), scenesEl = document.getElementById("scenes");
 mosaic.innerHTML = Array.from({ length: 9 }, (_, i) =>
   `<figure class="tile" style="--i:${i}"><video data-auto muted loop playsinline preload="none" data-off="${(i * 0.48).toFixed(2)}"></video>` +
-  `<button type="button" class="codebtn">&lt;/&gt;</button><figcaption class="lbl"></figcaption></figure>`).join("");
+  `<canvas class="ghost" aria-hidden="true"></canvas><button type="button" class="codebtn">&lt;/&gt;</button><figcaption class="lbl"></figcaption></figure>`).join("");
 const tiles = [...mosaic.querySelectorAll(".tile")];
-let curScene = sceneNames[0];
-function showScene(name, user) {
-  curScene = name;
-  document.querySelectorAll("#scenes button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === name)));
-  SCENES[name].forEach(([k, label], i) => {
-    const t = tiles[i], v = t.querySelector("video"), b = t.querySelector(".codebtn");
-    t.dataset.k = k; t.querySelector(".lbl").textContent = label;
-    b.setAttribute("aria-label", "Show the program of the " + label.toLowerCase());
-    v.setAttribute("aria-label", label + " opening and closing");
-    v.pause(); v.poster = V + "hero/" + k + ".jpg"; v.src = V + "hero/" + k + ".mp4"; v.dataset.seeked = "";
-    if (user && !reduce && v.dataset.vis) { v.preload = "auto"; v.play().catch(() => {}); }
+let curScene = tabNames[0];
+const posters = {};
+function warm(name) {                                         // next tab: posters into the image cache, clips into the HTTP cache
+  if (warm[name]) return; warm[name] = 1;
+  TAB[name].forEach(([k]) => {
+    const im = new Image(); im.decoding = "async"; im.src = V2 + "hero/" + k + ".jpg"; posters[k] = im;
+    if (/^https?:/.test(location.protocol)) fetch(V2 + "hero/" + k + ".mp4").catch(() => {});
   });
-  if (user && !reduce) { mosaic.classList.remove("swap"); void mosaic.offsetWidth; mosaic.classList.add("swap"); }
 }
-document.getElementById("scenes").innerHTML = sceneNames.map(n => `<button type="button" data-s="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join("");
-document.querySelectorAll("#scenes button").forEach(b => b.addEventListener("click", () => showScene(b.dataset.s, true)));
-showScene(curScene, false);
+function fill(t, i, k, label, fade) {
+  const v = t.querySelector("video"), g = t.querySelector(".ghost"), b = t.querySelector(".codebtn");
+  if (fade) {
+    try {
+      const w = v.videoWidth || 432, h = v.videoHeight || 432, ctx = g.getContext("2d");
+      g.width = w; g.height = h;
+      const im = posters[t.dataset.k];
+      if (v.readyState >= 2 && v.videoWidth) ctx.drawImage(v, 0, 0, w, h);
+      else if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, w, h);
+      else fade = false;
+    } catch (_) { fade = false; }
+    if (fade) { g.style.transition = "none"; g.style.opacity = "1"; }
+  }
+  t.dataset.k = k;
+  const lbl = t.querySelector(".lbl");
+  if (!fade) lbl.textContent = label;
+  b.setAttribute("aria-label", "Show the program of the " + label.toLowerCase());
+  v.setAttribute("aria-label", label + " opening and closing");
+  v.pause(); v.poster = V2 + "hero/" + k + ".jpg"; v.src = V2 + "hero/" + k + ".mp4";
+  const off = parseFloat(v.dataset.off || "0");
+  v.dataset.seeked = "1";
+  v.addEventListener("loadedmetadata", () => { try { v.currentTime = off % (v.duration || LOOP); } catch (_) {} }, { once: true });
+  if (!reduce && v.dataset.vis) { v.preload = "auto"; v.play().catch(() => {}); }
+  if (fade) {
+    let done = false;
+    const out = () => { if (done) return; done = true; requestAnimationFrame(() => { g.style.transition = `opacity 0.6s ease ${i * 45}ms`; g.style.opacity = "0"; lbl.textContent = label; }); };
+    v.addEventListener("seeked", out, { once: true }); v.addEventListener("loadeddata", () => setTimeout(out, 120), { once: true }); setTimeout(out, 700);
+  }
+}
+function keepTabVisible() {                                   // narrow screens: scroll the tab row sideways only, never the page
+  const b = scenesEl.querySelector('button[aria-pressed="true"]');
+  if (!b || scenesEl.scrollWidth <= scenesEl.clientWidth + 1) return;
+  const left = Math.max(0, b.offsetLeft - (scenesEl.clientWidth - b.offsetWidth) / 2);
+  if (reduce) scenesEl.scrollLeft = left; else scenesEl.scrollTo({ left, behavior: "smooth" });
+}
+const bar = document.createElement("span"); bar.className = "pbar"; bar.setAttribute("aria-hidden", "true");
+function showScene(name, how) {
+  curScene = name;
+  scenesEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === name)));
+  const fade = how !== "init" && !reduce;
+  TAB[name].forEach(([k, label], i) => fill(tiles[i], i, k, label, fade));
+  const active = scenesEl.querySelector('button[aria-pressed="true"]');
+  if (auto.on && active) { bar.style.transform = "scaleX(0)"; active.appendChild(bar); }
+  keepTabVisible();
+}
+const auto = { on: !reduce && !STATIC, t: 0, last: 0, hover: false, vis: true };
+function stopAuto() {
+  if (!auto.on) return;
+  auto.on = false; scenesEl.classList.remove("auto"); bar.remove();
+}
+function autoStep(now) {
+  if (!auto.on) return;
+  const dt = auto.last ? Math.min(0.1, (now - auto.last) / 1000) : 0;
+  auto.last = now;
+  if (!auto.hover && auto.vis && !document.hidden) {
+    const hold = curScene === tabNames[0] ? HOLD.first : HOLD.other, next = tabNames[(tabNames.indexOf(curScene) + 1) % tabNames.length];
+    auto.t += dt;
+    if (auto.t > hold - 2.2) warm(next);
+    if (auto.t >= hold) { auto.t = 0; showScene(next, "auto"); }
+    bar.style.transform = `scaleX(${Math.min(1, auto.t / hold).toFixed(4)})`;
+  }
+  requestAnimationFrame(autoStep);
+}
+const SHORT = { "Countertop appliances": "Countertop", "Cabinets & storage": "Cabinets" };   // tab text; the full name is the title
+scenesEl.innerHTML = tabNames.map((n, i) => (i === 5 ? '<i class="row-break" aria-hidden="true"></i>' : "") +
+  `<button type="button" data-s="${esc(n)}" aria-pressed="false"${SHORT[n] ? ` title="${esc(n)}" aria-label="${esc(n)}"` : ""}>${esc(SHORT[n] || n)}</button>`).join("");
+scenesEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { stopAuto(); if (b.dataset.s !== curScene) showScene(b.dataset.s, "user"); }));
+mosaic.addEventListener("click", stopAuto);
+mosaic.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") auto.hover = true; });
+mosaic.addEventListener("pointerleave", () => { auto.hover = false; });
+if (auto.on) {
+  scenesEl.classList.add("auto");
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { auto.vis = es[es.length - 1].isIntersecting; }, { threshold: 0.2 }).observe(document.getElementById("demo"));
+  requestAnimationFrame(autoStep);
+}
+showScene(curScene, "init");
 tiles.forEach(t => t.querySelector(".codebtn").addEventListener("click", () => {
-  loadProgram(t.dataset.k, curScene, false);
+  stopAuto();
+  loadProgram(t.dataset.k, HOME[t.dataset.k][0], false);
   document.getElementById("program").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }));
 
@@ -1104,7 +1362,7 @@ const CODE_LOADING = {};
 function needCode(scene) {
   const slug = SLUG[scene];
   if (!CODE_LOADING[slug]) CODE_LOADING[slug] = new Promise((ok, no) => {
-    const s = document.createElement("script"); s.src = "assets/code/" + slug + ".js"; s.async = true;
+    const s = document.createElement("script"); s.src = "assets/v2/code/" + slug + ".js"; s.async = true;
     s.onload = ok; s.onerror = no; document.head.appendChild(s);
   });
   return CODE_LOADING[slug];
@@ -1165,8 +1423,120 @@ function setActive(i) {
   document.getElementById("pwhat1").textContent = a.length ? "builds " + child : "geometry, one mesh per part";
   document.getElementById("pwhat2").textContent = b.length ? "defines " + joint : "links and joints";
 }
+// ------------------------------------------------------------ code -> part (featured programs; round 2, Ziyao 12-04)
+// While the program is "walked", the link whose code is centred in model.py is shown highlighted on the asset (a still at the
+// clip's rest frame, crossfaded) and named in the chip; then the joint-motion clip plays with the joint -> code highlight.
+// Scrolling, hovering or clicking code (model.py or robot.urdf) highlights the part that code builds.
+const PARTS = {"k_microwave":{"order":["chassis","door","door_handle","door_latch","upper_dial","lower_dial","roller_ring","turntable"],"links":{"chassis":{"name":"Chassis","what":"base","joint":null,"py":[[121,129],[131,229]],"pyMain":[131,229],"urdf":[[5,8]],"img":true},"door":{"name":"Door","what":"revolute, 0 to 95°","joint":"door_hinge","py":[[231,284]],"pyMain":[231,284],"urdf":[[9,12],[37,43]],"img":true},"door_handle":{"name":"Door handle","what":"fixed","joint":"door_to_handle","py":[[286,303]],"pyMain":[286,303],"urdf":[[13,16],[44,48]],"img":true},"door_latch":{"name":"Door latch","what":"fixed","joint":"door_to_latch","py":[[305,317]],"pyMain":[305,317],"urdf":[[17,20],[49,53]],"img":true},"upper_dial":{"name":"Upper dial","what":"revolute, 0 to 300°","joint":"upper_dial_joint","py":[[348,362]],"pyMain":[348,362],"urdf":[[21,24],[54,60]],"img":true},"lower_dial":{"name":"Lower dial","what":"revolute, 0 to 300°","joint":"lower_dial_joint","py":[[364,377]],"pyMain":[364,377],"urdf":[[25,28],[61,67]],"img":true},"roller_ring":{"name":"Roller ring","what":"continuous, follows turntable_joint","joint":"roller_ring_joint","py":[[379,406]],"pyMain":[379,406],"urdf":[[29,32],[75,82]],"img":true},"turntable":{"name":"Turntable","what":"continuous","joint":"turntable_joint","py":[[408,427]],"pyMain":[408,427],"urdf":[[33,36],[68,74]],"img":true}}},"s_toolchest":{"order":["carcass","lid","top_tote_handle","side_handle_left","side_handle_right","drawer_top","drawer_mid","drawer_bot"],"links":{"carcass":{"name":"Carcass","what":"base","joint":null,"py":[[141,293]],"pyMain":[141,293],"urdf":[[5,8]],"img":true},"lid":{"name":"Lid","what":"revolute, 0 to 105°","joint":"carcass_to_lid","py":[[296,372]],"pyMain":[296,372],"urdf":[[9,12],[37,43]],"img":true},"top_tote_handle":{"name":"Top tote handle","what":"fixed","joint":"lid_to_top_handle","py":[[375,400]],"pyMain":[375,400],"urdf":[[13,16],[44,48]],"img":true},"side_handle_left":{"name":"Side handle left","what":"fixed","joint":"carcass_to_side_handle_left","py":[[403,432],[484,484]],"pyMain":[403,432],"urdf":[[17,20],[49,53]],"img":true},"side_handle_right":{"name":"Side handle right","what":"fixed","joint":"carcass_to_side_handle_right","py":[[485,485],[403,432]],"pyMain":[403,432],"urdf":[[21,24],[54,58]],"img":true},"drawer_top":{"name":"Drawer top","what":"prismatic, 0 to 20 cm","joint":"carcass_to_drawer_top","py":[[435,477],[486,486]],"pyMain":[435,477],"urdf":[[25,28],[59,65]],"img":true},"drawer_mid":{"name":"Drawer mid","what":"prismatic, 0 to 20 cm","joint":"carcass_to_drawer_mid","py":[[487,487],[435,477]],"pyMain":[435,477],"urdf":[[29,32],[66,72]],"img":true},"drawer_bot":{"name":"Drawer bot","what":"prismatic, 0 to 20 cm","joint":"carcass_to_drawer_bot","py":[[488,488],[435,477]],"pyMain":[435,477],"urdf":[[33,36],[73,79]],"img":true}}},"o_printer2":{"order":["chassis_base","base_feet","paper_cassette","cassette_grip","front_toner_door","manual_feed_guide","toner_cartridge","control_panel","paper_stop_flap"],"links":{"chassis_base":{"name":"Chassis base","what":"base","joint":null,"py":[[250,260],[263,456]],"pyMain":[263,456],"urdf":[[5,8]],"img":true},"base_feet":{"name":"Base feet","what":"fixed","joint":"chassis_to_feet","py":[[459,475]],"pyMain":[459,475],"urdf":[[9,12],[41,45]],"img":true},"paper_cassette":{"name":"Paper cassette","what":"prismatic, 0 to 24 cm","joint":"cassette_slide","py":[[478,551]],"pyMain":[478,551],"urdf":[[13,16],[46,52]],"img":true},"cassette_grip":{"name":"Cassette grip","what":"fixed","joint":"cassette_to_grip","py":[[554,570]],"pyMain":[554,570],"urdf":[[17,20],[53,57]],"img":true},"front_toner_door":{"name":"Front toner door","what":"revolute, 0 to 85°","joint":"toner_door_hinge","py":[[573,623]],"pyMain":[573,623],"urdf":[[21,24],[58,64]],"img":true},"manual_feed_guide":{"name":"Manual feed guide","what":"fixed","joint":"door_to_manual_feed","py":[[626,646]],"pyMain":[626,646],"urdf":[[25,28],[65,69]],"img":true},"toner_cartridge":{"name":"Toner cartridge","what":"fixed","joint":"chassis_to_cartridge","py":[[649,690]],"pyMain":[649,690],"urdf":[[29,32],[70,74]],"img":true},"control_panel":{"name":"Control panel","what":"fixed","joint":"chassis_to_panel","py":[[693,735]],"pyMain":[693,735],"urdf":[[33,36],[75,79]],"img":true},"paper_stop_flap":{"name":"Paper stop flap","what":"revolute, 0 to 90°","joint":"paper_stop_hinge","py":[[738,752]],"pyMain":[738,752],"urdf":[[37,40],[80,86]],"img":true}}},"b_nightstand":{"order":["carcass","plinth_base","carcass_top","back_panel","upper_drawer","upper_handle","lower_drawer","lower_handle"],"links":{"carcass":{"name":"Carcass","what":"base","joint":null,"py":[[246,255],[258,323]],"pyMain":[258,323],"urdf":[[5,8]],"img":true},"plinth_base":{"name":"Plinth base","what":"fixed","joint":"carcass_to_plinth","py":[[326,375]],"pyMain":[326,375],"urdf":[[9,12],[37,41]],"img":true},"carcass_top":{"name":"Carcass top","what":"fixed","joint":"carcass_to_top","py":[[378,389]],"pyMain":[378,389],"urdf":[[13,16],[42,46]],"img":true},"back_panel":{"name":"Back panel","what":"fixed","joint":"carcass_to_back","py":[[392,403]],"pyMain":[392,403],"urdf":[[17,20],[47,51]],"img":true},"upper_drawer":{"name":"Upper drawer","what":"prismatic, 0 to 30 cm","joint":"upper_drawer_slide","py":[[406,463],[519,519]],"pyMain":[406,463],"urdf":[[21,24],[52,58]],"img":true},"upper_handle":{"name":"Upper handle","what":"fixed","joint":"upper_drawer_to_handle","py":[[466,497],[520,520]],"pyMain":[466,497],"urdf":[[25,28],[59,63]],"img":true},"lower_drawer":{"name":"Lower drawer","what":"prismatic, 0 to 30 cm","joint":"lower_drawer_slide","py":[[521,521],[406,463]],"pyMain":[406,463],"urdf":[[29,32],[64,70]],"img":true},"lower_handle":{"name":"Lower handle","what":"fixed","joint":"lower_drawer_to_handle","py":[[522,522],[466,497]],"pyMain":[466,497],"urdf":[[33,36],[71,75]],"img":true}}}};
+const PART_MS = 1750;
+const PA = [document.getElementById("ppa"), document.getElementById("ppb")];
+let paI = 0, paTok = 0;
+function partImg(src) {                                      // crossfade between two stills; null = back to the clip's rest frame
+  if (!src) { PA.forEach(x => x.classList.remove("on")); return; }
+  const cur = PA[paI], nx = PA[paI ^ 1], tok = ++paTok;
+  if (cur.classList.contains("on") && cur.dataset.src === src) return;
+  const swap = () => { if (tok !== paTok) return; nx.classList.add("on"); cur.classList.remove("on"); paI ^= 1; };
+  nx.dataset.src = src;
+  if (nx.getAttribute("src") === src && nx.complete && nx.naturalWidth) { swap(); return; }
+  nx.onload = swap; nx.src = src;
+}
+function rangesIdx(rs) { const out = []; (rs || []).forEach(([a, b]) => { for (let i = a; i <= b; i++) out.push(i); }); return out; }
+function centrePane(pane, r) {                               // centre a block in its pane (its top if it is taller than the pane)
+  const ea = pane.children[r[0]], eb = pane.children[r[1]] || ea; if (!ea) return;
+  const h = eb.offsetTop + eb.offsetHeight - ea.offsetTop;
+  const top = Math.max(0, h > pane.clientHeight * 0.9 ? ea.offsetTop - 8 : ea.offsetTop - (pane.clientHeight - h) / 2);
+  pane._prog = performance.now();
+  if (reduce) pane.scrollTop = top; else pane.scrollTo({ top, behavior: "smooth" });
+}
+function showPart(link, skip) {
+  const x = P.parts && P.parts.links[link]; if (!x) return;
+  P.part = link;
+  const chip = document.getElementById("pjoint");
+  chip.textContent = x.name + " · " + x.what; chip.classList.add("on");
+  mark(P.py, rangesIdx(x.py)); mark(P.urdf, rangesIdx(x.urdf));
+  if (skip !== P.py && x.pyMain) centrePane(P.py, x.pyMain);
+  if (skip !== P.urdf && x.urdf.length) centrePane(P.urdf, x.urdf[x.urdf.length - 1]);
+  document.getElementById("pwhat1").textContent = "builds " + link;
+  document.getElementById("pwhat2").textContent = x.joint ? "defines " + x.joint : "defines " + link;
+  partImg(x.img ? V2 + "code/parts/" + P.key + "/" + link + ".jpg" : null);
+}
+function owners(pp, field) {                                 // line -> link (the first link listed wins a shared block)
+  const own = [];
+  pp.order.forEach(n => rangesIdx(pp.links[n][field]).forEach(i => { if (own[i] === undefined) own[i] = n; }));
+  return own;
+}
+function lineAt(pane, y) {
+  const ch = pane.children; let lo = 0, hi = ch.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ch[mid].offsetTop <= y) lo = mid; else hi = mid - 1; }
+  return lo;
+}
+function userHold(ms) {                                      // the reader takes over: clip back to its rest frame, walk paused
+  if (!P.parts) return;
+  P.mode = "user"; P.holdUntil = performance.now() + (ms || 5000);
+  if (STATIC) return;                                        // reduced motion: the clip is the reader's to play
+  if (!P.v.paused) P.v.pause();
+  try { P.v.currentTime = 0; } catch (_) {}
+}
+function startWalk() { P.mode = "walk"; P.walkI = 0; P.walkLast = 0; P.active = -2; }
+function walkStep(now) {
+  if (STATIC) return;
+  if (P.mode === "user") { if (now < P.holdUntil) return; P.mode = "walk"; P.walkLast = 0; if (P.walkI >= P.parts.order.length) P.walkI = 0; }
+  if (P.mode !== "walk" || now - P.walkLast < PART_MS) return;
+  const ord = P.parts.order;
+  if (P.walkI >= ord.length) {                               // every part shown: play the joint motion
+    P.mode = "motion"; P.active = -2; P.part = null; partImg(null); mark(P.py, []); mark(P.urdf, []);
+    try { P.v.currentTime = 0; } catch (_) {}
+    P.v.play().catch(() => {});
+    return;
+  }
+  showPart(ord[P.walkI++]); P.walkLast = now;
+}
+function partsFor(key, featured) {
+  P.parts = featured && PARTS[key] ? PARTS[key] : null;
+  PA.forEach(x => { x.classList.remove("on"); x.removeAttribute("src"); x.dataset.src = ""; });
+  P.part = null; P.v.loop = !P.parts;
+  if (!P.parts) return;
+  P.pyOwn = owners(P.parts, "py"); P.urOwn = owners(P.parts, "urdf");
+  P.parts.order.forEach(n => { if (P.parts.links[n].img) { const im = new Image(); im.src = V2 + "code/parts/" + key + "/" + n + ".jpg"; } });
+  startWalk();
+}
+P.v.addEventListener("ended", () => { if (P.parts && P.mode === "motion") { try { P.v.currentTime = 0; } catch (_) {} startWalk(); } });
+[P.py, P.urdf].forEach(pane => {
+  const touched = () => { pane._uin = performance.now(); };  // wheel, touch, keys or a scrollbar drag: the reader scrolls this pane
+  ["wheel", "touchstart", "touchmove", "keydown", "mousedown"].forEach(ev => pane.addEventListener(ev, touched, { passive: true }));
+  pane.addEventListener("scroll", () => {
+    const now = performance.now();
+    if (!P.parts || (now - (pane._uin || -1e9) > 1200 && now - (pane._prog || -1e9) < 1500)) return;   // ignore our own smooth scrolls
+    userHold(6000);
+    const own = pane === P.py ? P.pyOwn : P.urOwn, link = own[lineAt(pane, pane.scrollTop + pane.clientHeight / 2)];
+    if (link && link !== P.part) showPart(link, pane);
+  }, { passive: true });
+  const pick = (e, ms) => {
+    if (!P.parts) return;
+    const l = e.target.closest(".l"); if (!l || l.parentNode !== pane) return;
+    const own = pane === P.py ? P.pyOwn : P.urOwn, link = own[Array.prototype.indexOf.call(pane.children, l)];
+    if (!link) return;
+    userHold(ms);
+    if (link !== P.part) showPart(link, pane);
+  };
+  let lx = -1, ly = -1;                                      // only a moving pointer counts, not code scrolling under a resting one
+  pane.addEventListener("mousemove", e => { if (e.clientX === lx && e.clientY === ly) return; lx = e.clientX; ly = e.clientY; pick(e, 5000); });
+  pane.addEventListener("click", e => pick(e, 9000));
+});
+
 function tick(now) {
-  if (P.code && P.vis) {
+  if (P.code && P.vis && P.parts) {                            // featured: walk the parts, then the joint motion
+    walkStep(now);
+    const own = STATIC && !P.v.paused && P.v.currentTime > 0;  // reduced motion: the reader pressed play
+    if (own && P.part) { partImg(null); P.part = null; P.active = -2; }
+    if (P.mode === "motion" || own) {
+      const t = P.v.currentTime || 0, tl = P.tl;
+      let i = -1;
+      for (let k = 0; k < tl.length; k++) if (t >= tl[k][3] - 0.05) i = k;
+      if (tl.length && t > tl[tl.length - 1][4] + 0.9) i = -1;
+      setActive(i);
+    }
+  } else if (P.code && P.vis) {
     const t = P.v.currentTime || 0, tl = P.tl;
     let i = -1;
     for (let k = 0; k < tl.length; k++) if (t >= tl[k][3] - 0.05) i = k;
@@ -1183,14 +1553,15 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 async function loadProgram(key, scene, featured) {
-  P.key = key; P.started = true;
+  P.key = key; P.started = true; P.code = null;
   document.querySelectorAll("#pseg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === key && featured)));
   const label = (SCENES[scene].find(r => r[0] === key) || [key, key])[1];
   document.getElementById("pname").textContent = label;
   P.py.innerHTML = P.urdf.innerHTML = '<div class="msg">loading the program&hellip;</div>';
-  const clip = featured ? V + "code/" + key : V + "hero/" + key;
-  P.v.poster = clip + ".jpg"; P.v.src = clip + ".mp4";
-  if (!reduce && P.vis) { P.v.preload = "auto"; P.v.play().catch(() => {}); }
+  const clip = featured ? V2 + "code/" + key : V2 + "hero/" + key;
+  partsFor(key, featured);
+  P.v.poster = P.parts ? V2 + "code/parts/" + key + "/_rest.jpg" : clip + ".jpg"; P.v.src = clip + ".mp4";
+  if (!reduce && P.vis) { P.v.preload = "auto"; if (!P.parts) P.v.play().catch(() => {}); }
   try { await needCode(scene); } catch (_) { P.py.innerHTML = '<div class="msg">The program could not be loaded.</div>'; return; }
   if (P.key !== key) return;
   const c = window.RCV_CODE[key];
@@ -1199,7 +1570,8 @@ async function loadProgram(key, scene, featured) {
   P.urdf.innerHTML = lines(c.urdf, XMLRE, ["c", "t", "a", "v", "t"]);
   P.py.scrollTop = 0; P.urdf.scrollTop = 0;
   document.getElementById("pprompt").innerHTML = `<span>prompt</span>${esc(c.p)}`;
-  if (reduce || STATIC) { setActive(0); }
+  if (P.parts) { startWalk(); if (STATIC) showPart(P.parts.order[0]); }
+  else if (reduce || STATIC) { setActive(0); }
 }
 document.getElementById("pseg").innerHTML = FEATURED.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(n)}</button>`).join("");
 document.querySelectorAll("#pseg button").forEach((b, i) => b.addEventListener("click", () => loadProgram(FEATURED[i][0], FEATURED[i][2], true)));
@@ -1210,12 +1582,142 @@ if (reduce) P.v.controls = true;
   new IntersectionObserver(es => {
     for (const e of es) {
       P.vis = e.isIntersecting;
-      if (e.isIntersecting) { go(); if (!reduce) { P.v.preload = "auto"; P.v.play().catch(() => {}); } }
+      if (e.isIntersecting) { go(); if (!reduce) { P.v.preload = "auto"; if (!P.parts || P.mode === "motion") P.v.play().catch(() => {}); } }
       else if (!P.v.paused) P.v.pause();
     }
   }, { rootMargin: "200px 0px", threshold: 0.05 }).observe(document.querySelector(".ide"));
 })();
 requestAnimationFrame(tick);
+
+// ------------------------------------------------------------ chart point tooltips (Ziyao 12-04 21:50): hover, focus or tap a point
+// and a box AT that point gives its configuration and value (the lines of its <title>, written by page_numbers.py).  The
+// nearest point within 24 px wins, so targets are larger than the marks; the point gets a ring; the box stays inside the
+// chart box (figure.chartbox or .minichart).  The mini chart in the first view: a click elsewhere opens the full charts.
+(function () {
+  const svgs = [...document.querySelectorAll("svg.chart")].filter(s => s.querySelector(".pt[data-y]"));
+  let open = null;                                            // [svg, point] of the box on screen
+  function hideAll() { if (open) { open[2].hidden = true; open[1].classList.remove("on"); open = null; } }
+  svgs.forEach(svg => {
+    const box = svg.closest(".chartbox, .minichart") || svg.parentNode;
+    const tip = document.createElement("div");
+    tip.className = "ptip"; tip.hidden = true; tip.setAttribute("role", "tooltip");
+    tip.id = "ptip-" + Math.random().toString(36).slice(2, 8);
+    box.appendChild(tip);
+    const pts = [...svg.querySelectorAll(".pt[data-y]")];
+    pts.forEach(g => {                                         // the <title> becomes our box (no second, native tooltip)
+      const t = g.querySelector("title"); if (!t) return;
+      g._lines = t.textContent.split("\n"); t.remove();
+      g.setAttribute("role", "img"); g.setAttribute("aria-label", g._lines.join(". "));
+    });
+    const centre = (g, cx) => {                                 // a point's centre in client px (a line: under the pointer)
+      const m = svg.getScreenCTM(); if (!m) return null;
+      const y = +g.dataset.y;
+      if (g.dataset.x0 !== undefined) {
+        const a = new DOMPoint(+g.dataset.x0, y).matrixTransform(m), b = new DOMPoint(+g.dataset.x1, y).matrixTransform(m);
+        return { x: cx === undefined ? b.x - (b.x - a.x) * 0.18 : Math.max(a.x, Math.min(b.x, cx)), y: a.y, a: a.x, b: b.x };
+      }
+      const p = new DOMPoint(+g.dataset.x, y).matrixTransform(m);
+      return { x: p.x, y: p.y };
+    };
+    function nearest(e, r) {
+      let best = null, bd = r;
+      pts.forEach(g => {
+        if (getComputedStyle(g).opacity === "0") return;
+        const c = centre(g, e.clientX); if (!c) return;
+        let d;
+        if (c.a !== undefined) d = e.clientX >= c.a - 4 && e.clientX <= c.b + 4 ? Math.abs(e.clientY - c.y) * 1.6 : Infinity;   // the line counts less
+        else d = Math.hypot(e.clientX - c.x, e.clientY - c.y);
+        if (d < bd) { bd = d; best = g; }
+      });
+      return best;
+    }
+    function show(g, cx) {
+      if (open && open[1] === g && cx === undefined) return;
+      hideAll();
+      const c = centre(g, cx); if (!c) return;
+      tip.innerHTML = g._lines.map((l, i) => i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`).join("");
+      tip.hidden = false; g.classList.add("on"); g.setAttribute("aria-describedby", tip.id); g._at = performance.now();
+      open = [svg, g, tip];
+      const B = box.getBoundingClientRect(), pad = 4, gap = 13;
+      tip.style.maxWidth = Math.min(300, B.width - 2 * pad) + "px";
+      tip.style.left = "0px"; tip.style.top = "0px";
+      const w = tip.offsetWidth, h = tip.offsetHeight, px = c.x - B.left, py = c.y - B.top;
+      const clampX = x => Math.max(pad, Math.min(B.width - w - pad, x)), clampY = y => Math.max(pad, Math.min(B.height - h - pad, y));
+      const cand = [                                            // above, below, right, left of the point; the first that fits
+        [clampX(px - w / 2), py - gap - h], [clampX(px - w / 2), py + gap],
+        [px + gap, clampY(py - h / 2)], [px - gap - w, clampY(py - h / 2)],
+      ];
+      const fits = ([x, y]) => x >= pad - 0.5 && y >= pad - 0.5 && x + w <= B.width - pad + 0.5 && y + h <= B.height - pad + 0.5;
+      const [x, y] = cand.find(fits) || [clampX(px - w / 2), clampY(py - gap - h)];
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }
+    let lastType = "mouse";
+    svg.addEventListener("pointerdown", e => { lastType = e.pointerType; });
+    svg.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const g = nearest(e, 24);
+      if (g) { show(g, g.dataset.x0 !== undefined ? e.clientX : undefined); svg.style.cursor = "pointer"; }
+      else { if (open && open[0] === svg && document.activeElement !== open[1]) hideAll(); svg.style.cursor = ""; }
+    });
+    svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && open && open[0] === svg && document.activeElement !== open[1]) hideAll(); });
+    svg.addEventListener("click", e => {
+      const g = nearest(e, lastType === "mouse" ? 24 : 28);
+      if (lastType !== "mouse" && g) {                          // touch / pen: tap toggles the box, and never navigates
+        e.preventDefault(); e.stopPropagation();
+        if (open && open[1] === g && performance.now() - (g._at || 0) > 450) hideAll();   // (a tap also focuses: that first show stays)
+        else show(g, g.dataset.x0 !== undefined ? e.clientX : undefined);
+      }
+    });
+    pts.forEach(g => {
+      g.addEventListener("focus", () => show(g));
+      g.addEventListener("blur", () => { if (open && open[1] === g) hideAll(); });
+    });
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideAll(); });
+  document.addEventListener("click", e => { if (open && !open[0].contains(e.target)) hideAll(); });
+  window.addEventListener("resize", hideAll);
+  // the first-view chart: a click anywhere but on its link opens the full charts (the link itself is the keyboard route)
+  const mini = document.querySelector(".minichart[data-href]");
+  if (mini) mini.addEventListener("click", e => {
+    if (e.defaultPrevented || e.target.closest("a")) return;
+    const a = mini.querySelector("a.more"); if (a) a.click();
+  });
+})();
+
+
+// ------------------------------------------------------------ Franka cards: detail panel on hover, keyboard focus or tap; Esc or a click elsewhere closes it
+(function () {
+  const items = [...document.querySelectorAll(".fitem")];
+  let ptr = "mouse";                                           // the last pointer type: a mouse hovers, a finger or pen taps
+  document.addEventListener("pointerdown", e => { ptr = e.pointerType; }, true);
+  const close = it => it.classList.remove("open");
+  const open = it => { items.forEach(x => { if (x !== it) close(x); }); it.classList.add("open"); it._at = performance.now(); };
+  items.forEach(it => {
+    const card = it.querySelector(".vcard");
+    it.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(it); });
+    it.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && document.activeElement !== card) close(it); });
+    card.addEventListener("focus", () => { if (ptr === "mouse" || card.matches(":focus-visible")) open(it); });
+    card.addEventListener("blur", () => close(it));
+    card.addEventListener("click", () => { if (ptr !== "mouse") (it.classList.contains("open") && performance.now() - it._at > 450 ? close : open)(it); });
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { items.forEach(close); if (document.activeElement && document.activeElement.closest(".fitem")) document.activeElement.blur(); } });
+  document.addEventListener("click", e => { if (!e.target.closest(".fitem")) items.forEach(close); });
+})();
+
+// ------------------------------------------------------------ chart tooltips: the gates bars (text = the segment's aria-label)
+(function () {
+  const segs = document.querySelectorAll(".gbar .seg"); if (!segs.length) return;
+  const tip = document.createElement("div"); tip.className = "gtip"; tip.hidden = true; document.body.appendChild(tip);
+  const show = el => { tip.textContent = el.getAttribute("aria-label"); tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+    tip.style.top = (r.top - h - 8 < 4 ? r.bottom + 8 : r.top - h - 8) + "px"; };
+  const hide = () => { tip.hidden = true; };
+  segs.forEach(el => { el.addEventListener("pointerenter", () => show(el)); el.addEventListener("pointerleave", hide);
+    el.addEventListener("focus", () => show(el)); el.addEventListener("blur", hide); });
+  addEventListener("scroll", hide, { passive: true });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+})();
 
 // ------------------------------------------------------------ rollouts
 document.getElementById("rollgrid").innerHTML = ROLL.map(([k, n, ok, r]) =>
@@ -1300,6 +1802,8 @@ function onView(el, fn, th = 0.4) {
   const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { fn(false); o.disconnect(); } }, { threshold: th });
   o.observe(el);
 }
+const MINI = document.querySelector(".minichart");
+if (MINI) onView(MINI, () => MINI.classList.add("on"), 0.5);
 onView(document.querySelector(".stats"), still => {
   if (still) return;
   document.querySelectorAll("[data-count]").forEach(el => {
