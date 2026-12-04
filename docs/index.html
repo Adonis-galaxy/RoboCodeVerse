@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b4ee6'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects">
-<meta property="og:image" content="assets/v2/video/hero/k_wall_oven.jpg">
+<meta property="og:image" content="assets/v2/video/hero2/k_wall_oven.jpg">
 <meta name="rcv-page" content="v2">
 <style>
 /* RoboCodeVerse project page v2 (2026-12-04; v1 2026-12-03). Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
@@ -327,6 +327,7 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 @media (min-width: 941px) { .hero .wrap { padding-block: 46px 48px; } .hero .links { margin-top: 20px; } .authors { margin-top: 20px; } }
 @media (max-width: 940px) { .minichart { max-width: 520px; } }
 @media (max-width: 480px) { .hero .wrap { padding-block: 24px 36px; gap: 26px; } .hero .sub { font-size: 16.5px; margin-top: 10px; } .authors { margin-top: 14px; font-size: 15px; line-height: 1.55; } .affil { margin-top: 6px; font-size: 13px; line-height: 1.5; } .notes { font-size: 13px; } .links { margin-top: 14px; gap: 8px; } .btn { height: 36px; padding: 0 11px; gap: 6px; font-size: 14px; } .btn .tag { font-size: 10px; } .minichart { margin-top: 12px; } .minichart .mini-h { font-size: 13.5px; } }
+@media (max-width: 380px) { .hero .wrap { padding-top: 12px; } .hero .links { margin-top: 10px; } .minichart { margin-top: 8px; } }   /* 360x780: the whole first-view chart above the fold */
 /* "Why a simulator": native 100 % stacked bar (gen:gates); neutral = also caught elsewhere, accent = simulator only */
 .gates { margin: 0; display: grid; gap: 10px; max-width: 760px; }
 .gates { --g1: #8a90ab; --g2: var(--acc); }
@@ -377,7 +378,7 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 .stage video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .stage .chip.bl { font-family: var(--font-mono); font-size: 12px; transition: background 0.2s; }
 .stage .chip.bl.on { background: rgba(74, 79, 224, 0.92); }
-.stage .part { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
+.stage .part { position: absolute; inset: 0; width: 100%; height: 100%; background-repeat: no-repeat; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
 .stage .part.on { opacity: 1; }
 .stage .chip.bl { max-width: calc(100% - 18px); white-space: normal; line-height: 1.35; }
 @media (max-width: 480px) { .stage .chip.bl { font-size: 11px; } }
@@ -713,7 +714,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="404.0" cy
       <div class="stage">
         <div class="screen">
           <video id="pvideo" muted loop playsinline preload="none" aria-label="The selected generated asset; its joints open one after another"></video>
-          <img class="part" id="ppa" alt="" aria-hidden="true"><img class="part" id="ppb" alt="" aria-hidden="true">
+          <div class="part" id="ppa" aria-hidden="true"></div><div class="part" id="ppb" aria-hidden="true"></div>
           <span class="chip tl" id="pname"></span><span class="chip bl" id="pjoint">at rest</span>
         </div>
         <p class="prompt" id="pprompt"></p>
@@ -1273,8 +1274,8 @@ const posters = {};
 function warm(name) {                                         // next tab: posters into the image cache, clips into the HTTP cache
   if (warm[name]) return; warm[name] = 1;
   TAB[name].forEach(([k]) => {
-    const im = new Image(); im.decoding = "async"; im.src = V2 + "hero/" + k + ".jpg"; posters[k] = im;
-    if (/^https?:/.test(location.protocol)) fetch(V2 + "hero/" + k + ".mp4").catch(() => {});
+    const im = new Image(); im.decoding = "async"; im.src = V2 + "hero2/" + k + ".jpg"; posters[k] = im;
+    if (/^https?:/.test(location.protocol)) fetch(V2 + "hero2/" + k + ".mp4").catch(() => {});
   });
 }
 function fill(t, i, k, label, fade) {
@@ -1295,7 +1296,7 @@ function fill(t, i, k, label, fade) {
   if (!fade) lbl.textContent = label;
   b.setAttribute("aria-label", "Show the program of the " + label.toLowerCase());
   v.setAttribute("aria-label", label + " opening and closing");
-  v.pause(); v.poster = V2 + "hero/" + k + ".jpg"; v.src = V2 + "hero/" + k + ".mp4";
+  v.pause(); v.poster = V2 + "hero2/" + k + ".jpg"; v.src = V2 + "hero2/" + k + ".mp4";
   const off = parseFloat(v.dataset.off || "0");
   v.dataset.seeked = "1";
   v.addEventListener("loadedmetadata", () => { try { v.currentTime = off % (v.duration || LOOP); } catch (_) {} }, { once: true });
@@ -1427,22 +1428,35 @@ function setActive(i) {
   document.getElementById("pwhat1").textContent = a.length ? "builds " + child : "geometry, one mesh per part";
   document.getElementById("pwhat2").textContent = b.length ? "defines " + joint : "links and joints";
 }
-// ------------------------------------------------------------ code -> part (featured programs; round 2, Ziyao 12-04)
-// While the program is "walked", the link whose code is centred in model.py is shown highlighted on the asset (a still at the
-// clip's rest frame, crossfaded) and named in the chip; then the joint-motion clip plays with the joint -> code highlight.
-// Scrolling, hovering or clicking code (model.py or robot.urdf) highlights the part that code builds.
-const PARTS = {"k_microwave":{"order":["chassis","door","door_handle","door_latch","upper_dial","lower_dial","roller_ring","turntable"],"links":{"chassis":{"name":"Chassis","what":"base","joint":null,"py":[[121,129],[131,229]],"pyMain":[131,229],"urdf":[[5,8]],"img":true},"door":{"name":"Door","what":"revolute, 0 to 95°","joint":"door_hinge","py":[[231,284]],"pyMain":[231,284],"urdf":[[9,12],[37,43]],"img":true},"door_handle":{"name":"Door handle","what":"fixed","joint":"door_to_handle","py":[[286,303]],"pyMain":[286,303],"urdf":[[13,16],[44,48]],"img":true},"door_latch":{"name":"Door latch","what":"fixed","joint":"door_to_latch","py":[[305,317]],"pyMain":[305,317],"urdf":[[17,20],[49,53]],"img":true},"upper_dial":{"name":"Upper dial","what":"revolute, 0 to 300°","joint":"upper_dial_joint","py":[[348,362]],"pyMain":[348,362],"urdf":[[21,24],[54,60]],"img":true},"lower_dial":{"name":"Lower dial","what":"revolute, 0 to 300°","joint":"lower_dial_joint","py":[[364,377]],"pyMain":[364,377],"urdf":[[25,28],[61,67]],"img":true},"roller_ring":{"name":"Roller ring","what":"continuous, follows turntable_joint","joint":"roller_ring_joint","py":[[379,406]],"pyMain":[379,406],"urdf":[[29,32],[75,82]],"img":true},"turntable":{"name":"Turntable","what":"continuous","joint":"turntable_joint","py":[[408,427]],"pyMain":[408,427],"urdf":[[33,36],[68,74]],"img":true}}},"s_toolchest":{"order":["carcass","lid","top_tote_handle","side_handle_left","side_handle_right","drawer_top","drawer_mid","drawer_bot"],"links":{"carcass":{"name":"Carcass","what":"base","joint":null,"py":[[141,293]],"pyMain":[141,293],"urdf":[[5,8]],"img":true},"lid":{"name":"Lid","what":"revolute, 0 to 105°","joint":"carcass_to_lid","py":[[296,372]],"pyMain":[296,372],"urdf":[[9,12],[37,43]],"img":true},"top_tote_handle":{"name":"Top tote handle","what":"fixed","joint":"lid_to_top_handle","py":[[375,400]],"pyMain":[375,400],"urdf":[[13,16],[44,48]],"img":true},"side_handle_left":{"name":"Side handle left","what":"fixed","joint":"carcass_to_side_handle_left","py":[[403,432],[484,484]],"pyMain":[403,432],"urdf":[[17,20],[49,53]],"img":true},"side_handle_right":{"name":"Side handle right","what":"fixed","joint":"carcass_to_side_handle_right","py":[[485,485],[403,432]],"pyMain":[403,432],"urdf":[[21,24],[54,58]],"img":true},"drawer_top":{"name":"Drawer top","what":"prismatic, 0 to 20 cm","joint":"carcass_to_drawer_top","py":[[435,477],[486,486]],"pyMain":[435,477],"urdf":[[25,28],[59,65]],"img":true},"drawer_mid":{"name":"Drawer mid","what":"prismatic, 0 to 20 cm","joint":"carcass_to_drawer_mid","py":[[487,487],[435,477]],"pyMain":[435,477],"urdf":[[29,32],[66,72]],"img":true},"drawer_bot":{"name":"Drawer bot","what":"prismatic, 0 to 20 cm","joint":"carcass_to_drawer_bot","py":[[488,488],[435,477]],"pyMain":[435,477],"urdf":[[33,36],[73,79]],"img":true}}},"o_printer2":{"order":["chassis_base","base_feet","paper_cassette","cassette_grip","front_toner_door","manual_feed_guide","toner_cartridge","control_panel","paper_stop_flap"],"links":{"chassis_base":{"name":"Chassis base","what":"base","joint":null,"py":[[250,260],[263,456]],"pyMain":[263,456],"urdf":[[5,8]],"img":true},"base_feet":{"name":"Base feet","what":"fixed","joint":"chassis_to_feet","py":[[459,475]],"pyMain":[459,475],"urdf":[[9,12],[41,45]],"img":true},"paper_cassette":{"name":"Paper cassette","what":"prismatic, 0 to 24 cm","joint":"cassette_slide","py":[[478,551]],"pyMain":[478,551],"urdf":[[13,16],[46,52]],"img":true},"cassette_grip":{"name":"Cassette grip","what":"fixed","joint":"cassette_to_grip","py":[[554,570]],"pyMain":[554,570],"urdf":[[17,20],[53,57]],"img":true},"front_toner_door":{"name":"Front toner door","what":"revolute, 0 to 85°","joint":"toner_door_hinge","py":[[573,623]],"pyMain":[573,623],"urdf":[[21,24],[58,64]],"img":true},"manual_feed_guide":{"name":"Manual feed guide","what":"fixed","joint":"door_to_manual_feed","py":[[626,646]],"pyMain":[626,646],"urdf":[[25,28],[65,69]],"img":true},"toner_cartridge":{"name":"Toner cartridge","what":"fixed","joint":"chassis_to_cartridge","py":[[649,690]],"pyMain":[649,690],"urdf":[[29,32],[70,74]],"img":true},"control_panel":{"name":"Control panel","what":"fixed","joint":"chassis_to_panel","py":[[693,735]],"pyMain":[693,735],"urdf":[[33,36],[75,79]],"img":true},"paper_stop_flap":{"name":"Paper stop flap","what":"revolute, 0 to 90°","joint":"paper_stop_hinge","py":[[738,752]],"pyMain":[738,752],"urdf":[[37,40],[80,86]],"img":true}}},"b_nightstand":{"order":["carcass","plinth_base","carcass_top","back_panel","upper_drawer","upper_handle","lower_drawer","lower_handle"],"links":{"carcass":{"name":"Carcass","what":"base","joint":null,"py":[[246,255],[258,323]],"pyMain":[258,323],"urdf":[[5,8]],"img":true},"plinth_base":{"name":"Plinth base","what":"fixed","joint":"carcass_to_plinth","py":[[326,375]],"pyMain":[326,375],"urdf":[[9,12],[37,41]],"img":true},"carcass_top":{"name":"Carcass top","what":"fixed","joint":"carcass_to_top","py":[[378,389]],"pyMain":[378,389],"urdf":[[13,16],[42,46]],"img":true},"back_panel":{"name":"Back panel","what":"fixed","joint":"carcass_to_back","py":[[392,403]],"pyMain":[392,403],"urdf":[[17,20],[47,51]],"img":true},"upper_drawer":{"name":"Upper drawer","what":"prismatic, 0 to 30 cm","joint":"upper_drawer_slide","py":[[406,463],[519,519]],"pyMain":[406,463],"urdf":[[21,24],[52,58]],"img":true},"upper_handle":{"name":"Upper handle","what":"fixed","joint":"upper_drawer_to_handle","py":[[466,497],[520,520]],"pyMain":[466,497],"urdf":[[25,28],[59,63]],"img":true},"lower_drawer":{"name":"Lower drawer","what":"prismatic, 0 to 30 cm","joint":"lower_drawer_slide","py":[[521,521],[406,463]],"pyMain":[406,463],"urdf":[[29,32],[64,70]],"img":true},"lower_handle":{"name":"Lower handle","what":"fixed","joint":"lower_drawer_to_handle","py":[[522,522],[466,497]],"pyMain":[466,497],"urdf":[[33,36],[71,75]],"img":true}}}};
+// ------------------------------------------------------------ code -> part, for every program (the 4 featured ones and any asset of the grid)
+// While the program is "walked", the link whose code is centred in model.py is shown highlighted on the asset (a tile of the
+// asset's part sprite at the clip's rest frame, crossfaded) and named in the chip; then the clip plays with the joint -> code
+// highlight.  Scrolling, hovering or clicking code (model.py or robot.urdf) highlights the part that code builds.  The link
+// maps (assets/v2/code/parts3.js) and the asset's sprite (assets/v2/video/parts3/<key>.jpg) load when a program opens.
+let PARTS_LOADING = null;
+function needParts() {
+  if (!PARTS_LOADING) PARTS_LOADING = new Promise((ok, no) => {
+    const s = document.createElement("script"); s.src = "assets/v2/code/parts3.js"; s.async = true;
+    s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+  return PARTS_LOADING;
+}
 const PART_MS = 1750;
 const PA = [document.getElementById("ppa"), document.getElementById("ppb")];
 let paI = 0, paTok = 0;
-function partImg(src) {                                      // crossfade between two stills; null = back to the clip's rest frame
-  if (!src) { PA.forEach(x => x.classList.remove("on")); return; }
-  const cur = PA[paI], nx = PA[paI ^ 1], tok = ++paTok;
-  if (cur.classList.contains("on") && cur.dataset.src === src) return;
-  const swap = () => { if (tok !== paTok) return; nx.classList.add("on"); cur.classList.remove("on"); paI ^= 1; };
-  nx.dataset.src = src;
-  if (nx.getAttribute("src") === src && nx.complete && nx.naturalWidth) { swap(); return; }
-  nx.onload = swap; nx.src = src;
+function tileOn(el, sp, i) {                                 // show tile i of the asset's sprite (square tiles, cols x rows)
+  const c = sp.cols, r = sp.rows, col = i % c, row = Math.floor(i / c);
+  el.style.backgroundImage = `url("${sp.src}")`;
+  el.style.backgroundSize = `${c * 100}% ${r * 100}%`;
+  el.style.backgroundPosition = `${c > 1 ? col / (c - 1) * 100 : 0}% ${r > 1 ? row / (r - 1) * 100 : 0}%`;
+}
+function partImg(i) {                                        // crossfade between two tiles; null = back to the clip itself
+  const sp = P.sprite;
+  if (i === null || i === undefined || !sp) { ++paTok; PA.forEach(x => x.classList.remove("on")); return; }
+  const cur = PA[paI], nx = PA[paI ^ 1], tok = ++paTok, id = sp.src + "#" + i;
+  if (cur.classList.contains("on") && cur.dataset.src === id) return;
+  const swap = () => { if (tok !== paTok || sp !== P.sprite) return; tileOn(nx, sp, i); nx.dataset.src = id; nx.classList.add("on"); cur.classList.remove("on"); paI ^= 1; };
+  if (sp.ok) swap(); else sp.wait.push(swap);
 }
 function rangesIdx(rs) { const out = []; (rs || []).forEach(([a, b]) => { for (let i = a; i <= b; i++) out.push(i); }); return out; }
 function centrePane(pane, r) {                               // centre a block in its pane (its top if it is taller than the pane)
@@ -1462,7 +1476,7 @@ function showPart(link, skip) {
   if (skip !== P.urdf && x.urdf.length) centrePane(P.urdf, x.urdf[x.urdf.length - 1]);
   document.getElementById("pwhat1").textContent = "builds " + link;
   document.getElementById("pwhat2").textContent = x.joint ? "defines " + x.joint : "defines " + link;
-  partImg(x.img ? V2 + "code/parts/" + P.key + "/" + link + ".jpg" : null);
+  partImg(x.img == null ? P.parts.rest : x.img);              // a link without geometry of its own: the rest frame
 }
 function owners(pp, field) {                                 // line -> link (the first link listed wins a shared block)
   const own = [];
@@ -1495,13 +1509,18 @@ function walkStep(now) {
   }
   showPart(ord[P.walkI++]); P.walkLast = now;
 }
-function partsFor(key, featured) {
-  P.parts = featured && PARTS[key] ? PARTS[key] : null;
-  PA.forEach(x => { x.classList.remove("on"); x.removeAttribute("src"); x.dataset.src = ""; });
-  P.part = null; P.v.loop = !P.parts;
+function partsFor(key) {                                     // key null: no map (yet); else the asset's map + its sprite
+  P.parts = key && window.RCV_PARTS3 && window.RCV_PARTS3[key] || null;
+  ++paTok; PA.forEach(x => { x.classList.remove("on"); x.style.backgroundImage = ""; x.dataset.src = ""; });
+  P.part = null; P.v.loop = !P.parts; P.sprite = null;
   if (!P.parts) return;
   P.pyOwn = owners(P.parts, "py"); P.urOwn = owners(P.parts, "urdf");
-  P.parts.order.forEach(n => { if (P.parts.links[n].img) { const im = new Image(); im.src = V2 + "code/parts/" + key + "/" + n + ".jpg"; } });
+  const sp = P.sprite = { src: V2 + "parts3/" + key + ".jpg", cols: P.parts.cols, rows: P.parts.rows, ok: false, wait: [] };
+  const im = new Image(); im.decoding = "async";
+  im.onload = () => { sp.ok = true; sp.wait.splice(0).forEach(f => f()); };
+  im.src = sp.src;
+  if (!P.v.paused) P.v.pause();                              // the walk starts from the rest frame
+  try { P.v.currentTime = 0; } catch (_) {}
   startWalk();
 }
 P.v.addEventListener("ended", () => { if (P.parts && P.mode === "motion") { try { P.v.currentTime = 0; } catch (_) {} startWalk(); } });
@@ -1529,7 +1548,7 @@ P.v.addEventListener("ended", () => { if (P.parts && P.mode === "motion") { try 
 });
 
 function tick(now) {
-  if (P.code && P.vis && P.parts) {                            // featured: walk the parts, then the joint motion
+  if (P.code && P.vis && P.parts) {                            // walk the parts, then the joint motion
     walkStep(now);
     const own = STATIC && !P.v.paused && P.v.currentTime > 0;  // reduced motion: the reader pressed play
     if (own && P.part) { partImg(null); P.part = null; P.active = -2; }
@@ -1562,12 +1581,19 @@ async function loadProgram(key, scene, featured) {
   const label = (SCENES[scene].find(r => r[0] === key) || [key, key])[1];
   document.getElementById("pname").textContent = label;
   P.py.innerHTML = P.urdf.innerHTML = '<div class="msg">loading the program&hellip;</div>';
-  const clip = featured ? V2 + "code/" + key : V2 + "hero/" + key;
-  partsFor(key, featured);
-  P.v.poster = P.parts ? V2 + "code/parts/" + key + "/_rest.jpg" : clip + ".jpg"; P.v.src = clip + ".mp4";
-  if (!reduce && P.vis) { P.v.preload = "auto"; if (!P.parts) P.v.play().catch(() => {}); }
+  const clip = featured ? V2 + "code2/" + key : V2 + "hero2/" + key;
+  partsFor(null);
+  const chip = document.getElementById("pjoint");             // nothing of the previous program stays on screen while this one loads
+  chip.textContent = "at rest"; chip.classList.remove("on"); P.active = -2; P.part = null;
+  document.getElementById("pwhat1").textContent = "geometry, one mesh per part"; document.getElementById("pwhat2").textContent = "links and joints";
+  P.v.poster = clip + ".jpg"; P.v.src = clip + ".mp4";
+  if (!reduce && P.vis) P.v.preload = "auto";
+  const maps = needParts().catch(() => null);                // without the maps the clip simply loops
   try { await needCode(scene); } catch (_) { P.py.innerHTML = '<div class="msg">The program could not be loaded.</div>'; return; }
+  await maps;
   if (P.key !== key) return;
+  partsFor(key);
+  if (!P.parts && !reduce && P.vis) P.v.play().catch(() => {});
   const c = window.RCV_CODE[key];
   P.code = c; P.tl = featured ? FTL[key] : c.tl; P.active = -2;
   P.py.innerHTML = lines(c.py, PYRE, ["c", "s", "k", "n", "f"]);
