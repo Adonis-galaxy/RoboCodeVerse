@@ -109,7 +109,7 @@ a.btn:hover { border-color: var(--acc); }
 @media (max-width: 940px) { .hero .wrap { grid-template-columns: 1fr; gap: 34px; padding-block: 44px 40px; } .hero h1 { font-size: clamp(40px, 9.6vw, 76px); } }
 
 /* stats */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
 .stat { padding: 24px 20px 24px; display: grid; gap: 6px; align-content: start; }
 .stat + .stat { border-left: 1px solid var(--rule); }
 .stat .v { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 2.55vw, 33px); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -118,7 +118,7 @@ a.btn:hover { border-color: var(--acc); }
 .stat .v .u { font-size: 0.6em; letter-spacing: 0; margin-left: 0.04em; }
 .stat p { font-family: var(--font-display); font-size: 14.5px; line-height: 1.4; color: var(--muted); margin: 0; }
 .footnote { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; font-family: var(--font-display); }
-@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+@media (max-width: 640px) { .stats { grid-template-columns: minmax(0, 1fr); } .stat + .stat { border-left: 0; border-top: 1px solid var(--rule); } }
 @media (max-width: 480px) { .stat { padding: 18px 12px; } .stat .v { font-size: 20px; } .stat p { font-size: 13.5px; } }
 
 /* sections */
@@ -367,10 +367,8 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
   <div class="stats rv" role="list">
     <div class="stat" role="listitem"><div class="v">7.5<span class="u">%</span><span class="arr">&rarr;</span><span class="hi" data-count="51.0">51.0</span><span class="hi u">%</span></div>
       <p>verified assets, without &rarr; with the simulator in the loop</p></div>
-    <div class="stat" role="listitem"><div class="v">20.5<span class="u">%</span><span class="arr">&rarr;</span><span class="hi" data-count="58.1">58.1</span><span class="hi u">%</span></div>
-      <p>success on held-out kitchen fixtures, 10 &rarr; 10,000 generated assets</p></div>
-    <div class="stat" role="listitem"><div class="v">3.1<span class="u">%</span><span class="arr">&rarr;</span><span class="hi" data-count="50.4">50.4</span><span class="hi u">%</span></div>
-      <p>success on held-out objects of other categories, 10 &rarr; 10,000 generated assets</p></div>
+    <div class="stat" role="listitem"><div class="v">15.3<span class="u">%</span><span class="arr">&rarr;</span><span class="hi" data-count="55.8">55.8</span><span class="hi u">%</span></div>
+      <p>success on all 399 held-out tasks, 10 &rarr; 10,000 generated assets</p></div>
     <div class="stat" role="listitem"><div class="v">50<span class="u">%</span><span class="arr">&rarr;</span><span class="hi" data-count="90" data-dec="0">90</span><span class="hi u">%</span></div>
       <p>zero-shot sim-to-real task success rate on a real microwave door (10 trials), best existing library &rarr; ours</p></div>
   </div>
