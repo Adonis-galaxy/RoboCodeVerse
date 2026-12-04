@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects</title>
+<meta name="description" content="RoboCodeVerse writes articulated objects as 3D code, verifies them in a physics simulator, and shows that robot policies improve as the number of generated assets grows.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects">
+<meta property="og:image" content="assets/video/gen/wall_oven.jpg">
+<style>
+/* RoboCodeVerse project page v1 (2026-12-03). Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
+   hero with a live media card, big-number stats, sections with a gradient rule, cards with a gradient top edge), with a
+   different palette (indigo -> violet -> cyan; coral for failures and the Articraft baseline) and a blueprint-grid hero.
+   No external fonts, scripts or trackers: system font stacks only. */
+:root {
+  --bg: #f4f5fb; --surface: #ffffff; --ink: #11132a; --ink-soft: #33375a; --muted: #5d6283; --rule: #e0e2ef; --chip: #eceef8;
+  --acc: #4a4fe0; --acc-soft: #e9eafd; --vio: #7c5cf0; --cyan: #0ea5b9; --coral: #df5a33; --green: #1d9a61;
+  --c-ours: #4a4fe0; --c-art: #d4612c; --c-pn: #1f9467; --grid: #e6e8f2; --axis: #6a6f8e;
+  --grad: linear-gradient(90deg, #4a4fe0 0%, #7c5cf0 48%, #0fb2c6 100%);
+  --shadow: 0 1px 2px rgba(17, 19, 42, 0.05), 0 14px 36px rgba(17, 19, 42, 0.08);
+  --nav-bg: rgba(244, 245, 251, 0.82); --fig-bg: #ffffff; --vid-bg: #8e97a8;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+  --font-body: "Iowan Old Style", "Charter", "Bitstream Charter", "Source Serif Pro", Georgia, "Times New Roman", "Liberation Serif", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0c17; --surface: #121528; --ink: #e8eaf7; --ink-soft: #c4c8e0; --muted: #9196b4; --rule: #232842; --chip: #1a1e35;
+    --acc: #8d91fa; --acc-soft: #1c1f4c; --vio: #a48cff; --cyan: #4fd2e3; --coral: #f28c66; --green: #5fcb95;
+    --c-ours: #8d91fa; --c-art: #f08a5d; --c-pn: #4fbf8d; --grid: #222741; --axis: #8d93b2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.45); --nav-bg: rgba(10, 12, 23, 0.82); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0c17; --surface: #121528; --ink: #e8eaf7; --ink-soft: #c4c8e0; --muted: #9196b4; --rule: #232842; --chip: #1a1e35;
+  --acc: #8d91fa; --acc-soft: #1c1f4c; --vio: #a48cff; --cyan: #4fd2e3; --coral: #f28c66; --green: #5fcb95;
+  --c-ours: #8d91fa; --c-art: #f08a5d; --c-pn: #4fbf8d; --grid: #222741; --axis: #8d93b2;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.45); --nav-bg: rgba(10, 12, 23, 0.82); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 18px; line-height: 1.62; font-kerning: normal; }
+img, video, svg { max-width: 100%; }
+a { color: var(--acc); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.text { max-width: 760px; }
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; line-height: 1.14; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(27px, 3.4vw, 38px); font-weight: 750; }
+h3 { font-size: 20px; font-weight: 700; margin: 1.6em 0 0.45em; }
+p { margin: 0.5em 0 0.85em; }
+code { font-family: var(--font-mono); font-size: 0.8em; background: var(--chip); padding: 0.05em 0.35em; border-radius: 4px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.rule { width: 56px; height: 3px; border-radius: 2px; background: var(--grad); }
+.lede { color: var(--ink-soft); max-width: 64ch; font-size: 19px; margin: 0; }
+.cap { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 92ch; margin: 0; }
+.cap b { color: var(--ink); font-weight: 650; font-family: var(--font-display); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); }
+
+/* nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+.nav .wrap { display: flex; align-items: center; gap: 20px; height: 58px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.brand span, .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav ul { display: flex; gap: 2px; list-style: none; margin: 0 auto; padding: 0; font-family: var(--font-display); }
+.nav ul a { display: block; padding: 6px 10px; border-radius: 7px; color: var(--muted); text-decoration: none; font-size: 14.5px; white-space: nowrap; }
+.nav ul a:hover, .nav ul a.on { color: var(--ink); background: var(--chip); }
+.theme { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink-soft); display: grid; place-items: center; cursor: pointer; }
+.theme svg { width: 16px; height: 16px; }
+@media (max-width: 900px) { .nav ul { display: none; } }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
+#herofx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 75% 90% at 72% 40%, #000 30%, transparent 78%); mask-image: radial-gradient(ellipse 75% 90% at 72% 40%, #000 30%, transparent 78%); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 1fr; gap: 52px; align-items: center; padding-block: 60px 56px; }
+.hero .wrap > * { min-width: 0; }
+.hero h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 820; letter-spacing: -0.04em; line-height: 0.98; }
+.hero .sub { font-family: var(--font-display); font-size: clamp(18px, 1.9vw, 22px); font-weight: 500; color: var(--ink-soft); margin: 16px 0 0; max-width: 30em; line-height: 1.32; }
+.authors { margin-top: 24px; font-family: var(--font-display); font-size: 16px; line-height: 1.7; color: var(--ink); }
+.authors .a { white-space: nowrap; }
+.authors sup, .affil sup, .notes sup { color: var(--acc); font-size: 0.68em; margin-left: 1px; font-weight: 600; }
+.affil { margin-top: 8px; font-family: var(--font-display); font-size: 14px; color: var(--muted); line-height: 1.6; }
+.affil span { white-space: nowrap; margin-right: 0.9em; }
+.notes { margin-top: 4px; font-family: var(--font-display); font-size: 13.5px; color: var(--muted); }
+.notes span { margin-right: 1.2em; }
+.links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+.btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn .tag { font-family: var(--font-mono); font-size: 11px; font-weight: 400; opacity: 0.72; }
+.btn[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+a.btn:hover { border-color: var(--acc); }
+.demo { position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: 12px; display: grid; gap: 10px;
+  box-shadow: 0 2px 6px rgba(17, 19, 42, 0.08), 0 38px 74px -30px rgba(74, 79, 224, 0.55), 0 24px 62px -34px rgba(15, 178, 198, 0.5), 0 18px 44px rgba(17, 19, 42, 0.10); }
+.mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tile { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: var(--vid-bg); aspect-ratio: 1; }
+.tile video, .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile .lbl { position: absolute; left: 6px; bottom: 6px; right: 6px; font-family: var(--font-display); font-size: 11.5px; line-height: 1.25; color: #eef0fa; background: rgba(10, 12, 24, 0.66); padding: 3px 7px; border-radius: 6px; width: fit-content; max-width: calc(100% - 12px); opacity: 0; transform: translateY(4px); transition: opacity 0.18s, transform 0.18s; pointer-events: none; }
+.tile:hover .lbl, .tile:focus-within .lbl { opacity: 1; transform: none; }
+.demo .hint { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding: 0 4px 2px; }
+.demo .hint b { color: var(--acc); font-weight: 500; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 6%, transparent); } }
+@media (max-width: 940px) { .hero .wrap { grid-template-columns: 1fr; gap: 34px; padding-block: 44px 40px; } .hero h1 { font-size: clamp(40px, 9.6vw, 76px); } }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--rule); }
+.stat { padding: 24px 20px 24px; display: grid; gap: 6px; align-content: start; }
+.stat + .stat { border-left: 1px solid var(--rule); }
+.stat .v { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat .v .arr { color: var(--muted); font-weight: 500; padding: 0 0.08em; }
+.stat .v .hi { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat p { font-family: var(--font-display); font-size: 14.5px; line-height: 1.4; color: var(--muted); margin: 0; }
+.footnote { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; font-family: var(--font-display); }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+@media (max-width: 480px) { .stat { padding: 18px 12px; } .stat .v { font-size: 25px; } .stat p { font-size: 13.5px; } }
+
+/* sections */
+section.block { padding-block: 80px 0; }
+section.block > .wrap { display: grid; gap: 24px; }
+section.block > .wrap > * { min-width: 0; }
+.shead { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 24px; position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad); }
+.tldr p { margin: 0; color: var(--ink-soft); font-size: 18px; }
+.tldr .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); margin-right: 0.6em; }
+.tldr b { color: var(--ink); }
+.abstract { text-align: justify; hyphens: auto; color: var(--ink-soft); }
+.abstract p { margin: 0; }
+
+/* pipeline */
+.pipeline-wrap { position: relative; }
+ol.pipeline { list-style: none; counter-reset: st; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+ol.pipeline li { counter-increment: st; position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 13px 14px; font-size: 15px; line-height: 1.42;
+  --pc: var(--acc); animation: beat 9s ease-in-out infinite; }
+ol.pipeline li:nth-child(1) { animation-delay: 0s; } ol.pipeline li:nth-child(2) { animation-delay: 0.9s; } ol.pipeline li:nth-child(3) { animation-delay: 1.8s; }
+ol.pipeline li:nth-child(4) { animation-delay: 2.7s; } ol.pipeline li:nth-child(5) { animation-delay: 3.6s; } ol.pipeline li:nth-child(6) { animation-delay: 4.5s; }
+@keyframes beat { 0%, 12%, 100% { outline: 0 solid transparent; outline-offset: 0; } 4% { outline: 2px solid color-mix(in srgb, var(--pc) 70%, transparent); outline-offset: 3px; } }
+ol.pipeline li::before { content: counter(st); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-size: 12px; font-weight: 700; margin-right: 7px; vertical-align: 1px; }
+ol.pipeline li b { font-family: var(--font-display); font-size: 16px; }
+ol.pipeline li span { display: block; color: var(--muted); margin-top: 6px; }
+ol.pipeline li.loop { border-color: color-mix(in srgb, var(--acc) 45%, var(--rule)); background: color-mix(in srgb, var(--acc-soft) 60%, var(--surface)); }
+ol.pipeline li.loop::before { background: var(--grad); color: #fff; }
+.loopbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 6px; }
+.loopbar .br { grid-column: 3 / 7; height: 26px; position: relative; border-radius: 0 0 16px 16px;
+  background-image: linear-gradient(90deg, var(--acc) 50%, transparent 50%), linear-gradient(0deg, var(--acc) 50%, transparent 50%), linear-gradient(0deg, var(--acc) 50%, transparent 50%);
+  background-size: 14px 2px, 2px 14px, 2px 14px; background-position: 0 100%, 0 0, 100% 0; background-repeat: repeat-x, repeat-y, repeat-y; animation: ants 1.2s linear infinite; opacity: 0.85; }
+@keyframes ants { to { background-position: -14px 100%, 0 14px, 100% -14px; } }
+.loopbar .br::before { content: ""; position: absolute; left: -5px; top: -2px; border: 6px solid transparent; border-bottom: 9px solid var(--acc); }
+.loopbar .br span { position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%); background: var(--bg); padding: 0 10px; font-family: var(--font-mono); font-size: 12px; color: var(--acc); white-space: nowrap; }
+.loopnote { display: none; font-family: var(--font-mono); font-size: 12.5px; color: var(--acc); margin-top: 8px; }
+@media (max-width: 920px) { ol.pipeline { grid-template-columns: repeat(3, 1fr); } .loopbar { display: none; } .loopnote { display: block; } }
+@media (max-width: 520px) { ol.pipeline { grid-template-columns: repeat(2, 1fr); } }
+
+/* figures */
+figure { margin: 0; }
+.figcard { background: var(--fig-bg); border: 1px solid var(--rule); border-radius: 16px; padding: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.figcard img { display: block; width: 100%; height: auto; }
+.figcard a.imglink { display: block; cursor: zoom-in; }
+figure > .cap { margin-top: 12px; }
+.figure-narrow { max-width: 860px; }
+.figure-small { max-width: 680px; }
+.prose { max-width: 780px; }
+.prose ol.checks { margin: 0.4em 0 1em; padding-left: 1.3em; }
+.prose ol.checks li { margin: 0.25em 0; }
+.prose ol.checks li::marker { color: var(--acc); font-family: var(--font-display); font-weight: 700; }
+
+/* loop demo */
+.loopdemo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
+.loopdemo > * { min-width: 0; }
+.player { position: relative; background: #121628; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.player video { display: block; width: 100%; height: auto; }
+.term { background: #0e1122; color: #d7dbf2; border-radius: 16px; padding: 16px 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; box-shadow: var(--shadow); border: 1px solid #23284a; display: flex; flex-direction: column; gap: 8px; }
+.term .bar { display: flex; gap: 6px; margin-bottom: 4px; }
+.term .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f63; }
+.term .bar i:first-child { background: #f06a4a; } .term .bar i:nth-child(2) { background: #e9b949; } .term .bar i:nth-child(3) { background: #43c487; }
+.term .ln { opacity: 0.35; transition: opacity 0.4s; }
+.term .ln.on { opacity: 1; }
+.term .fail { color: #ff9a7f; } .term .pass { color: #7fe0ad; } .term .dim { color: #8b90b3; } .term .key { color: #a9adff; }
+@media (max-width: 860px) { .loopdemo { grid-template-columns: 1fr; } }
+
+/* charts (from v0, recoloured) */
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-family: var(--font-display); font-size: 14px; color: var(--ink-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 0.45em; }
+.legend svg { width: 16px; height: 16px; }
+.legend .ours { fill: var(--c-ours); }
+.legend .arth { fill: none; stroke: var(--c-art); stroke-width: 1.8; }
+.legend .artf { fill: var(--c-art); }
+.legend .pnh { fill: none; stroke: var(--c-pn); stroke-width: 1.8; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chartbox { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 14px 12px 8px; box-shadow: var(--shadow); }
+.chartbox h4 { margin: 2px 4px 2px; font-size: 17px; font-weight: 700; text-align: center; }
+.chartbox .sub { margin: 0 4px 4px; font-family: var(--font-display); font-size: 13.5px; color: var(--muted); text-align: center; }
+svg.chart { display: block; width: 100%; height: auto; font-family: var(--font-display); overflow: visible; }
+svg.chart .grid { stroke: var(--grid); stroke-width: 1; }
+svg.chart .axis { stroke: var(--axis); stroke-width: 1.2; }
+svg.chart .tick { fill: var(--muted); font-size: 14px; }
+svg.chart .axt { fill: var(--ink); font-size: 15px; }
+svg.chart .lab { fill: var(--ink-soft); font-size: 14px; }
+svg.chart .lab-b { font-weight: 700; fill: var(--c-ours); }
+svg.chart .line { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+svg.chart .line.ours { stroke: var(--c-ours); }
+svg.chart .line.dash { stroke-dasharray: 5 4; }
+svg.chart .eb { stroke-width: 1.4; }
+svg.chart .eb.ours { stroke: var(--c-ours); }
+svg.chart .eb.art { stroke: var(--c-art); }
+svg.chart .eb.pn { stroke: var(--c-pn); }
+svg.chart .mk-ours { fill: var(--c-ours); stroke: var(--surface); stroke-width: 2; }
+svg.chart .art .mk-hollow { fill: var(--surface); stroke: var(--c-art); stroke-width: 1.8; }
+svg.chart .art .mk-fill { fill: var(--c-art); stroke: var(--surface); stroke-width: 1.5; }
+svg.chart .pn .mk-hollow { fill: var(--surface); stroke: var(--c-pn); stroke-width: 1.8; }
+svg.chart .hit { fill: transparent; stroke: none; }
+svg.chart .mk-ours-hollow { fill: var(--surface); stroke: var(--c-ours); stroke-width: 2.4; }
+svg.chart line.ref, .legend line.ref { stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 2 4; stroke-linecap: round; }
+svg.chart .lab-ref { fill: var(--muted); }
+svg.chart .pt { cursor: default; }
+svg.chart .pt:hover .mk-ours, svg.chart .pt:hover .mk-hollow, svg.chart .pt:hover .mk-fill { stroke-width: 3.2; }
+.js svg.chart .line.ours.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: drawl 1.5s ease-out forwards; }
+@keyframes drawl { to { stroke-dashoffset: 0; } }
+@media (max-width: 800px) { .charts { grid-template-columns: 1fr; } }
+
+/* tables */
+details { font-size: 16px; }
+details summary { cursor: pointer; color: var(--acc); font-family: var(--font-display); font-weight: 600; font-size: 15px; width: fit-content; }
+details[open] summary { margin-bottom: 10px; }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; font-variant-numeric: lining-nums tabular-nums; }
+th, td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+td + td { white-space: nowrap; }
+thead th { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.ours td { color: var(--acc); font-weight: 650; background: var(--acc-soft); }
+td.n { font-family: var(--font-mono); font-size: 14.5px; }
+.ci { white-space: nowrap; color: var(--muted); }
+tr.ours .ci { color: inherit; }
+tr.ref td { color: var(--muted); font-style: italic; }
+.tcap { font-size: 14px; color: var(--muted); margin: 8px 2px 0; line-height: 1.5; }
+
+/* video grids */
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vcard { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--vid-bg); box-shadow: var(--shadow); }
+.vcard video, .vcard img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.chip { position: absolute; font-family: var(--font-display); font-size: 12.5px; line-height: 1.2; color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 4px 9px; border-radius: 7px; pointer-events: none; }
+.chip.tl { top: 9px; left: 9px; font-weight: 650; }
+.chip.bl { bottom: 9px; left: 9px; display: inline-flex; align-items: center; gap: 6px; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.chip i.ok { background: #3ed08a; } .chip i.no { background: #ff7a58; }
+@media (max-width: 820px) { .vgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .vgrid { grid-template-columns: 1fr; } }
+
+/* real robot */
+.real { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; align-items: start; }
+.real > * { min-width: 0; }
+.rplayer { background: #000; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
+.rplayer video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #000; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; position: relative; }
+.thumbs button img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.thumbs button[aria-pressed="true"] { border-color: var(--acc); }
+.thumbs button span { position: absolute; left: 4px; bottom: 4px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; }
+.thumbs button span.ok { background: #3ed08a; } .thumbs button span.no { background: #ff7a58; }
+.rnote { font-family: var(--font-display); font-size: 14px; color: var(--muted); margin: 8px 2px 0; min-height: 2.8em; }
+.rnote b { color: var(--ink); }
+@media (max-width: 880px) { .real { grid-template-columns: 1fr; } }
+
+/* gallery */
+.gtop { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: center; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); }
+.seg button { font-family: var(--font-display); font-size: 14.5px; border: 0; border-radius: 999px; padding: 6px 14px; background: transparent; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.gal .tile { border-radius: 14px; box-shadow: var(--shadow); }
+.gal .tile .lbl { opacity: 1; transform: none; font-size: 12.5px; left: 8px; bottom: 8px; }
+.gal .tile .grp { position: absolute; top: 8px; right: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #eef0fa; background: rgba(10, 12, 24, 0.5); padding: 2px 6px; border-radius: 5px; }
+.gal .tile[hidden] { display: none; }
+@media (max-width: 900px) { .gal { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .gal { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+/* reveal */
+.js .rv { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* bibtex + footer */
+.bib { position: relative; }
+.bib pre { margin: 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 96px 20px 20px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+.copy { position: absolute; top: 12px; right: 12px; font-family: var(--font-display); font-size: 13.5px; border-radius: 999px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); padding: 5px 14px; cursor: pointer; }
+.copy:hover { border-color: var(--acc); }
+footer { padding-block: 72px 48px; }
+footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family: var(--font-display); font-size: 14px; color: var(--muted); }
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  .wrap { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  table { font-size: 14px; } th, td { padding: 8px 9px; }
+  td .ci { display: block; font-size: 0.9em; }
+  .figcard { padding: 6px; border-radius: 12px; }
+  .abstract { text-align: left; }
+  section.block { padding-block: 60px 0; }
+  .thumbs { gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ol.pipeline li, .loopbar .br, .dot { animation: none; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
+}
+@media print { .nav, .copy, #herofx, .theme { display: none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">RoboCode<span>Verse</span></a>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#loop">Simulator loop</a></li>
+      <li><a href="#scaling">Scaling</a></li>
+      <li><a href="#rollouts">Rollouts</a></li>
+      <li><a href="#real">Real robot</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme" title="Theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="herofx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>RoboCode<span class="grad-text">Verse</span></h1>
+      <p class="sub">Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects</p>
+      <div class="authors">
+        <span class="a">Ziyao Zeng<sup>1,*,&dagger;</sup></span>, <span class="a">Xinlei Yu<sup>2,*</sup></span>, <span class="a">Yipeng Gao<sup>2,*</sup></span>,
+        <span class="a">Zeqing Wang<sup>2</sup></span>, <span class="a">Xiatao Sun<sup>1</sup></span>, <span class="a">Hao Wang<sup>3</sup></span>,
+        <span class="a">Shenyuan Gao<sup>4</sup></span>, <span class="a">Ziyu Guo<sup>3</sup></span>, <span class="a">Yuan Tian<sup>5</sup></span>,
+        <span class="a">Zihan Wang<sup>6</sup></span>, <span class="a">Fengyu Yang<sup>1</sup></span>, <span class="a">Renrui Zhang<sup>7</sup></span>,
+        <span class="a">Yunhao Ge<sup>2</sup></span>, <span class="a">Heather Culbertson<sup>2</sup></span>, <span class="a">Daniel Rakita<sup>1</sup></span>
+      </div>
+      <div class="affil">
+        <span><sup>1</sup>Yale University</span> <span><sup>2</sup>University of Southern California</span> <span><sup>3</sup>Google DeepMind</span>
+        <span><sup>4</sup>NVIDIA</span> <span><sup>5</sup>Meta Reality Labs</span> <span><sup>6</sup>2077AI</span> <span><sup>7</sup>Independent Researcher</span>
+      </div>
+      <div class="notes"><span><sup>*</sup>Equal contribution</span><span><sup>&dagger;</sup>Project lead</span></div>
+      <div class="links">
+        <span class="btn primary" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>Paper <span class="tag">arXiv, coming soon</span></span>
+        <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>Code <span class="tag">coming soon</span></span>
+        <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 8 2l6 3v6l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>Assets <span class="tag">coming soon</span></span>
+        <a class="btn" href="#bibtex"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3zM6 6h4M6 9h4"/></svg>BibTeX</a>
+      </div>
+    </div>
+    <div class="demo" aria-label="Nine generated articulated objects opening and closing in simulation">
+      <div class="mosaic" id="mosaic"></div>
+      <div class="hint"><span><i class="dot"></i>generated as code &middot; verified in <b>MuJoCo</b></span><span>hover for names</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="overview">
+<!-- gen:stats -->
+  <div class="stats rv" role="list">
+    <div class="stat" role="listitem"><div class="v"><span class="hi" data-count="51.0">51.0</span><span class="hi">%</span></div>
+      <p>verified assets with the simulator in the loop, <span class="nowrap">vs 7.5% without</span></p></div>
+    <div class="stat" role="listitem"><div class="v">20.5<span class="arr">&rarr;</span><span class="hi" data-count="58.1">58.1</span><span class="hi">%</span></div>
+      <p>success on held-out kitchen fixtures, 10 &rarr; 10,000 generated assets</p></div>
+    <div class="stat" role="listitem"><div class="v">3.1<span class="arr">&rarr;</span><span class="hi" data-count="50.4">50.4</span><span class="hi">%</span></div>
+      <p>success on held-out objects of other categories, 10 &rarr; 10,000 generated assets</p></div>
+    <div class="stat" role="listitem"><div class="v">50<span class="arr">&rarr;</span><span class="hi" data-count="90" data-dec="0">90</span><span class="hi">%</span></div>
+      <p>zero-shot sim-to-real task success rate on a real microwave door (10 trials), best existing library &rarr; ours</p></div>
+  </div>
+  <p class="footnote">The policy and its training budget are the same at every asset count; see <a href="#scaling">Scaling</a>.</p>
+<!-- /gen:stats -->
+</div>
+
+<section class="block" id="tldr">
+  <div class="wrap">
+    <div class="card tldr rv">
+      <p><span class="k">TL;DR</span>A coding agent writes each articulated object (doors, drawers, lids, racks) as a 3D program,
+      and a physics simulator checks every build: each joint must move through its range without collisions, and a gripper
+      must be able to open and close each part. Failures go back to the agent as quantitative reports until the asset passes.
+      A robot policy trained only on these assets follows a scaling law: <b>more generated assets, better policy</b>, on
+      held-out kitchen fixtures and on held-out objects of other categories. On the kitchen fixtures it is ahead of policies
+      trained on the same number of assets from existing libraries.</p>
+    </div>
+    <figure class="rv">
+      <div class="figcard"><a href="assets/teaser_assets.png" class="imglink"><img src="assets/teaser_assets.png" width="1108" height="522" loading="lazy"
+        alt="Four generated kitchen objects (a microwave, a French-door refrigerator, a double wall oven and a kitchen island base cabinet), each shown twice in simulation: a robot gripper grasping the handle, then the door or drawer opened. Each object carries a sim-ready badge and the start of its text prompt."></a></div>
+      <p class="cap"><b>Generated articulated objects, operated in simulation.</b> Each object is written as code from a one-line
+        description and passes the simulator's tests: a gripper grasps the handle (left) and pulls the part open (right).
+        Only the gripper is simulated; the arm is drawn along its trajectory for illustration.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="abstract">
+  <div class="wrap">
+    <div class="shead"><h2>Abstract</h2><div class="rule"></div></div>
+    <div class="text abstract rv">
+<!-- gen:abstract -->
+      <p>Robots learn manipulation in simulation, but simulation-ready articulated assets are scarce: a door, a drawer, or a
+      lid is useful only if a simulated robot can operate it. We present RoboCodeVerse, which writes articulated objects as
+      3D code and verifies them in a physics simulator inside the generation loop. After every revision, a simulated gripper
+      tests whether each articulated part can be opened and closed, and failures are returned to the coding model as
+      quantitative diagnostics. Removing the simulator from the loop lowers the proportion of verified assets from 51.0% to
+      7.5%. Because assets can be generated on demand, we can measure how a policy scales with the number of assets. A
+      policy trained only on generated assets improves as the asset count grows from 10 to 10,000, rising from 20.5% to
+      58.1% success on held-out RoboCasa kitchen fixtures and from 3.1% to 50.4% on held-out PartNet-Mobility objects from
+      other categories. With 300 assets per source and the same training budget, policies trained on our kitchen assets lead
+      those trained on the kitchen categories of Articraft and PartNet-Mobility by 9.9 and 17.0 percentage points. In a
+      blinded real-robot evaluation, a policy trained on 3,000 generated assets opens a microwave door zero-shot in 9 of 10
+      trials, vs at most 5 for policies trained on existing libraries. More simulation-verified assets generated as code
+      thus yield better manipulation policies within the range we tested.</p>
+<!-- /gen:abstract -->
+    </div>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="wrap">
+    <div class="shead">
+      <h2>An asset is a program</h2>
+      <p class="lede">A planner fixes what the object must contain, a coding model writes the program, and a physics simulator
+        executes the result and reports what fails. The report goes back to the coding model, which revises the program.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="pipeline-wrap rv">
+      <ol class="pipeline" aria-label="Generation pipeline">
+        <li><b>Prompt</b><span>A one-line description, e.g. a freestanding gas range with a drop-down oven door.</span></li>
+        <li><b>Plan</b><span>Parts, joints (type, axis, range), materials, mounting, and checkable requirements.</span></li>
+        <li><b>Code</b><span>A Python program: Blender geometry for every part and a URDF kinematic tree.</span></li>
+        <li><b>Build</b><span>The program runs; meshes, URDF and physical properties are exported to MuJoCo.</span></li>
+        <li class="loop"><b>Verify</b><span>Simulator tests: loading, contacts at rest, joint ranges, gravity, gripper operation.</span></li>
+        <li class="loop"><b>Repair</b><span>Failures return as reports naming links, millimeters and newtons; up to six rounds.</span></li>
+      </ol>
+      <div class="loopbar" aria-hidden="true"><div class="br"><span>failure report &rarr; revised program, up to six rounds</span></div></div>
+      <p class="loopnote">Verify &rarr; Repair &rarr; Code: up to six rounds.</p>
+    </div>
+    <figure class="rv">
+      <div class="figcard"><a href="assets/method_v2.png" class="imglink"><img src="assets/method_v2.png" width="1800" height="757" loading="lazy"
+        alt="Method overview in three panels. (a) A description, a planner and a coding LLM on the left feed a wide central panel of five MuJoCo tests, each with its pass criterion: load, rest contacts, joint sweep (an oven door that stops at 19 percent of its range), gravity, and a gripper test within Franka limits. Below the tests, the round 0 report names the blocked joint and the colliding parts and goes back to the coding LLM for repair; the round that passes all tests goes through a structure guard and becomes the sim-ready asset. (b) Independent verification with several end-effectors, a second simulator and defect injection. (c) A point-cloud policy trained only on generated assets and tested on held-out fixtures."></a></div>
+      <p class="cap"><b>RoboCodeVerse writes each asset as a program and verifies every round in a physics simulator.</b>
+        (a) MuJoCo tests every build: the model loads with every part at its pose, no two parts interpenetrate at rest, a sweep
+        drives every joint to both limits and reports any blocking contact, the asset stays stable under gravity, and a gripper of
+        Franka Hand size opens and closes every part within the force limits of a Franka arm. Joint types, axes, ranges and masses
+        are checked against the plan. A failure returns to the coding model as a quantitative report for up to six rounds; here
+        the oven door of round 0 stops at 19% of its range against the drawer, and round 1 passes. (b) A separate evaluator marks
+        an asset as verified when some end-effector can complete each of its tasks and the asset is structurally plausible.
+        (c) A point-cloud policy is trained only on generated assets and tested on held-out objects.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="loop">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Simulation in the generation loop</h2>
+      <p class="lede">After every revision the asset is built, exported to MuJoCo and tested. In the example below one report is enough:
+        the oven door of round 0 cannot open past the storage drawer, and round 1 fixes it.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="loopdemo rv">
+      <figure class="player">
+        <video data-auto muted loop playsinline preload="none" poster="assets/video/loop_oven.jpg" width="968" height="480"
+          aria-label="Two renderings of the same generated oven in MuJoCo. Left, round 0: a servo drives the oven door toward its open limit, and the door stops early against the storage drawer. Right, round 1: the door swings down to its limit.">
+          <source src="assets/video/loop_oven.mp4" type="video/mp4"></video>
+      </figure>
+      <div class="term" id="term" aria-label="Simulator report for the oven">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ln dim">$ verify freestanding_range  # round 0</div>
+        <div class="ln"><span class="key">joint-range test</span> <span class="fail">FAIL</span></div>
+        <div class="ln">joint <span class="key">range_body_to_oven_door</span> stops at 0.29 of 1.57&nbsp;rad (19%), blocked by
+          <span class="key">oven_door</span> vs <span class="key">storage_drawer</span> at 5.7&nbsp;mm</div>
+        <div class="ln"><span class="key">gripper test</span> <span class="fail">FAIL</span> <span class="dim">grasp slips</span></div>
+        <div class="ln dim">&rarr; report sent to the coding model; program revised</div>
+        <div class="ln dim">$ verify freestanding_range  # round 1</div>
+        <div class="ln"><span class="key">joint-range test</span> <span class="pass">PASS</span> &nbsp;<span class="key">gripper test</span> <span class="pass">PASS</span></div>
+      </div>
+    </div>
+    <p class="cap"><b>Round 0 fails, round 1 passes.</b> The paper's oven example, re-simulated for this page: each round's program
+      is exported to MuJoCo and a servo drives the oven door toward its open limit (rendered from the simulation, gravity off as in
+      the joint-range test; this re-run stops the door at 17% of its range, the logged test at 19%). The report at right is
+      the one the coding model received.</p>
+    <div class="prose rv">
+      <p>A round is <em>sim-ready</em> when it passes all five tests:</p>
+      <ol class="checks">
+        <li>MuJoCo loads the model, and every part sits where the kinematic tree puts it;</li>
+        <li>no two parts penetrate each other at rest;</li>
+        <li>an actuator drives every joint to both of its limits, so no part blocks another along the way;</li>
+        <li>the asset stays stable under gravity with no actuation;</li>
+        <li>simulated end-effectors open and close every articulated part, within the force limits of a Franka arm.</li>
+      </ol>
+      <p>The gripper test uses a free-floating parallel-jaw gripper with the dimensions of a Franka Hand. It grasps a handle or
+      a panel edge, is driven along the joint's trajectory, and passes when the joint travels at least 80% of the commanded
+      stroke with less than 100&nbsp;N at the grasp point. Every failure report is quantitative, for example: <em>joint
+      <code>range_body_to_oven_door</code> stops at 0.29 of 1.57&nbsp;rad (19%), blocked by <code>oven_door</code> vs
+      <code>storage_drawer</code> at 5.7&nbsp;mm</em>.</p>
+      <p><b>Structure guard.</b> Simulator feedback invites shortcuts: an early coding model deleted the glass of an oven door
+      so that the gripper could reach the rack. The guard compares the collision geometry of every round with the first one
+      and rejects edits that a real product would not have.</p>
+      <p><b>Independent evaluation.</b> A separate evaluator decides which delivered assets count. It does not trust the
+      generator's own declarations, accepts a task when any of several end-effectors completes it under the same physical
+      limits, and is itself tested: Isaac Sim agrees with MuJoCo on 94.8% of 543 replayed interaction trajectories, and
+      injected defects (a collapsed joint range, a rotated axis, a 40&times; heavier part) are caught in every case.</p>
+      <h3>Why a simulator?</h3>
+      <p>Many defects of an articulated asset are invisible in a rendering: a door that grazes its frame, a drawer that stops
+      after a few centimeters, a handle too close to the door for a finger to pass behind it. Static geometry checks and a
+      vision-language critic on renderings miss 40.9% of the failures that the simulator finds.</p>
+    </div>
+    <figure class="figure-small rv">
+      <div class="figcard"><a href="assets/gates.png" class="imglink"><img src="assets/gates.png" width="1100" height="396" loading="lazy"
+        alt="Horizontal stacked bar chart of simulator-found failures for two coding models. Gemini 4 Argon: 60.3% also flagged by geometry checks or a vision-language critic, 39.7% found only by the simulator (n = 1,745). Gemini 3.8 Flash: 58.5% and 41.5% (n = 2,971)."></a></div>
+      <p class="cap"><b>Cheaper checks miss about 40% of the failures that the simulator finds.</b> MuJoCo failures (n at right)
+        that static geometry checks or a vision-language critic on renderings also flag (grey), or that only the simulator
+        finds (blue), for assets written by two coding models.</p>
+    </figure>
+    <div class="prose rv">
+      <h3>Policy learning on generated assets</h3>
+      <p>To measure what the assets are worth, we train an articulated-object manipulation policy only on them and test it on
+      held-out objects. Following FlowBot3D, a point-cloud network predicts per-point articulation flow, a grasp score and a
+      grasp pose from a single partial view with a point prompt on the part to open. All labels come from the simulator. At test
+      time a scripted executor grasps the best candidate and pulls compliantly; a trial succeeds when the part opens to half its
+      range.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="scaling">
+  <div class="wrap">
+    <div class="shead">
+      <h2>More generated assets, better policy</h2>
+      <p class="lede">We train the same policy on 10 to 10,000 generated assets and test it on objects that never enter training, in two
+        settings: artist-made kitchen fixtures from RoboCasa, and PartNet-Mobility objects outside the kitchen categories. In
+        both, success grows with the number of generated assets, and at 10,000 assets it is above every library we trained on.</p>
+      <div class="rule"></div>
+    </div>
+<!-- gen:scaling -->
+    <div class="legend" aria-hidden="true">
+      <span><svg viewBox="0 0 16 16"><circle class="ours" cx="8" cy="8" r="5"/></svg>Ours (generated assets)</span>
+      <span><svg viewBox="0 0 16 16"><path class="arth" d="M8 2.5 13.2 12.5H2.8Z"/></svg>Articraft, 300 assets</span>
+      <span><svg viewBox="0 0 16 16"><rect class="artf" x="3" y="3" width="10" height="10" rx="1"/></svg>Articraft, all 680 of the general-test types</span>
+      <span><svg viewBox="0 0 16 16"><path class="pnh" d="M8 2 13 8 8 14 3 8Z"/></svg>PartNet-Mobility, 300 objects</span>
+      <span><svg viewBox="0 0 16 16"><line class="ref" x1="1" y1="8" x2="15" y2="8"/></svg>RoboCasa native fixtures (in-distribution)</span>
+    </div>
+    <div class="charts rv">
+      <figure class="chartbox">
+        <h4>(a) Kitchen fixtures</h4>
+        <p class="sub">held-out RoboCasa, 279 tasks</p>
+        <svg class="chart" viewBox="0 0 420 372" role="img" aria-labelledby="kt-t" xmlns="http://www.w3.org/2000/svg">
+<title id="kt-t">Success rate on held-out RoboCasa kitchen fixtures versus number of training assets</title>
+<line class="grid" x1="54" y1="310.0" x2="406" y2="310.0"/>
+<text class="tick" x="46" y="314.5" text-anchor="end">0</text>
+<line class="grid" x1="54" y1="268.0" x2="406" y2="268.0"/>
+<text class="tick" x="46" y="272.5" text-anchor="end">10</text>
+<line class="grid" x1="54" y1="226.0" x2="406" y2="226.0"/>
+<text class="tick" x="46" y="230.5" text-anchor="end">20</text>
+<line class="grid" x1="54" y1="184.0" x2="406" y2="184.0"/>
+<text class="tick" x="46" y="188.5" text-anchor="end">30</text>
+<line class="grid" x1="54" y1="142.0" x2="406" y2="142.0"/>
+<text class="tick" x="46" y="146.5" text-anchor="end">40</text>
+<line class="grid" x1="54" y1="100.0" x2="406" y2="100.0"/>
+<text class="tick" x="46" y="104.5" text-anchor="end">50</text>
+<line class="grid" x1="54" y1="58.0" x2="406" y2="58.0"/>
+<text class="tick" x="46" y="62.5" text-anchor="end">60</text>
+<line class="grid" x1="54" y1="16.0" x2="406" y2="16.0"/>
+<text class="tick" x="46" y="20.5" text-anchor="end">70</text>
+<line class="axis" x1="54" y1="310" x2="406" y2="310"/>
+<line class="axis" x1="70.0" y1="310" x2="70.0" y2="315"/>
+<text class="tick" x="70.0" y="332" text-anchor="middle">10</text>
+<line class="axis" x1="120.9" y1="310" x2="120.9" y2="315"/>
+<text class="tick" x="120.9" y="332" text-anchor="middle">30</text>
+<line class="axis" x1="176.7" y1="310" x2="176.7" y2="315"/>
+<text class="tick" x="176.7" y="332" text-anchor="middle">100</text>
+<line class="axis" x1="227.6" y1="310" x2="227.6" y2="315"/>
+<text class="tick" x="227.6" y="332" text-anchor="middle">300</text>
+<line class="axis" x1="283.3" y1="310" x2="283.3" y2="315"/>
+<text class="tick" x="283.3" y="332" text-anchor="middle">1k</text>
+<line class="axis" x1="334.2" y1="310" x2="334.2" y2="315"/>
+<text class="tick" x="334.2" y="332" text-anchor="middle">3k</text>
+<line class="axis" x1="390.0" y1="310" x2="390.0" y2="315"/>
+<text class="tick" x="390.0" y="332" text-anchor="middle">10k</text>
+<text class="axt" x="230" y="364" text-anchor="middle">Number of training assets (log scale)</text>
+<text class="axt" transform="translate(16,163) rotate(-90)" text-anchor="middle">Success rate (%)</text>
+<g class="pt ref"><title>RoboCasa native fixtures outside the test (in-distribution reference): 48.1% ± 1.5</title><line class="ref" x1="54" y1="108.0" x2="406" y2="108.0"/><rect class="hit" x="54" y="102.0" width="352" height="12"/></g>
+<text class="lab lab-ref" x="404.0" y="125.0" text-anchor="end">RoboCasa native 48.1</text>
+<g class="pt art"><title>Articraft, 300 assets from its kitchen categories: 41.7% ± 2.6</title><line class="eb art" x1="227.6" y1="145.8" x2="227.6" y2="123.9"/><line class="eb art" x1="223.6" y1="145.8" x2="231.6" y2="145.8"/><line class="eb art" x1="223.6" y1="123.9" x2="231.6" y2="123.9"/><path class="mk-hollow" d="M227.6,127.9 L234.2,139.8 L221.0,139.8 Z"/><circle class="hit" cx="227.6" cy="134.9" r="12"/></g>
+<text class="lab" x="239.6" y="139.9" text-anchor="start">Articraft, kitchen 41.7</text>
+<g class="pt pn"><title>PartNet-Mobility, 300 objects from its kitchen categories: 34.6% ± 0.5</title><line class="eb pn" x1="227.6" y1="166.8" x2="227.6" y2="162.6"/><line class="eb pn" x1="223.6" y1="166.8" x2="231.6" y2="166.8"/><line class="eb pn" x1="223.6" y1="162.6" x2="231.6" y2="162.6"/><path class="mk-hollow" d="M227.6,157.7 L233.2,164.7 L227.6,171.7 L222.0,164.7 Z"/><circle class="hit" cx="227.6" cy="164.7" r="12"/></g>
+<text class="lab" x="239.6" y="169.7" text-anchor="start">PartNet-M., kitchen 34.6</text>
+<polyline class="line ours" points="70.0,223.9 120.9,171.4 176.7,125.2 227.6,93.3 283.3,78.6 334.2,89.1 390.0,66.0"/>
+<g class="pt ours"><title>Ours, 10 assets: 20.5% ± 1.8</title><line class="eb ours" x1="70.0" y1="231.5" x2="70.0" y2="216.3"/><line class="eb ours" x1="66.0" y1="231.5" x2="74.0" y2="231.5"/><line class="eb ours" x1="66.0" y1="216.3" x2="74.0" y2="216.3"/><circle class="mk-ours" cx="70.0" cy="223.9" r="5.5"/><circle class="hit" cx="70.0" cy="223.9" r="12"/></g>
+<g class="pt ours"><title>Ours, 30 assets: 33.0% ± 3.1</title><line class="eb ours" x1="120.9" y1="184.4" x2="120.9" y2="158.4"/><line class="eb ours" x1="116.9" y1="184.4" x2="124.9" y2="184.4"/><line class="eb ours" x1="116.9" y1="158.4" x2="124.9" y2="158.4"/><circle class="mk-ours" cx="120.9" cy="171.4" r="5.5"/><circle class="hit" cx="120.9" cy="171.4" r="12"/></g>
+<g class="pt ours"><title>Ours, 100 assets: 44.0% ± 5.6</title><line class="eb ours" x1="176.7" y1="148.7" x2="176.7" y2="101.7"/><line class="eb ours" x1="172.7" y1="148.7" x2="180.7" y2="148.7"/><line class="eb ours" x1="172.7" y1="101.7" x2="180.7" y2="101.7"/><circle class="mk-ours" cx="176.7" cy="125.2" r="5.5"/><circle class="hit" cx="176.7" cy="125.2" r="12"/></g>
+<g class="pt ours"><title>Ours, 300 assets: 51.6% ± 2.2</title><line class="eb ours" x1="227.6" y1="102.5" x2="227.6" y2="84.0"/><line class="eb ours" x1="223.6" y1="102.5" x2="231.6" y2="102.5"/><line class="eb ours" x1="223.6" y1="84.0" x2="231.6" y2="84.0"/><circle class="mk-ours" cx="227.6" cy="93.3" r="5.5"/><circle class="hit" cx="227.6" cy="93.3" r="12"/></g>
+<g class="pt ours"><title>Ours, 1,000 assets: 55.1% ± 1.3</title><line class="eb ours" x1="283.3" y1="84.0" x2="283.3" y2="73.1"/><line class="eb ours" x1="279.3" y1="84.0" x2="287.3" y2="84.0"/><line class="eb ours" x1="279.3" y1="73.1" x2="287.3" y2="73.1"/><circle class="mk-ours" cx="283.3" cy="78.6" r="5.5"/><circle class="hit" cx="283.3" cy="78.6" r="12"/></g>
+<g class="pt ours"><title>Ours, 3,000 assets: 52.6% ± 2.1</title><line class="eb ours" x1="334.2" y1="97.9" x2="334.2" y2="80.3"/><line class="eb ours" x1="330.2" y1="97.9" x2="338.2" y2="97.9"/><line class="eb ours" x1="330.2" y1="80.3" x2="338.2" y2="80.3"/><circle class="mk-ours" cx="334.2" cy="89.1" r="5.5"/><circle class="hit" cx="334.2" cy="89.1" r="12"/></g>
+<g class="pt ours"><title>Ours, 10,000 assets: 58.1% ± 1.6</title><line class="eb ours" x1="390.0" y1="72.7" x2="390.0" y2="59.3"/><line class="eb ours" x1="386.0" y1="72.7" x2="394.0" y2="72.7"/><line class="eb ours" x1="386.0" y1="59.3" x2="394.0" y2="59.3"/><circle class="mk-ours" cx="390.0" cy="66.0" r="5.5"/><circle class="hit" cx="390.0" cy="66.0" r="12"/></g>
+<text class="lab" x="80.0" y="241.9" text-anchor="start">20.5</text>
+<text class="lab" x="390.0" y="52.0" text-anchor="middle">58.1</text>
+<text class="lab lab-b" x="390.0" y="35.0" text-anchor="middle">Ours</text>
+</svg>
+      </figure>
+      <figure class="chartbox">
+        <h4>(b) Other categories</h4>
+        <p class="sub">held-out PartNet-Mobility, 120 tasks</p>
+        <svg class="chart" viewBox="0 0 420 372" role="img" aria-labelledby="r1-t" xmlns="http://www.w3.org/2000/svg">
+<title id="r1-t">Success rate on held-out PartNet-Mobility objects of other categories versus number of training assets</title>
+<line class="grid" x1="54" y1="310.0" x2="406" y2="310.0"/>
+<text class="tick" x="46" y="314.5" text-anchor="end">0</text>
+<line class="grid" x1="54" y1="268.0" x2="406" y2="268.0"/>
+<text class="tick" x="46" y="272.5" text-anchor="end">10</text>
+<line class="grid" x1="54" y1="226.0" x2="406" y2="226.0"/>
+<text class="tick" x="46" y="230.5" text-anchor="end">20</text>
+<line class="grid" x1="54" y1="184.0" x2="406" y2="184.0"/>
+<text class="tick" x="46" y="188.5" text-anchor="end">30</text>
+<line class="grid" x1="54" y1="142.0" x2="406" y2="142.0"/>
+<text class="tick" x="46" y="146.5" text-anchor="end">40</text>
+<line class="grid" x1="54" y1="100.0" x2="406" y2="100.0"/>
+<text class="tick" x="46" y="104.5" text-anchor="end">50</text>
+<line class="grid" x1="54" y1="58.0" x2="406" y2="58.0"/>
+<text class="tick" x="46" y="62.5" text-anchor="end">60</text>
+<line class="grid" x1="54" y1="16.0" x2="406" y2="16.0"/>
+<text class="tick" x="46" y="20.5" text-anchor="end">70</text>
+<line class="axis" x1="54" y1="310" x2="406" y2="310"/>
+<line class="axis" x1="70.0" y1="310" x2="70.0" y2="315"/>
+<text class="tick" x="70.0" y="332" text-anchor="middle">10</text>
+<line class="axis" x1="176.7" y1="310" x2="176.7" y2="315"/>
+<text class="tick" x="176.7" y="332" text-anchor="middle">100</text>
+<line class="axis" x1="227.6" y1="310" x2="227.6" y2="315"/>
+<text class="tick" x="227.6" y="332" text-anchor="middle">300</text>
+<line class="axis" x1="283.3" y1="310" x2="283.3" y2="315"/>
+<text class="tick" x="283.3" y="332" text-anchor="middle">1k</text>
+<line class="axis" x1="334.2" y1="310" x2="334.2" y2="315"/>
+<text class="tick" x="334.2" y="332" text-anchor="middle">3k</text>
+<line class="axis" x1="390.0" y1="310" x2="390.0" y2="315"/>
+<text class="tick" x="390.0" y="332" text-anchor="middle">10k*</text>
+<text class="axt" x="230" y="364" text-anchor="middle">Number of training assets (log scale)</text>
+<text class="axt" transform="translate(16,163) rotate(-90)" text-anchor="middle">Success rate (%)</text>
+<g class="pt art"><title>Articraft, 300 records of the test's product types: 38.9% ± 2.1</title><line class="eb art" x1="217.6" y1="155.4" x2="217.6" y2="137.8"/><line class="eb art" x1="213.6" y1="155.4" x2="221.6" y2="155.4"/><line class="eb art" x1="213.6" y1="137.8" x2="221.6" y2="137.8"/><path class="mk-hollow" d="M217.6,139.6 L224.2,151.5 L211.0,151.5 Z"/><circle class="hit" cx="217.6" cy="146.6" r="12"/></g>
+<text class="lab" x="206.6" y="151.6" text-anchor="end">Articraft 38.9</text>
+<g class="pt art"><title>Articraft, all 680 usable records of the test's product types: 43.1% ± 2.5</title><line class="eb art" x1="265.5" y1="139.5" x2="265.5" y2="118.5"/><line class="eb art" x1="261.5" y1="139.5" x2="269.5" y2="139.5"/><line class="eb art" x1="261.5" y1="118.5" x2="269.5" y2="118.5"/><rect class="mk-fill" x="259.9" y="123.4" width="11.2" height="11.2" rx="1"/><circle class="hit" cx="265.5" cy="129.0" r="12"/></g>
+<text class="lab" x="259.5" y="107.0" text-anchor="end">Articraft, all 680: 43.1</text>
+<g class="pt pn"><title>PartNet-Mobility, 300 objects disjoint from the test set: 21.1% ± 4.6</title><line class="eb pn" x1="227.6" y1="240.7" x2="227.6" y2="202.1"/><line class="eb pn" x1="223.6" y1="240.7" x2="231.6" y2="240.7"/><line class="eb pn" x1="223.6" y1="202.1" x2="231.6" y2="202.1"/><path class="mk-hollow" d="M227.6,214.4 L233.2,221.4 L227.6,228.4 L222.0,221.4 Z"/><circle class="hit" cx="227.6" cy="221.4" r="12"/></g>
+<text class="lab" x="239.6" y="226.4" text-anchor="start">PartNet-M. 21.1</text>
+<polyline class="line ours" points="70.0,297.0 176.7,193.2 227.6,144.5 283.3,123.5 334.2,111.8"/>
+<polyline class="line ours dash" points="334.2,111.8 390.0,79.0"/>
+<g class="pt ours"><title>Ours, 10 assets: 3.1% ± 2.5</title><line class="eb ours" x1="70.0" y1="307.5" x2="70.0" y2="286.5"/><line class="eb ours" x1="66.0" y1="307.5" x2="74.0" y2="307.5"/><line class="eb ours" x1="66.0" y1="286.5" x2="74.0" y2="286.5"/><circle class="mk-ours" cx="70.0" cy="297.0" r="5.5"/><circle class="hit" cx="70.0" cy="297.0" r="12"/></g>
+<g class="pt ours"><title>Ours, 100 assets: 27.8% ± 2.5</title><line class="eb ours" x1="176.7" y1="203.7" x2="176.7" y2="182.7"/><line class="eb ours" x1="172.7" y1="203.7" x2="180.7" y2="203.7"/><line class="eb ours" x1="172.7" y1="182.7" x2="180.7" y2="182.7"/><circle class="mk-ours" cx="176.7" cy="193.2" r="5.5"/><circle class="hit" cx="176.7" cy="193.2" r="12"/></g>
+<g class="pt ours"><title>Ours, 300 assets: 39.4% ± 2.1</title><line class="eb ours" x1="227.6" y1="153.3" x2="227.6" y2="135.7"/><line class="eb ours" x1="223.6" y1="153.3" x2="231.6" y2="153.3"/><line class="eb ours" x1="223.6" y1="135.7" x2="231.6" y2="135.7"/><circle class="mk-ours" cx="227.6" cy="144.5" r="5.5"/><circle class="hit" cx="227.6" cy="144.5" r="12"/></g>
+<g class="pt ours"><title>Ours, 1,000 assets: 44.4% ± 4.2</title><line class="eb ours" x1="283.3" y1="141.2" x2="283.3" y2="105.9"/><line class="eb ours" x1="279.3" y1="141.2" x2="287.3" y2="141.2"/><line class="eb ours" x1="279.3" y1="105.9" x2="287.3" y2="105.9"/><circle class="mk-ours" cx="283.3" cy="123.5" r="5.5"/><circle class="hit" cx="283.3" cy="123.5" r="12"/></g>
+<g class="pt ours"><title>Ours, 3,000 assets: 47.2% ± 4.8</title><line class="eb ours" x1="334.2" y1="131.9" x2="334.2" y2="91.6"/><line class="eb ours" x1="330.2" y1="131.9" x2="338.2" y2="131.9"/><line class="eb ours" x1="330.2" y1="91.6" x2="338.2" y2="91.6"/><circle class="mk-ours" cx="334.2" cy="111.8" r="5.5"/><circle class="hit" cx="334.2" cy="111.8" r="12"/></g>
+<g class="pt ours"><title>Ours, 10,000 assets at the common training budget: 50.4% ± 2.9 (2 seeds)</title><line class="eb ours" x1="390.0" y1="110.5" x2="390.0" y2="86.1"/><line class="eb ours" x1="386.0" y1="110.5" x2="394.0" y2="110.5"/><line class="eb ours" x1="386.0" y1="86.1" x2="394.0" y2="86.1"/><circle class="mk-ours-hollow" cx="390.0" cy="98.3" r="5"/><circle class="hit" cx="390.0" cy="98.3" r="12"/></g>
+<g class="pt ours"><title>Ours, 10,000 assets*, 4× training steps: 55.0% (one seed)</title><circle class="mk-ours" cx="390.0" cy="79.0" r="5.5"/><circle class="hit" cx="390.0" cy="79.0" r="12"/></g>
+<text class="lab" x="60.0" y="302.0" text-anchor="end">3.1</text>
+<text class="lab" x="380.0" y="122.3" text-anchor="end">50.4</text>
+<text class="lab" x="390.0" y="65.0" text-anchor="middle">55.0*</text>
+<text class="lab lab-b" x="390.0" y="48.0" text-anchor="middle">Ours</text>
+</svg>
+      </figure>
+    </div>
+    <p class="cap"><b>Policy success grows with the number of generated training assets.</b>
+      The same policy and the same training budget at every point; no curve is fitted.
+      (a) Default executor, 279 oracle-performable tasks (tasks that an executor with ground-truth grasps and motion can
+      complete) on 152 held-out, artist-made RoboCasa fixtures; kitchen-targeted generated assets. Comparison: 300
+      assets from the kitchen categories of Articraft and PartNet-Mobility; dotted: RoboCasa's own fixtures outside the test, an
+      in-distribution reference.
+      (b) Default executor, 120 oracle-performable tasks on 73 held-out PartNet-Mobility objects outside the kitchen
+      categories, such as desk drawers, staplers, safes and windows. Our assets are generated from the test category names only,
+      never from test objects. Comparison: 300 Articraft records of the test's product types, all 680 usable
+      Articraft records of these types, and 300 PartNet-Mobility objects disjoint from the test set. 10k*: four times the
+      training steps (one seed, dashed segment); the hollow circle is the same 10,000 assets at the common budget.
+      Points are means of three training seeds and bars are &plusmn;1 s.d., unless noted.</p>
+    <details class="rv">
+      <summary>Show the numbers</summary>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Training assets</th><th>10</th><th>30</th><th>100</th><th>300</th><th>1k</th><th>3k</th><th>10k</th></tr></thead>
+          <tbody>
+            <tr><td>(a) Kitchen fixtures, ours</td><td class="n">20.5</td><td class="n">33.0</td><td class="n">44.0</td><td class="n">51.6</td><td class="n">55.1</td><td class="n">52.6</td><td class="n">58.1</td></tr>
+            <tr><td>(b) Other categories, ours</td><td class="n">3.1</td><td class="n">&ndash;</td><td class="n">27.8</td><td class="n">39.4</td><td class="n">44.4</td><td class="n">47.2</td><td class="n">50.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tcap">Success rate (%), mean over training seeds, same training budget everywhere. (b) at 10k with four times the
+        training steps: 55.0% (one seed).</p>
+    </details>
+    <div class="prose rv">
+      <h3>Matched comparison with existing libraries</h3>
+      <p>With 300 assets from each source and the same training budget, kitchen-targeted generated assets lead every draw from
+      Articraft and PartNet-Mobility on the held-out RoboCasa fixtures, including the draws restricted to their kitchen
+      categories. They are on par with RoboCasa's own fixtures outside the test, which come from the test's distribution
+      (+3.5 points, [−0.4, +7.3]); 10,000 generated assets lead them by +9.9
+      points ([+5.6, +14.4]). On the other categories, 300 generated assets match 300 Articraft
+      records of the same product types (39.4% vs 38.9%); there the gain comes from scale: training on
+      all 680 usable Articraft records of these types reaches 43.1%, and 10,000 generated assets reach
+      50.4% at the same budget (+7.4 points, [+0.2, +14.7]).</p>
+    </div>
+    <div class="rv">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Training assets (300 each)</th><th>Success (%)</th><th>Ours minus source <span class="nowrap">[95% CI]</span></th></tr></thead>
+          <tbody>
+            <tr class="ours"><td>Ours, kitchen-targeted</td><td class="n">51.6 &plusmn; 2.2</td><td class="n">&ndash;</td></tr>
+            <tr><td>Articraft, kitchen categories</td><td class="n">41.7 &plusmn; 2.6</td><td class="n">+9.9 <span class="ci">[+6.1, +13.6]</span></td></tr>
+            <tr><td>Articraft, all categories</td><td class="n">41.0 &plusmn; 0.9</td><td class="n">+10.6 <span class="ci">[+6.8, +14.3]</span></td></tr>
+            <tr><td>PartNet-Mobility, kitchen categories</td><td class="n">34.6 &plusmn; 0.5</td><td class="n">+17.0 <span class="ci">[+12.9, +21.1]</span></td></tr>
+            <tr><td>PartNet-Mobility, all categories</td><td class="n">28.0 &plusmn; 2.2</td><td class="n">+23.7 <span class="ci">[+18.9, +28.5]</span></td></tr>
+            <tr class="ref"><td>RoboCasa native fixtures, all 252 (in-distribution reference)</td><td class="n">48.1 &plusmn; 1.5</td><td class="n">+3.5 <span class="ci">[−0.4, +7.3]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tcap">Held-out RoboCasa fixtures, 279 oracle-performable tasks, default executor. Mean &plusmn; s.d. over three training
+        seeds; confidence intervals are 95% bootstrap intervals over fixtures.</p>
+    </div>
+<!-- /gen:scaling -->
+  </div>
+</section>
+
+<section class="block" id="rollouts">
+  <div class="wrap">
+    <div class="shead">
+      <h2>The policy on fixtures it has never seen</h2>
+      <p class="lede">Episodes of the policy trained on 10,000 generated assets, on held-out, artist-made RoboCasa fixtures. Four open;
+        the last two are failures.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="vgrid rv" id="rollgrid"></div>
+    <p class="cap"><b>Policy episodes on held-out RoboCasa fixtures.</b> Recorded episodes replayed in MuJoCo: the part the task
+      opens in blue, the rest of the fixture grey, the parallel-jaw gripper dark; a placement the executor tried and rejected
+      flashes red. Percentages are the share of the joint range opened. Longer episodes play at up to 2&times; speed.</p>
+  </div>
+</section>
+
+<section class="block" id="real">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Zero-shot transfer to a real robot</h2>
+      <p class="lede">Five policies that differ only in their training assets are tested blind on a real microwave. From one RealSense
+        D435 depth view and an operator click on the door, a Franka arm grasps once and pulls; the door counts as opened at
+        10&deg; held for half a second. Each policy runs 10 interleaved trials, and the operators do not know which policy runs.
+        No real-world data is used for training.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="real rv">
+      <div>
+        <div class="rplayer">
+          <video id="rvideo" muted loop playsinline preload="none" poster="assets/video/real/ours3000_23.jpg" width="640" height="480"
+            aria-label="Real-robot trial, side camera"></video>
+        </div>
+        <div class="thumbs" id="rthumbs" role="group" aria-label="Real-robot trials"></div>
+        <p class="rnote" id="rnote"></p>
+      </div>
+      <div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Training assets</th><th>Doors opened</th></tr></thead>
+            <tbody>
+              <tr class="ours"><td>Ours, 3,000</td><td class="n">9 / 10</td></tr>
+              <tr><td>Ours, 300</td><td class="n">6 / 10</td></tr>
+              <tr><td>Articraft, kitchen categories, 300</td><td class="n">5 / 10</td></tr>
+              <tr><td>Articraft, all categories, 300</td><td class="n">0 / 10</td></tr>
+              <tr><td>PartNet-Mobility, 300</td><td class="n">0 / 10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap"><b>Policies trained on generated assets open a real microwave door zero-shot most often.</b> At equal size, our
+          300 assets beat all-category Articraft and PartNet-Mobility, which never open the door (p = 0.011, two-sided Fisher's
+          exact test).</p>
+      </div>
+    </div>
+    <p class="cap"><b>Trials from the blind test, side camera, 4&times; speed.</b> The three openings of the 3,000-asset policy are
+      the ones whose largest door angle is closest to that policy's median; the two failures are the most common failure of the
+      two library policies that never opened the door (a grasp from above that closes on nothing). Clips are cropped to the
+      robot and the microwave.</p>
+  </div>
+</section>
+
+<section class="block" id="gallery">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Generated assets, articulated</h2>
+      <p class="lede">Every joint of each asset driven from rest to its open limit and back, rendered in MuJoCo from the asset's own
+        simulation package.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="gtop">
+      <div class="seg" id="gseg" role="group" aria-label="Filter assets">
+        <button type="button" data-g="all" aria-pressed="true">All</button>
+        <button type="button" data-g="kitchen" aria-pressed="false">Kitchen</button>
+        <button type="button" data-g="general" aria-pressed="false">General</button>
+      </div>
+      <span class="mono" style="font-size:12.5px;color:var(--muted)" id="gcount"></span>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="cap"><b>Generated assets, one per product type.</b> Kitchen assets come from the kitchen-targeted library; general
+      assets are generated from the names of the held-out test categories only. Each is a delivered asset that the independent
+      evaluator rates verified, that is, operable for every task and structurally plausible. The motion shown is kinematic (every
+      independent joint moved to its limit), not a physics rollout.</p>
+    <details class="rv">
+      <summary>All 36 kitchen product types (stills)</summary>
+      <figure class="figure-narrow">
+        <div class="figcard"><a href="assets/gallery.png" class="imglink"><img src="assets/gallery.png" width="1381" height="1662" loading="lazy"
+          alt="A grid of 36 generated kitchen assets, one per product type, each shown closed and with every joint opened: air fryer, base cabinet, bread maker, built-in dishwasher, countertop ice maker, countertop microwave, dishwasher drawer, double wall oven, drip coffee maker, electric kettle, espresso machine, food processor, freestanding range, French-door refrigerator, gas cooktop, kitchen island, over-the-range microwave, panini press, pantry cabinet, pod coffee machine, pot-filler faucet, pull-down faucet, pull-out trash cabinet, roll-top bread box, side-by-side refrigerator, sink faucet, slow cooker, tilt-head stand mixer, toaster oven, top freezer refrigerator, under-counter mini fridge, upright freezer, waffle maker, wall cabinet, wall oven with rack, and wine cooler."></a></div>
+        <p class="cap"><b>Generated assets</b>, one per product type: at rest (left) and with every joint opened (right). Each is a
+          delivered asset that the independent evaluator rates verified, that is, operable for every task and structurally
+          plausible.</p>
+      </figure>
+    </details>
+    <details class="rv">
+      <summary>Paper figures: qualitative results and policy episodes (stills)</summary>
+      <figure>
+        <div class="figcard"><a href="assets/qualitative.png" class="imglink"><img src="assets/qualitative.png" width="1600" height="438" loading="lazy"
+          alt="Left: six held-out RoboCasa fixtures (microwave, refrigerator, oven door, oven rack, kettle lid, dishwasher rack) at the grasp and at the end of a policy trial; the first four open by 91 to 96 percent, the kettle lid fails because the wrong part is held, and the dishwasher rack slips at 17 percent. Right: one oven through the loop; in round 0 the door stops at 19 percent and the gripper slips, in round 1 the door reaches its limit and opens fully."></a></div>
+        <p class="cap"><b>The policy opens held-out fixtures, and simulator feedback repairs an asset in one round.</b>
+          (a) Held-out RoboCasa fixtures at the grasp (top) and the end (bottom), with the share of the joint range opened; the
+          right two are failures. (b) Round 0 fails both checks (door blocked at 19%, gripper slips); round 1 passes.</p>
+      </figure>
+      <figure class="figure-narrow" style="margin-top:20px">
+        <div class="figcard"><a href="assets/rollouts.png" class="imglink"><img src="assets/rollouts.png" width="1373" height="1194" loading="lazy"
+          alt="Six policy episodes on held-out RoboCasa fixtures, each shown at start, grasp, pulling and end: microwave opened 92 percent, refrigerator 91 percent, oven door 96 percent, oven rack 94 percent; kettle lid fails by holding the wrong part; dishwasher rack slips at 17 percent."></a></div>
+        <p class="cap"><b>Policy episodes</b> on held-out RoboCasa fixtures (policy trained on 10,000 generated assets): start,
+          grasp, pulling and end of each trial.</p>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<section class="block" id="bibtex">
+  <div class="wrap">
+    <div class="shead"><h2>BibTeX</h2><div class="rule"></div></div>
+    <div class="bib"><pre id="bib">@article{zeng2026robocodeverse,
+  title   = {RoboCodeVerse: Scaling 3D Coding to Robot Manipulation
+             with Simulation-Verified Articulated Objects},
+  author  = {Zeng, Ziyao and Yu, Xinlei and Gao, Yipeng and Wang, Zeqing and
+             Sun, Xiatao and Wang, Hao and Gao, Shenyuan and Guo, Ziyu and
+             Tian, Yuan and Wang, Zihan and Yang, Fengyu and Zhang, Renrui and
+             Ge, Yunhao and Culbertson, Heather and Rakita, Daniel},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre><button class="copy" id="copybib" type="button">Copy</button></div>
+  </div>
+</section>
+
+<footer><div class="wrap">RoboCodeVerse project page. This page loads no external resources and uses no trackers.</div></footer>
+
+<script>
+"use strict";
+document.documentElement.classList.add("js");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STATIC = reduce || /[?&]static\b/.test(location.search);   // ?static: everything shown at once (screenshots, print)
+const V = "assets/video/";
+
+// ------------------------------------------------------------ data
+const GEN = [
+  ["microwave", "Countertop microwave", "kitchen"], ["wall_oven", "Double wall oven", "kitchen"],
+  ["dishwasher", "Dishwasher with racks", "kitchen"], ["base_cabinet", "Base cabinet", "kitchen"],
+  ["toaster_oven", "Toaster oven", "kitchen"], ["waffle", "Waffle maker", "kitchen"],
+  ["wine", "Wine cooler", "kitchen"], ["pantry", "Pantry cabinet", "kitchen"], ["espresso", "Espresso machine", "kitchen"],
+  ["freezer", "Upright freezer", "kitchen"], ["trash", "Pull-out trash cabinet", "kitchen"],
+  ["air_fryer", "Air fryer", "kitchen"],
+  ["desk", "Desk with drawers", "general"], ["window", "Window", "general"], ["washer", "Front-load washer", "general"],
+  ["chest", "Blanket chest", "general"], ["door", "Door", "general"], ["printer", "Printer", "general"],
+  ["suitcase", "Suitcase", "general"]
+];
+const HERO = ["wall_oven", "freezer", "dishwasher", "desk", "wine", "toaster_oven", "pantry", "washer", "microwave"];
+const ROLL = [
+  ["microwave", "Microwave", true, "opened 92%"], ["fridge", "Refrigerator", true, "opened 91%"],
+  ["oven_door", "Oven door", true, "opened 96%"], ["oven_rack", "Oven rack", true, "opened 94%"],
+  ["kettle_nohold", "Kettle lid", false, "failed: wrong part held"], ["dishwasher_wrong", "Dishwasher rack", false, "failed: slips at 17%"]
+];
+const REAL = [
+  ["ours3000_23", true, "<b>Ours, 3,000 assets</b>: the door opens (trial closest to this policy's median opening angle)."],
+  ["ours3000_19", true, "<b>Ours, 3,000 assets</b>: the door opens."],
+  ["ours3000_48", true, "<b>Ours, 3,000 assets</b>: the door opens."],
+  ["articraft300_07", false, "<b>Articraft, all categories, 300</b>: grasp from above, the gripper closes on nothing (0 / 10 opened)."],
+  ["partnet300_14", false, "<b>PartNet-Mobility, 300</b>: grasp from above, the gripper closes on nothing (0 / 10 opened)."]
+];
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const vid = (src, poster, label, extra = "") =>
+  `<video data-auto muted loop playsinline preload="none" poster="${poster}" aria-label="${esc(label)}"${extra}><source src="${src}" type="video/mp4"></video>`;
+
+// ------------------------------------------------------------ build media
+document.getElementById("mosaic").innerHTML = HERO.map((k, i) => {
+  const g = GEN.find(x => x[0] === k);
+  return `<figure class="tile">${vid(V + "gen/" + k + ".mp4", V + "gen/" + k + ".jpg", g[1] + " opening and closing", ` data-off="${(i * 0.48).toFixed(2)}"`)}<figcaption class="lbl">${g[1]}</figcaption></figure>`;
+}).join("");
+document.getElementById("gal").innerHTML = GEN.map(([k, n, g]) =>
+  `<figure class="tile" data-g="${g}" tabindex="0">${vid(V + "gen/" + k + ".mp4", V + "gen/" + k + ".jpg", n + " opening and closing")}<span class="grp">${g}</span><figcaption class="lbl">${n}</figcaption></figure>`).join("");
+document.getElementById("rollgrid").innerHTML = ROLL.map(([k, n, ok, r]) =>
+  `<figure class="vcard">${vid(V + "roll/" + k + ".mp4", V + "roll/" + k + ".jpg", "Policy episode: " + n + ", " + r)}<span class="chip tl">${n}</span><span class="chip bl"><i class="${ok ? "ok" : "no"}"></i>${r}</span></figure>`).join("");
+
+// ------------------------------------------------------------ autoplay in view (muted, looping); posters only with reduced motion
+const autos = new Set();
+function arm(v) {
+  if (autos.has(v)) return; autos.add(v);
+  if (reduce) { v.controls = true; return; }
+  if (!("IntersectionObserver" in window)) { v.autoplay = true; v.preload = "auto"; v.play().catch(() => {}); return; }
+  io.observe(v);
+}
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+  for (const e of es) {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (v.preload === "none") v.preload = "auto";
+      const off = parseFloat(v.dataset.off || "0");
+      if (off && !v.dataset.seeked) { v.dataset.seeked = "1"; v.addEventListener("loadedmetadata", () => { try { v.currentTime = off % (v.duration || 4); } catch (_) {} }, { once: true }); }
+      v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  }
+}, { rootMargin: "120px 0px", threshold: 0.15 }) : null;
+document.querySelectorAll("video[data-auto]").forEach(arm);
+
+// ------------------------------------------------------------ real-robot player
+const rv = document.getElementById("rvideo");
+function rshow(i) {
+  const [k, ok, note] = REAL[i];
+  rv.poster = V + "real/" + k + ".jpg";
+  rv.src = V + "real/" + k + ".mp4";
+  document.getElementById("rnote").innerHTML = note;
+  document.querySelectorAll("#rthumbs button").forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+  if (!reduce) { rv.preload = "auto"; rv.play().catch(() => {}); }
+}
+document.getElementById("rthumbs").innerHTML = REAL.map(([k, ok], i) =>
+  `<button type="button" aria-pressed="false" aria-label="Trial ${i + 1}: ${ok ? "door opened" : "not opened"}"><img src="${V}real/${k}.jpg" alt="" loading="lazy"><span class="${ok ? "ok" : "no"}"></span></button>`).join("");
+document.querySelectorAll("#rthumbs button").forEach((b, i) => b.addEventListener("click", () => rshow(i)));
+if (reduce) rv.controls = true;
+rv.dataset.idx = "0";
+(function () {
+  let started = false;
+  const go = () => { if (!started) { started = true; rshow(0); } else if (!reduce) rv.play().catch(() => {}); };
+  if (reduce || !("IntersectionObserver" in window)) { rshow(0); return; }
+  new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) go(); else if (!rv.paused) rv.pause(); } }, { threshold: 0.2 }).observe(rv);
+  document.getElementById("rnote").innerHTML = REAL[0][2];
+  document.querySelector("#rthumbs button").setAttribute("aria-pressed", "true");
+})();
+
+// ------------------------------------------------------------ gallery filter
+function gfilter(g) {
+  let n = 0;
+  document.querySelectorAll("#gal .tile").forEach(t => { const on = g === "all" || t.dataset.g === g; t.hidden = !on; n += on; });
+  document.querySelectorAll("#gseg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === g)));
+  document.getElementById("gcount").textContent = n + " assets";
+}
+document.querySelectorAll("#gseg button").forEach(b => b.addEventListener("click", () => gfilter(b.dataset.g)));
+gfilter("all");
+
+// ------------------------------------------------------------ hero background: a blueprint grid whose crossings light up
+(function herofx() {
+  const c = document.getElementById("herofx"), x = c.getContext("2d"), G = 28;
+  let W = 0, H = 0, live = [], on = true, last = 0;
+  function size() { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  function dark() { return getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().toLowerCase() === "#0a0c17"; }
+  function paint(t) {
+    const d = dark();
+    x.clearRect(0, 0, W, H);
+    x.strokeStyle = d ? "rgba(141,145,250,0.10)" : "rgba(74,79,224,0.09)"; x.lineWidth = 1;
+    x.beginPath();
+    for (let xx = G / 2; xx < W; xx += G) { x.moveTo(xx + 0.5, 0); x.lineTo(xx + 0.5, H); }
+    for (let yy = G / 2; yy < H; yy += G) { x.moveTo(0, yy + 0.5); x.lineTo(W, yy + 0.5); }
+    x.stroke();
+    live = live.filter(p => t - p.t0 < p.life);
+    for (const p of live) {
+      const k = (t - p.t0) / p.life, a = Math.sin(Math.PI * k), col = p.cy ? (d ? "79,210,227" : "14,165,185") : (d ? "141,145,250" : "74,79,224");
+      x.strokeStyle = `rgba(${col},${0.85 * a})`; x.lineWidth = 1.6;
+      const s = 3 + 3 * a;
+      x.beginPath(); x.moveTo(p.x - s, p.y); x.lineTo(p.x + s, p.y); x.moveTo(p.x, p.y - s); x.lineTo(p.x, p.y + s); x.stroke();
+      if (p.arc) { x.beginPath(); x.arc(p.x, p.y, G * 0.8, -Math.PI / 2, -Math.PI / 2 + a * Math.PI / 2); x.stroke(); }
+    }
+  }
+  function loop(t) {
+    if (on && t - last > 33) {
+      last = t;
+      if (live.length < 46 && Math.random() < 0.6) {
+        const cols = Math.floor(W / G), rows = Math.floor(H / G);
+        live.push({ x: G / 2 + 0.5 + G * Math.floor(Math.random() * cols), y: G / 2 + 0.5 + G * Math.floor(Math.random() * rows), t0: t,
+                    life: 1600 + Math.random() * 1800, cy: Math.random() < 0.3, arc: Math.random() < 0.18 });
+      }
+      paint(t);
+    }
+    requestAnimationFrame(loop);
+  }
+  size(); addEventListener("resize", size);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(c);
+  if (reduce) { paint(0); return; }
+  requestAnimationFrame(loop);
+})();
+
+// ------------------------------------------------------------ reveal on scroll, count-up, chart line draw, report typing
+(function () {
+  const els = document.querySelectorAll(".rv");
+  addEventListener("beforeprint", () => els.forEach(e => e.classList.add("in")));
+  if (STATIC || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const o = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); } }, { rootMargin: "0px 0px -40px 0px", threshold: 0.08 });
+  els.forEach(e => o.observe(e));
+})();
+function onView(el, fn, th = 0.4) {
+  if (!el) return;
+  if (STATIC || !("IntersectionObserver" in window)) { fn(true); return; }
+  const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { fn(false); o.disconnect(); } }, { threshold: th });
+  o.observe(el);
+}
+onView(document.querySelector(".stats"), still => {
+  if (still) return;
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const to = parseFloat(el.dataset.count), dec = el.dataset.dec ? +el.dataset.dec : 1, t0 = performance.now(), D = 1100;
+    (function step(t) { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); })(t0);
+  });
+});
+onView(document.querySelector(".charts"), still => {
+  if (still) return;
+  document.querySelectorAll("svg.chart polyline.line.ours:not(.dash)").forEach(p => { p.style.setProperty("--len", Math.ceil(p.getTotalLength())); p.classList.add("draw"); });
+});
+(function () {
+  const ls = document.querySelectorAll("#term .ln");
+  if (STATIC || !("IntersectionObserver" in window)) { ls.forEach(l => l.classList.add("on")); return; }
+  onView(document.getElementById("term"), () => { ls.forEach((l, i) => setTimeout(() => l.classList.add("on"), 380 * i)); }, 0.3);
+})();
+
+// ------------------------------------------------------------ nav highlight, theme, copy
+(function () {
+  const links = [...document.querySelectorAll(".nav ul a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  if (!("IntersectionObserver" in window)) return;
+  const o = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const i = secs.indexOf(e.target); links.forEach((a, j) => a.classList.toggle("on", i === j)); } }, { rootMargin: "-45% 0px -50% 0px" });
+  secs.forEach(s => s && o.observe(s));
+})();
+document.getElementById("theme").addEventListener("click", () => {
+  const r = document.documentElement, cur = r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  r.dataset.theme = cur === "dark" ? "light" : "dark";
+});
+(function () {
+  const b = document.getElementById("copybib"), p = document.getElementById("bib");
+  b.addEventListener("click", () => {
+    const t = p.textContent, done = () => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => {});
+    else { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); done(); } catch (_) {} }
+  });
+})();
+</script>
+</body>
+</html>
