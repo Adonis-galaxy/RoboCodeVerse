@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b4ee6'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects">
-<meta property="og:image" content="assets/v2/video/hero3/k_wall_oven.jpg">
+<meta property="og:image" content="assets/v2/video/hero5/k_wall_oven.jpg">
 <meta name="rcv-page" content="v2">
 <style>
 /* RoboCodeVerse project page v2 (2026-12-04; v1 2026-12-03). Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
@@ -1647,11 +1647,15 @@ mosaic.innerHTML = Array.from({ length: 9 }, (_, i) =>
 const tiles = [...mosaic.querySelectorAll(".tile")];
 let curScene = tabNames[0];
 const posters = {};
+// The large first tile of every tab plays an 864 px render of the same clip (round 5, R5-2) when it is shown at more than
+// 450 device pixels; the 9 assets that open a tab (Overview and Large appliances both open with the wall oven).
+const BIG = new Set(["k_wall_oven", "k_toaster_oven", "k_base_cabinet", "n_gas_cooktop", "b_nightstand", "d_heritage", "w_twin", "o_printer2", "s_toolchest"]);
+function clipDir(i, k) { return i === 0 && BIG.has(k) && tiles[0].clientWidth * (window.devicePixelRatio || 1) > 450 ? "hero5x/" : "hero5/"; }
 function warm(name) {                                         // next tab: posters into the image cache, clips into the HTTP cache
   if (warm[name]) return; warm[name] = 1;
-  TAB[name].forEach(([k]) => {
-    const im = new Image(); im.decoding = "async"; im.src = V2 + "hero3/" + k + ".jpg"; posters[k] = im;
-    if (/^https?:/.test(location.protocol)) fetch(V2 + "hero3/" + k + ".mp4").catch(() => {});
+  TAB[name].forEach(([k], i) => {
+    const im = new Image(); im.decoding = "async"; im.src = V2 + clipDir(i, k) + k + ".jpg"; posters[k] = im;
+    if (/^https?:/.test(location.protocol)) fetch(V2 + clipDir(i, k) + k + ".mp4").catch(() => {});
   });
 }
 function fill(t, i, k, label, fade) {
@@ -1672,7 +1676,8 @@ function fill(t, i, k, label, fade) {
   if (!fade) lbl.textContent = label;
   b.setAttribute("aria-label", "Show the program of the " + label.toLowerCase());
   v.setAttribute("aria-label", label + " opening and closing");
-  v.pause(); v.poster = V2 + "hero3/" + k + ".jpg"; v.src = V2 + "hero3/" + k + ".mp4";
+  const dir = clipDir(i, k);
+  v.pause(); v.poster = V2 + dir + k + ".jpg"; v.src = V2 + dir + k + ".mp4";
   const off = parseFloat(v.dataset.off || "0");
   v.dataset.seeked = "1";
   v.addEventListener("loadedmetadata", () => { try { v.currentTime = off % (v.duration || LOOP); } catch (_) {} }, { once: true });
@@ -1809,7 +1814,7 @@ function setActive(i) {
 // While the program is "walked", the link whose code is centred in model.py is shown highlighted on the asset (a tile of the
 // asset's part sprite at the clip's rest frame, crossfaded) and named in the chip; then the clip plays with the joint -> code
 // highlight.  Scrolling, hovering or clicking code (model.py or robot.urdf) highlights the part that code builds.  The link
-// maps (assets/v2/code/parts3.js) and the asset's sprite (assets/v2/video/parts4/<key>.jpg) load when a program opens.
+// maps (assets/v2/code/parts3.js) and the asset's sprite (assets/v2/video/parts5/<key>.jpg) load when a program opens.
 let PARTS_LOADING = null;
 function needParts() {
   if (!PARTS_LOADING) PARTS_LOADING = new Promise((ok, no) => {
@@ -1894,7 +1899,7 @@ function partsFor(key) {                                     // key null: no map
   P.part = null; P.v.loop = !P.parts; P.sprite = null;
   if (!P.parts) return;
   P.pyOwn = owners(P.parts, "py"); P.urOwn = owners(P.parts, "urdf");
-  const sp = P.sprite = { src: V2 + "parts4/" + key + ".jpg", cols: P.parts.cols, rows: P.parts.rows, ok: false, wait: [] };
+  const sp = P.sprite = { src: V2 + "parts5/" + key + ".jpg", cols: P.parts.cols, rows: P.parts.rows, ok: false, wait: [] };
   const im = new Image(); im.decoding = "async";
   im.onload = () => { sp.ok = true; sp.wait.splice(0).forEach(f => f()); };
   im.src = sp.src;
@@ -1962,7 +1967,7 @@ async function loadProgram(key, scene, featured) {
   const label = (SCENES[scene].find(r => r[0] === key) || [key, key])[1];
   document.getElementById("pname").textContent = label;
   P.py.innerHTML = P.urdf.innerHTML = '<div class="msg">loading the program&hellip;</div>';
-  const clip = featured ? V2 + "code3/" + key : V2 + "hero3/" + key;
+  const clip = featured ? V2 + "code5/" + key : V2 + "hero5/" + key;
   partsFor(null);
   const chip = document.getElementById("pjoint");             // nothing of the previous program stays on screen while this one loads
   chip.textContent = "at rest"; chip.classList.remove("on"); P.active = -2; P.part = null;
