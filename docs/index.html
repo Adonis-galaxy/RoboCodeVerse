@@ -587,6 +587,105 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
   .mfig * { transition: none !important; }
 }
 
+/* ---------------- round 4 (2026-12-05) ---------------- */
+/* R4-2: the hero = title + the All-categories scaling chart (gen:herochart); on narrow screens the chart sits under the title */
+.hero .wrap { grid-template-areas: "t c" "m c"; grid-template-rows: auto auto; row-gap: 0; }
+.hero .h-title { grid-area: t; align-self: end; }
+.hero .h-meta { grid-area: m; align-self: start; }
+.hero .herochart { grid-area: c; align-self: center; }
+.hero .hlede { font-family: var(--font-display); font-size: 16.5px; line-height: 1.45; color: var(--ink); margin: 14px 0 0; max-width: 34em; }
+@media (max-width: 940px) { .hero .wrap { grid-template-areas: "t" "c" "m"; row-gap: 26px; } .hero .herochart { max-width: 620px; width: 100%; } .hero .h-meta .authors { margin-top: 0; } }
+.herochart { margin: 0; position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: 16px 18px 12px; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(17, 19, 42, 0.08), 0 38px 74px -30px rgba(74, 79, 224, 0.55), 0 24px 62px -34px rgba(15, 178, 198, 0.5), 0 18px 44px rgba(17, 19, 42, 0.10); }
+.herochart::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad); }
+.herochart .hc-head { display: grid; gap: 2px; font-family: var(--font-display); padding: 2px 2px 6px; }
+.herochart .hc-head b { font-size: 19px; font-weight: 750; letter-spacing: -0.012em; color: var(--ink); line-height: 1.2; }
+.herochart .hc-head span { font-size: 14px; color: var(--muted); line-height: 1.35; }
+.herochart .hc-cap { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 2px 2px 0; font-family: var(--font-display); font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.herochart .more { color: var(--acc); font-weight: 600; font-size: 14px; white-space: nowrap; text-decoration: none; }
+.herochart .more:hover { text-decoration: underline; }
+svg.chart.hero .tick { font-size: 12.5px; }
+svg.chart.hero .axt { font-size: 12.5px; fill: var(--muted); }
+svg.chart.hero .lab { font-size: 13.5px; }
+svg.chart.hero .lab-b { font-size: 15px; }
+svg.chart.hero .grid.minor { stroke-dasharray: 2 4; }
+svg.chart.hero .s0 { stop-color: var(--c-ours); } svg.chart.hero .s1 { stop-color: var(--vio); }
+svg.chart.hero .a0 { stop-color: var(--c-ours); stop-opacity: 0.2; } svg.chart.hero .a1 { stop-color: var(--c-ours); stop-opacity: 0.02; }
+svg.chart.hero .area { fill: url(#hc-ar); stroke: none; }
+svg.chart.hero .line.ours { stroke: url(#hc-ln); stroke-width: 3.2; }
+.js svg.chart.hero .line.ours { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.4, 0, .2, 1) 0.2s; }
+.js svg.chart.hero .area { opacity: 0; transition: opacity 0.9s ease 1.3s; }
+.js svg.chart.hero .pt, .js svg.chart.hero .lab { opacity: 0; transition: opacity 0.35s ease; }
+.js svg.chart.hero .pt.ours { transition-delay: calc(0.25s + var(--i, 0) * 0.42s); }
+.js svg.chart.hero .pt.art, .js svg.chart.hero .pt.pn, .js svg.chart.hero .lab { transition-delay: 1.75s; }
+.js .herochart.on svg.chart.hero .line.ours { stroke-dashoffset: 0; }
+.js .herochart.on svg.chart.hero .area, .js .herochart.on svg.chart.hero .pt, .js .herochart.on svg.chart.hero .lab { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { svg.chart.hero .line.ours, svg.chart.hero .area, svg.chart.hero .pt, svg.chart.hero .lab { transition: none !important; } }
+@media (max-width: 560px) { svg.chart.hero .tick, svg.chart.hero .axt { font-size: 15px; } svg.chart.hero .lab { font-size: 16px; } svg.chart.hero .lab-b { font-size: 17px; } }
+@media (max-width: 480px) { .herochart { padding: 12px 10px 10px; border-radius: 14px; } .herochart .hc-head b { font-size: 17px; } .herochart .hc-head span { font-size: 13px; } .herochart .hc-cap { font-size: 12.5px; } .hero .hlede { font-size: 15px; margin-top: 10px; } .hero .wrap { row-gap: 20px; } }
+@media print { .js svg.chart.hero .line.ours { stroke-dashoffset: 0; } .js svg.chart.hero .area, .js svg.chart.hero .pt, .js svg.chart.hero .lab { opacity: 1; } }
+/* R4-2: the asset gallery in its own section, full width: one large tile and eight (4 x 3 cells; 3 columns on narrow screens) */
+.demo.gallery { padding: 14px; gap: 12px; box-shadow: var(--shadow); }
+.gallery .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.gallery .tile:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery .tile .lbl { font-size: 13px; }
+.gallery .tile:first-child .lbl { opacity: 1; transform: none; left: 10px; bottom: 10px; font-size: 14.5px; padding: 4px 9px; }
+.gallery .tile:first-child .codebtn { top: 10px; right: 10px; font-size: 12px; padding: 6px 8px; }
+.gallery .scenes { gap: 6px; }
+@media (min-width: 641px) { .gallery .scenes button { font-size: 14px; padding: 5px 13px; } }
+@media (max-width: 900px) { .gallery .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }
+@media (max-width: 560px) { .gallery .tile:not(:first-child) .lbl { display: none; } }   /* phones: only the large tile keeps its name; the small ones say it in aria-label */
+@media (max-width: 480px) { .demo.gallery { padding: 8px; border-radius: 14px; gap: 8px; } .gallery .mosaic { gap: 4px; } .gallery .tile { border-radius: 8px; } .gallery .tile:first-child .lbl { font-size: 13px; left: 8px; bottom: 8px; } }
+.shead .lede .k { font-family: var(--font-mono); font-size: 0.85em; color: var(--acc); }
+/* R4-4: two ways to train robots on the assets */
+.ways { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 3fr); gap: 14px 0; align-items: stretch; }
+.w-src { grid-row: span 2; align-self: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.w-src::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad); }
+.w-row { display: grid; grid-template-columns: 40px minmax(0, 1.3fr) 40px minmax(0, 1fr); align-items: stretch; color: inherit; text-decoration: none; border-radius: 14px; }
+.w-arr { position: relative; align-self: center; height: 2px; margin: 0 9px 0 4px; background: color-mix(in srgb, var(--acc) 55%, var(--rule)); }
+.w-arr::after { content: ""; position: absolute; right: -8px; top: -5px; border: 6px solid transparent; border-left: 8px solid color-mix(in srgb, var(--acc) 55%, var(--rule)); border-right: 0; }
+.w-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; display: grid; gap: 3px; align-content: center; box-shadow: var(--shadow); transition: border-color 0.2s; }
+.w-k { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.w-card b, .w-src b { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.28; }
+.w-s { font-family: var(--font-display); font-size: 14px; color: var(--muted); line-height: 1.4; }
+.w-pol { background: color-mix(in srgb, var(--acc) 7%, var(--surface)); border-color: color-mix(in srgb, var(--acc) 35%, var(--rule)); }
+.w2 .w-k { color: var(--vio); }
+.w2 .w-arr { background: color-mix(in srgb, var(--vio) 55%, var(--rule)); }
+.w2 .w-arr::after { border-left-color: color-mix(in srgb, var(--vio) 55%, var(--rule)); }
+.w2 .w-pol { background: color-mix(in srgb, var(--vio) 7%, var(--surface)); border-color: color-mix(in srgb, var(--vio) 35%, var(--rule)); }
+a.w-row:hover .w-card, a.w-row:focus-visible .w-card { border-color: var(--acc); }
+a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(--vio); }
+.w-fork { display: none; }
+@media (max-width: 900px) {   /* narrow: the source card on top, a fork, then the two ways side by side */
+  .ways { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
+  .w-src { grid-row: auto; grid-column: 1 / -1; }
+  .w-fork { display: block; grid-column: 1 / -1; position: relative; height: 34px; }
+  .w-fork::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 13px; background: color-mix(in srgb, var(--acc) 55%, var(--rule)); }
+  .w-fork::before { content: ""; position: absolute; left: calc(25% - 3px); right: calc(25% - 3px); top: 12px; bottom: 0; border: 2px solid color-mix(in srgb, var(--acc) 55%, var(--rule)); border-bottom: 0; border-radius: 10px 10px 0 0; }
+  .w-row { display: contents; }   /* its cards sit in the shared grid rows, so both columns line up */
+  .w-row > .w-arr:first-child { display: none; }
+  .w-row > :nth-child(2) { grid-row: 3; } .w-row > :nth-child(3) { grid-row: 4; } .w-row > :nth-child(4) { grid-row: 5; }
+  .w1 > * { grid-column: 1; } .w2 > * { grid-column: 2; }
+  .w-arr { width: 2px; height: 22px; margin: 4px auto 12px; }
+  .w-arr::after { right: auto; left: -5px; top: auto; bottom: -8px; border: 6px solid transparent; border-top: 8px solid color-mix(in srgb, var(--acc) 55%, var(--rule)); border-bottom: 0; }
+  .w2 .w-arr::after { border-top-color: color-mix(in srgb, var(--vio) 55%, var(--rule)); border-left-color: transparent; }
+}
+@media (max-width: 560px) {
+  .ways { gap: 0 8px; }
+  .w-card { padding: 10px 11px; } .w-src { padding: 12px 14px; }
+  .w-card b { font-size: 15px; } .w-s { font-size: 13px; } .w-k { font-size: 10.5px; letter-spacing: 0.06em; }
+}
+.eyebrow + h2 { margin-top: -4px; }
+/* R4-1 (Ziyao 12-05 02:05: "title 这个部分的绿色加一下渐变"): Robo in a green -> teal gradient, Code stays ink, Verse keeps --grad.
+   Every stop >= 3:1 on --bg (large text): light #15803d 4.61, #0d9488 3.44; dark #4ade80 11.18, #2dd4bf 10.47.  Alternatives
+   (ROUND4_PROGRESS.md): B emerald > teal > cyan (#047857, #0f766e, #0891b2 / #34d399, #2dd4bf, #67e8f9); D teal > emerald >
+   green (#0f766e, #059669, #16a34a / #2dd4bf, #34d399, #4ade80).  Forced colours and print fall back to the solid colour. */
+:root { --wm-robo-g: linear-gradient(90deg, #15803d 0%, #0d9488 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo-g: linear-gradient(90deg, #4ade80 0%, #2dd4bf 100%); } }
+:root[data-theme="dark"] { --wm-robo-g: linear-gradient(90deg, #4ade80 0%, #2dd4bf 100%); }
+.wm-robo, .brand .wm-robo { background: var(--wm-robo-g); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-right: 0.04em; margin-right: -0.04em; }
+@media (forced-colors: active) { .wm-robo, .brand .wm-robo, .grad-text, .brand span { background: none; color: CanvasText; -webkit-text-fill-color: currentColor; } }
+@media print { .wm-robo, .brand .wm-robo { background: none; color: var(--wm-robo); -webkit-text-fill-color: currentColor; } }
 </style>
 </head>
 <body>
@@ -594,11 +693,13 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
   <div class="wrap">
     <a class="brand" href="#top"><b class="wm-robo">Robo</b><b class="wm-code">Code</b><span>Verse</span></a>
     <ul>
+      <li><a href="#assets">Assets</a></li>
       <li><a href="#program">Program</a></li>
       <li><a href="#method">Method</a></li>
+      <li><a href="#train">Two ways</a></li>
       <li><a href="#scaling">Scaling</a></li>
-      <li><a href="#robot">Robot arm</a></li>
       <li><a href="#real">Real robot</a></li>
+      <li><a href="#robot">VLA</a></li>
       <li><a href="#bibtex">BibTeX</a></li>
     </ul>
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme" title="Theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
@@ -608,9 +709,73 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 <header class="hero" id="top">
   <canvas id="herofx" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div>
+    <div class="h-title">
       <h1><span class="wm-robo">Robo</span><span class="wm-code">Code</span><span class="grad-text">Verse</span></h1>
       <p class="sub">Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects</p>
+      <p class="hlede">3D coding generates simulation-verified articulated assets. Every asset comes with what a robot needs to learn from it.</p>
+    </div>
+<!-- gen:herochart -->
+    <figure class="herochart" aria-label="Scaling result">
+      <figcaption class="hc-head"><b>More generated assets, better policy</b><span>Success rate on all 399 held-out tasks of both tests</span></figcaption>
+<svg class="chart hero" viewBox="0 0 440 322" role="img" aria-labelledby="hc-t" xmlns="http://www.w3.org/2000/svg">
+<title id="hc-t">Success rate on all 399 held-out tasks of both tests versus number of generated training assets</title>
+<defs><linearGradient id="hc-ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient><linearGradient id="hc-ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a0"/><stop offset="1" class="a1"/></linearGradient></defs>
+<line class="grid" x1="50" y1="262.0" x2="420" y2="262.0"/>
+<text class="tick" x="42" y="266.5" text-anchor="end">0</text>
+<line class="grid minor" x1="50" y1="220.7" x2="420" y2="220.7"/>
+<line class="grid" x1="50" y1="179.3" x2="420" y2="179.3"/>
+<text class="tick" x="42" y="183.8" text-anchor="end">20</text>
+<line class="grid minor" x1="50" y1="138.0" x2="420" y2="138.0"/>
+<line class="grid" x1="50" y1="96.7" x2="420" y2="96.7"/>
+<text class="tick" x="42" y="101.2" text-anchor="end">40</text>
+<line class="grid minor" x1="50" y1="55.3" x2="420" y2="55.3"/>
+<line class="grid" x1="50" y1="14.0" x2="420" y2="14.0"/>
+<text class="tick" x="42" y="18.5" text-anchor="end">60</text>
+<line class="axis" x1="50" y1="262" x2="420" y2="262"/>
+<line class="axis" x1="50.0" y1="262" x2="50.0" y2="267"/>
+<text class="tick" x="50.0" y="284" text-anchor="middle">10</text>
+<line class="axis" x1="173.3" y1="262" x2="173.3" y2="267"/>
+<text class="tick" x="173.3" y="284" text-anchor="middle">100</text>
+<line class="axis" x1="296.7" y1="262" x2="296.7" y2="267"/>
+<text class="tick" x="296.7" y="284" text-anchor="middle">1k</text>
+<line class="axis" x1="420.0" y1="262" x2="420.0" y2="267"/>
+<text class="tick" x="420.0" y="284" text-anchor="middle">10k</text>
+<text class="axt" x="235" y="314" text-anchor="middle">Generated training assets (log scale)</text>
+<text class="axt" transform="translate(14,138) rotate(-90)" text-anchor="middle">Success rate (%)</text>
+<polygon class="area" points="50.0,198.8 173.3,100.4 296.7,47.5 420.0,31.4 420.0,262.0 50.0,262.0"/>
+<g class="pt art" tabindex="0" data-x="232.2" data-y="92.9"><title>Articraft (library): 300 assets per test
+Kitchen test: its kitchen categories; other test: the test's product types
+Same policy and training budget
+All 399 held-out tasks, both tests pooled: 40.9%</title><circle class="ring" cx="232.2" cy="92.9" r="11"/><path class="mk-hollow" d="M232.2,85.9 L238.8,97.8 L225.6,97.8 Z"/></g>
+<text class="lab" x="244.2" y="97.9">Articraft</text>
+<g class="pt pn" tabindex="0" data-x="232.2" data-y="135.5"><title>PartNet-Mobility (library): 300 objects per test
+Kitchen test: its kitchen categories; other test: disjoint from the test objects
+Same policy and training budget
+All 399 held-out tasks, both tests pooled: 30.6%</title><circle class="ring" cx="232.2" cy="135.5" r="11"/><path class="mk-hollow" d="M232.2,128.5 L237.8,135.5 L232.2,142.5 L226.6,135.5 Z"/></g>
+<text class="lab" x="244.2" y="140.5">PartNet-Mobility</text>
+<polyline class="line ours" pathLength="1" points="50.0,198.8 173.3,100.4 296.7,47.5 420.0,31.4"/>
+<g class="pt ours" style="--i:0" tabindex="0" data-x="50.0" data-y="198.8"><title>Ours: 10 generated assets
+All 399 held-out tasks, both tests pooled: 15.3%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="50.0" cy="198.8" r="11"/><circle class="mk-ours" cx="50.0" cy="198.8" r="5.5"/></g>
+<g class="pt ours" style="--i:1" tabindex="0" data-x="173.3" data-y="100.4"><title>Ours: 100 generated assets
+All 399 held-out tasks, both tests pooled: 39.1%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="173.3" cy="100.4" r="11"/><circle class="mk-ours" cx="173.3" cy="100.4" r="5.5"/></g>
+<g class="pt ours" style="--i:2" tabindex="0" data-x="296.7" data-y="47.5"><title>Ours: 1,000 generated assets
+All 399 held-out tasks, both tests pooled: 51.9%
+Seeds: 3 kitchen, 3 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="296.7" cy="47.5" r="11"/><circle class="mk-ours" cx="296.7" cy="47.5" r="5.5"/></g>
+<g class="pt ours" style="--i:3" tabindex="0" data-x="420.0" data-y="31.4"><title>Ours: 10,000 generated assets
+All 399 held-out tasks, both tests pooled: 55.8%
+Seeds: 3 kitchen, 2 other categories
+Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy="31.4" r="11"/><circle class="mk-ours" cx="420.0" cy="31.4" r="5.5"/></g>
+<text class="lab lab-b" x="418.0" y="56.4" text-anchor="end">Ours</text>
+</svg>
+      <p class="hc-cap"><span>Same policy and training budget at every size.</span><a class="more" href="#scaling">all tests &rarr;</a></p>
+    </figure>
+<!-- /gen:herochart -->
+    <div class="h-meta">
       <div class="authors">
         <span class="a">Ziyao Zeng<sup>1,*,&dagger;</sup></span>, <span class="a">Xinlei Yu<sup>2,*</sup></span>, <span class="a">Yipeng Gao<sup>2,*</sup></span>,
         <span class="a">Zeqing Wang<sup>2</sup></span>, <span class="a">Xiatao Sun<sup>1</sup></span>, <span class="a">Hao Wang<sup>3</sup></span>,
@@ -629,62 +794,6 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
         <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 8 2l6 3v6l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>Assets <span class="tag">coming soon</span></span>
         <a class="btn" href="#bibtex"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3zM6 6h4M6 9h4"/></svg>BibTeX</a>
       </div>
-<!-- gen:minichart -->
-      <div class="minichart" data-href="#scaling">
-        <span class="mini-h"><b>More generated assets, better policy</b><a class="more" href="#scaling">all tests &rarr;</a></span>
-<svg class="chart mini" viewBox="0 0 420 150" role="img" aria-labelledby="mc-t" xmlns="http://www.w3.org/2000/svg">
-<title id="mc-t">Success rate on all 399 held-out tasks versus number of generated training assets</title>
-<line class="grid" x1="50" y1="112.0" x2="404" y2="112.0"/>
-<text class="tick" x="43" y="116.0" text-anchor="end">0</text>
-<line class="grid" x1="50" y1="78.0" x2="404" y2="78.0"/>
-<text class="tick" x="43" y="82.0" text-anchor="end">20</text>
-<line class="grid" x1="50" y1="44.0" x2="404" y2="44.0"/>
-<text class="tick" x="43" y="48.0" text-anchor="end">40</text>
-<line class="grid" x1="50" y1="10.0" x2="404" y2="10.0"/>
-<text class="tick" x="43" y="14.0" text-anchor="end">60</text>
-<line class="axis" x1="50" y1="112" x2="404" y2="112"/>
-<text class="tick" x="50.0" y="129" text-anchor="middle">10</text>
-<text class="tick" x="168.0" y="129" text-anchor="middle">100</text>
-<text class="tick" x="286.0" y="129" text-anchor="middle">1k</text>
-<text class="tick" x="404.0" y="129" text-anchor="middle">10k</text>
-<text class="axt" x="227" y="146" text-anchor="middle">training assets (log)</text>
-<text class="axt" transform="translate(13,61) rotate(-90)" text-anchor="middle">success (%)</text>
-<g class="pt art" tabindex="0" data-x="224.3" data-y="42.5"><title>Articraft (library): 300 assets per test
-Kitchen test: its kitchen categories; other test: the test's product types
-Same policy and training budget
-All 399 held-out tasks, both tests pooled: 40.9%</title><circle class="ring" cx="224.3" cy="42.5" r="10"/><path class="mk-hollow" d="M224.3,35.5 L230.9,47.4 L217.7,47.4 Z"/></g>
-<text class="lab" x="235.3" y="47.0">Articraft</text>
-<g class="pt pn" tabindex="0" data-x="224.3" data-y="60.0"><title>PartNet-Mobility (library): 300 objects per test
-Kitchen test: its kitchen categories; other test: disjoint from the test objects
-Same policy and training budget
-All 399 held-out tasks, both tests pooled: 30.6%</title><circle class="ring" cx="224.3" cy="60.0" r="10"/><path class="mk-hollow" d="M224.3,53.0 L229.9,60.0 L224.3,67.0 L218.7,60.0 Z"/></g>
-<text class="lab" x="235.3" y="64.5">PartNet-Mobility</text>
-<polyline class="line ours" pathLength="1" points="50.0,86.0 168.0,45.5 286.0,23.8 404.0,17.1"/>
-<g class="pt ours" style="--i:0" tabindex="0" data-x="50.0" data-y="86.0"><title>Ours: 10 generated assets
-All 399 held-out tasks, both tests pooled: 15.3%
-Seeds: 3 kitchen, 3 other categories
-Training: 156,300 steps at every point</title><circle class="ring" cx="50.0" cy="86.0" r="10"/><circle class="mk-ours" cx="50.0" cy="86.0" r="5.5"/></g>
-<g class="pt ours" style="--i:1" tabindex="0" data-x="168.0" data-y="45.5"><title>Ours: 100 generated assets
-All 399 held-out tasks, both tests pooled: 39.1%
-Seeds: 3 kitchen, 3 other categories
-Training: 156,300 steps at every point</title><circle class="ring" cx="168.0" cy="45.5" r="10"/><circle class="mk-ours" cx="168.0" cy="45.5" r="5.5"/></g>
-<g class="pt ours" style="--i:2" tabindex="0" data-x="286.0" data-y="23.8"><title>Ours: 1,000 generated assets
-All 399 held-out tasks, both tests pooled: 51.9%
-Seeds: 3 kitchen, 3 other categories
-Training: 156,300 steps at every point</title><circle class="ring" cx="286.0" cy="23.8" r="10"/><circle class="mk-ours" cx="286.0" cy="23.8" r="5.5"/></g>
-<g class="pt ours" style="--i:3" tabindex="0" data-x="404.0" data-y="17.1"><title>Ours: 10,000 generated assets
-All 399 held-out tasks, both tests pooled: 55.8%
-Seeds: 3 kitchen, 2 other categories
-Training: 156,300 steps at every point</title><circle class="ring" cx="404.0" cy="17.1" r="10"/><circle class="mk-ours" cx="404.0" cy="17.1" r="5.5"/></g>
-<text class="lab lab-b" x="402.0" y="38.1" text-anchor="end">Ours</text>
-</svg>
-      </div>
-<!-- /gen:minichart -->
-    </div>
-    <div class="demo" id="demo" aria-label="Generated articulated objects opening and closing in simulation, grouped by scene">
-      <div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
-      <div class="mosaic" id="mosaic"></div>
-      <div class="hint"><span><i class="dot"></i>written as code &middot; verified in <b>MuJoCo</b></span><span><span class="k">&lt;/&gt;</span> on a cell shows its program</span></div>
     </div>
   </div>
 </header>
@@ -702,6 +811,21 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="404.0" cy
   <p class="footnote">The policy and its training budget are the same at every asset count; see <a href="#scaling">Scaling</a>.</p>
 <!-- /gen:stats -->
 </div>
+
+<section class="block" id="assets">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Generated assets</h2>
+      <p class="lede">Articulated objects written as code and tested in MuJoCo, in ten categories. Every clip opens and closes all joints of one asset; <span class="k">&lt;/&gt;</span> shows its program.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="demo gallery rv" id="demo" aria-label="Generated articulated objects opening and closing in simulation, grouped by category">
+      <div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
+      <div class="mosaic" id="mosaic"></div>
+      <div class="hint"><span><i class="dot"></i>written as code &middot; verified in <b>MuJoCo</b></span><span><span class="k">&lt;/&gt;</span> on a cell shows its program</span></div>
+    </div>
+  </div>
+</section>
 
 <section class="block" id="program">
   <div class="wrap">
@@ -863,9 +987,36 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="404.0" cy
   </div>
 </section>
 
+<section class="block" id="train">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Two ways to train robots on them</h2>
+      <p class="lede">Each asset is a program with known parts and joints, so it carries the supervision that robot learning needs.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="ways rv">
+      <div class="w-src"><span class="w-k">Generated asset</span><b>A program: parts, joints, physical properties</b><span class="w-s">written by the coding model, tested in MuJoCo</span></div>
+      <span class="w-fork" aria-hidden="true"></span>
+      <a class="w-row w1" href="#scaling">
+        <span class="w-arr" aria-hidden="true"></span>
+        <span class="w-card"><span class="w-k">1 &middot; Labels</span><b>Where to grasp and how the part moves</b><span class="w-s">grasps that opened the joint in simulation, and the joint's kinematics</span></span>
+        <span class="w-arr" aria-hidden="true"></span>
+        <span class="w-card w-pol"><span class="w-k">Point-cloud policy</span><b>Scaling, libraries, real robot</b><span class="w-s">a single-view point cloud in, a grasp and the part&rsquo;s motion out</span></span>
+      </a>
+      <a class="w-row w2" href="#robot">
+        <span class="w-arr" aria-hidden="true"></span>
+        <span class="w-card"><span class="w-k">2 &middot; Demonstrations</span><b>Trajectories synthesized from the joints</b><span class="w-s">which part moves, about which joint, and how far</span></span>
+        <span class="w-arr" aria-hidden="true"></span>
+        <span class="w-card w-pol"><span class="w-k">Vision-language-action policy</span><b>A Franka arm in RoboCasa</b><span class="w-s">&pi;0.5 fine-tuned on demonstrations collected on our assets</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="scaling">
   <div class="wrap">
     <div class="shead">
+      <span class="eyebrow">1 &middot; Point-cloud policy</span>
       <h2>More generated assets, better policy</h2>
       <p class="lede">The same policy, trained only on 10 to 10,000 generated assets, keeps improving on held-out objects.</p>
       <div class="rule"></div>
@@ -1113,43 +1264,18 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
       <p class="tcap">Mean &plusmn; s.d. over three training seeds; 95% bootstrap intervals over fixtures.</p>
     </details>
 <!-- /gen:scaling -->
-  </div>
-</section>
-
-<section class="block" id="robot">
-  <div class="wrap">
-    <div class="shead">
-      <h2>A Franka arm on generated assets</h2>
-      <p class="lede">The assets drop into standard robot simulation: demonstrations, policy rollouts and renders.</p>
-      <div class="rule"></div>
-    </div>
-    <div class="fgrid rv">
-      <div class="fitem">
-        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_a_oven_rack"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_a_oven_rack.jpg" aria-label="In a RoboCasa kitchen, a Franka arm pinches the front bar of the bottom rack of a generated wall oven and slides the rack fully out." data-px="768"><source src="assets/v2/video/franka_hd/franka_a_oven_rack.mp4" type="video/mp4"></video><span class="chip tl">Our demo synthesizer</span><span class="chip bl">Pulls out the rack of a generated oven</span><span class="info" aria-hidden="true">i</span></figure>
-        <div class="fpanel" id="fp-franka_a_oven_rack" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack out.</li><li><b>Object</b> One of our generated wall ovens.</li><li><b>Motion</b> Our demo synthesizer: grasp and path planned from the rack's joint and geometry; no human demo, no learned part.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's own success check finds the rack fully out.</li></ul></div>
-      </div>
-      <div class="fitem">
-        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_c_oven037"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" aria-label="A Franka arm controlled by the fine-tuned policy reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in." data-px="256"><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="chip tl">&pi;0.5 trained on demos from our assets</span><span class="chip bl">Slides the rack into a held-out RoboCasa oven</span><span class="info" aria-hidden="true">i</span></figure>
-        <div class="fpanel" id="fp-franka_c_oven037" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack in.</li><li><b>Object</b> A RoboCasa oven made by artists, held out from training.</li><li><b>Motion</b> The &pi;0.5 policy, fine-tuned only on demos collected on our generated assets.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the rack fully in. Played at 1.5&times; speed.</li></ul></div>
-      </div>
-      <div class="fitem">
-        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_b_toaster"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_toaster.jpg" aria-label="In a RoboCasa kitchen, a Franka arm takes the handle of a red generated toaster oven and swings its door down, revealing the rack inside." data-px="768"><source src="assets/v2/video/franka_hd/franka_b_toaster.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Opens the door of a generated toaster oven</span><span class="info" aria-hidden="true">i</span></figure>
-        <div class="fpanel" id="fp-franka_b_toaster" role="tooltip"><ul><li><b>Task</b> Open the toaster oven door.</li><li><b>Object</b> One of our generated toaster ovens.</li><li><b>Motion</b> MimicGen, which adapts RoboCasa's human demos to this asset (not our method).</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the door open.</li></ul></div>
-      </div>
-      <div class="fitem">
-        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_b_fridge"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_fridge.jpg" aria-label="With both doors of a generated refrigerator open, a Franka arm reaches in and pulls a drawer out." data-px="768"><source src="assets/v2/video/franka_hd/franka_b_fridge.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Pulls out a drawer of a generated refrigerator</span><span class="info" aria-hidden="true">i</span></figure>
-        <div class="fpanel" id="fp-franka_b_fridge" role="tooltip"><ul><li><b>Task</b> Fully open the fridge drawer.</li><li><b>Object</b> One of our generated French-door refrigerators.</li><li><b>Motion</b> MimicGen, which adapts RoboCasa's human demos to this asset (not our method).</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the drawer open. Played at 1.25&times; speed.</li></ul></div>
-      </div>
-    </div>
     <h3>The point-cloud policy on fixtures it has never seen</h3>
     <div class="rgrid rv" id="rollgrid"></div>
     <p class="cap">Trained on 10,000 generated assets; percentages are the share of the joint range opened.</p>
   </div>
 </section>
 
+
+
 <section class="block" id="real">
   <div class="wrap">
     <div class="shead">
+      <span class="eyebrow">1 &middot; Point-cloud policy</span>
       <h2>Zero-shot transfer to a real robot</h2>
       <p class="lede">Five policies that differ only in their training assets, tested blind on a real microwave. No real-world training data.</p>
       <div class="rule"></div>
@@ -1177,6 +1303,35 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
           </table>
         </div>
         <p class="tcap">Doors opened in 10 interleaved trials per policy; side camera at 4&times; speed, cropped to the robot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="robot">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow">2 &middot; Vision-language-action policy</span>
+      <h2>A Franka arm on generated assets</h2>
+      <p class="lede">A vision-language-action policy learns from demonstrations. Our generator synthesizes them from each asset's structure, with no human demo; the assets also work with existing tools such as MimicGen.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="fgrid rv">
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_a_oven_rack"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_a_oven_rack.jpg" aria-label="In a RoboCasa kitchen, a Franka arm pinches the front bar of the bottom rack of a generated wall oven and slides the rack fully out." data-px="768"><source src="assets/v2/video/franka_hd/franka_a_oven_rack.mp4" type="video/mp4"></video><span class="chip tl">Our demo synthesizer</span><span class="chip bl">Pulls out the rack of a generated oven</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_a_oven_rack" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack out.</li><li><b>Object</b> One of our generated wall ovens.</li><li><b>Motion</b> Our demo synthesizer: grasp and path planned from the rack's joint and geometry; no human demo, no learned part.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's own success check finds the rack fully out.</li></ul></div>
+      </div>
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_c_oven037"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" aria-label="A Franka arm controlled by the fine-tuned policy reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in." data-px="256"><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="chip tl">&pi;0.5 trained on demos from our assets</span><span class="chip bl">Slides the rack into a held-out RoboCasa oven</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_c_oven037" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack in.</li><li><b>Object</b> A RoboCasa oven made by artists, held out from training.</li><li><b>Motion</b> The &pi;0.5 policy, fine-tuned only on demos collected on our generated assets.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the rack fully in. Played at 1.5&times; speed.</li></ul></div>
+      </div>
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_b_toaster"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_toaster.jpg" aria-label="In a RoboCasa kitchen, a Franka arm takes the handle of a red generated toaster oven and swings its door down, revealing the rack inside." data-px="768"><source src="assets/v2/video/franka_hd/franka_b_toaster.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Opens the door of a generated toaster oven</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_b_toaster" role="tooltip"><ul><li><b>Task</b> Open the toaster oven door.</li><li><b>Object</b> One of our generated toaster ovens.</li><li><b>Motion</b> MimicGen, which adapts RoboCasa's human demos to this asset (not our method).</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the door open.</li></ul></div>
+      </div>
+      <div class="fitem">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_b_fridge"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_fridge.jpg" aria-label="With both doors of a generated refrigerator open, a Franka arm reaches in and pulls a drawer out." data-px="768"><source src="assets/v2/video/franka_hd/franka_b_fridge.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Pulls out a drawer of a generated refrigerator</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-franka_b_fridge" role="tooltip"><ul><li><b>Task</b> Fully open the fridge drawer.</li><li><b>Object</b> One of our generated French-door refrigerators.</li><li><b>Motion</b> MimicGen, which adapts RoboCasa's human demos to this asset (not our method).</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the drawer open. Played at 1.25&times; speed.</li></ul></div>
       </div>
     </div>
   </div>
@@ -1627,7 +1782,7 @@ requestAnimationFrame(tick);
   let open = null;                                            // [svg, point] of the box on screen
   function hideAll() { if (open) { open[2].hidden = true; open[1].classList.remove("on"); open = null; } }
   svgs.forEach(svg => {
-    const box = svg.closest(".chartbox, .minichart") || svg.parentNode;
+    const box = svg.closest(".chartbox, .minichart, .herochart") || svg.parentNode;
     const tip = document.createElement("div");
     tip.className = "ptip"; tip.hidden = true; tip.setAttribute("role", "tooltip");
     tip.id = "ptip-" + Math.random().toString(36).slice(2, 8);
@@ -1831,8 +1986,8 @@ function onView(el, fn, th = 0.4) {
   const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { fn(false); o.disconnect(); } }, { threshold: th });
   o.observe(el);
 }
-const MINI = document.querySelector(".minichart");
-if (MINI) onView(MINI, () => MINI.classList.add("on"), 0.5);
+const HC = document.querySelector(".herochart");             // round 4: the hero chart draws itself in once it is in view
+if (HC) onView(HC, () => HC.classList.add("on"), 0.35);
 onView(document.querySelector(".stats"), still => {
   if (still) return;
   document.querySelectorAll("[data-count]").forEach(el => {
