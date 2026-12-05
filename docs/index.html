@@ -433,6 +433,21 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 @media (max-width: 1000px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Franka detail panels: beside the clip on wide screens (never over it), over the clip's lower part on narrow ones */
 .fitem { position: relative; min-width: 0; }
+/* sr_arxiv step 26: VLA result card (gen:vla from page_numbers.py) in a grid cell of its own (.fres, not .fitem: no detail panel) */
+.fres { position: relative; min-width: 0; }
+.fres > .vres { height: 100%; box-sizing: border-box; margin: 0; padding: 8px 12px 7px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: 4px; font-family: var(--font-display); color: var(--ink); }
+.vres .vr-k { font-weight: 650; font-size: 13px; line-height: 1.2; }
+.vres ul { list-style: none; margin: 3px 0 1px; padding: 0; display: grid; gap: 4px; }
+.vres li { display: grid; grid-template-columns: minmax(0, 8.6em) minmax(0, 1fr) 3.1em; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.25; }
+.vres .vr-n { color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vres .vr-b { position: relative; height: 9px; border-radius: 5px; background: var(--chip); }
+.vres .vr-b i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--c-ours); }
+.vres .vr-p .vr-b i { background: var(--vio); }
+.vres .vr-z .vr-b i { background: var(--muted); min-width: 2px; }
+.vres .vr-b::after { content: ""; position: absolute; left: var(--ref); top: -3px; bottom: -3px; border-left: 1.5px dashed var(--axis); }
+.vres .vr-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.vres .vr-ref, .vres .vr-f { font-size: 11px; color: var(--muted); line-height: 1.25; }
+.vres .vr-dash { display: inline-block; width: 0; height: 9px; border-left: 1.5px dashed var(--axis); margin-right: 5px; vertical-align: -1px; }
 .fgrid .info { position: absolute; top: 9px; right: 9px; width: 20px; height: 20px; border-radius: 50%; background: rgba(10, 12, 24, 0.72); color: #eef0fa; font: italic 600 12px/20px Georgia, serif; text-align: center; pointer-events: none; }
 .fgrid .chip.tl { max-width: calc(100% - 46px); }
 .fpanel { position: absolute; top: 0; left: calc(100% + 10px); width: 290px; z-index: 6; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 14px 36px rgba(17, 19, 42, 0.20); padding: 12px 14px; font-family: var(--font-display); font-size: 13.5px; line-height: 1.42; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.16s, transform 0.16s, visibility 0s linear 0.16s; }
@@ -972,7 +987,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
   <div class="wrap">
     <div class="shead">
       <h2>Generated assets</h2>
-      <p class="lede">Articulated objects written as code and tested in MuJoCo, in ten categories. Every clip opens and closes all joints of one asset; click one to turn it in 3D next to its program.</p>
+      <p class="lede">Articulated objects written as code and tested in MuJoCo, in nine categories. Every clip opens and closes all joints of one asset; click one to turn it in 3D next to its program.</p>
       <div class="rule"></div>
     </div>
     <div class="demo gallery rv" id="demo" aria-label="Generated articulated objects opening and closing in simulation, grouped by category">
@@ -1227,9 +1242,9 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
       </a>
       <a class="w-row w2" href="#robot">
         <span class="w-arr" aria-hidden="true"></span>
-        <span class="w-card"><span class="w-k">2 &middot; Demonstrations</span><b>Trajectories synthesized from the joints</b><span class="w-s">which part moves, about which joint, and how far</span></span>
+        <span class="w-card"><span class="w-k">2 &middot; Demonstrations</span><b>MimicGen demos on our assets</b><span class="w-s">the program names the joints and regions a task checks</span></span>
         <span class="w-arr" aria-hidden="true"></span>
-        <span class="w-card w-pol"><span class="w-k">Vision-language-action policy</span><b>A Franka arm in RoboCasa</b><span class="w-s">&pi;0.5 fine-tuned on demonstrations collected on our assets</span></span>
+        <span class="w-card w-pol"><span class="w-k">Vision-language-action policy</span><b>A Franka arm in RoboCasa</b><span class="w-s">&pi;0.5 fine-tuned on these demos alone</span></span>
       </a>
     </div>
   </div>
@@ -1535,17 +1550,29 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
     <div class="shead">
       <span class="eyebrow">2 &middot; Vision-language-action policy</span>
       <h2>A Franka arm on generated assets</h2>
-      <p class="lede">A vision-language-action policy learns from demonstrations. Our generator synthesizes them from each asset's structure, with no human demo; the assets also work with existing tools such as MimicGen.</p>
+      <p class="lede">A vision-language-action policy learns from demonstrations. The program names the joints and regions a task checks, so each asset becomes a RoboCasa fixture on which MimicGen adapts RoboCasa&rsquo;s human demos. Fine-tuned on these demos from our assets alone, &pi;0.5 succeeds more often as we generate more assets per task.</p>
       <div class="rule"></div>
     </div>
     <div class="fgrid rv">
-      <div class="fitem">
-        <figure class="vcard" tabindex="0" aria-describedby="fp-franka_a_oven_rack"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_a_oven_rack.jpg" aria-label="In a RoboCasa kitchen, a Franka arm pinches the front bar of the bottom rack of a generated wall oven and slides the rack fully out." data-px="768"><source src="assets/v2/video/franka_hd/franka_a_oven_rack.mp4" type="video/mp4"></video><span class="chip tl">Our demo synthesizer</span><span class="chip bl">Pulls out the rack of a generated oven</span><span class="info" aria-hidden="true">i</span></figure>
-        <div class="fpanel" id="fp-franka_a_oven_rack" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack out.</li><li><b>Object</b> One of our generated wall ovens.</li><li><b>Motion</b> Our demo synthesizer: grasp and path planned from the rack's joint and geometry; no human demo, no learned part.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's own success check finds the rack fully out.</li></ul></div>
+      <div class="fres">
+<!-- gen:vla -->
+      <figure class="vres" style="--ref:90.6%" aria-label="pi0.5 success on held-out RoboCasa fixtures: 0.3% without fine-tuning; fine-tuned on MimicGen demos on our assets, 15.6%, 26.5% and 37.2% with 10, 30 and 100 generated assets per task at the same training steps, 45.4% with 100 at equal passes; RoboCasa training fixtures 63.4%.">
+        <div class="vr-k">&pi;0.5 success on held-out RoboCasa fixtures</div>
+        <ul>
+      <li class="vr-z"><span class="vr-n">No fine-tuning</span><span class="vr-b"><i style="width:0.4%"></i></span><span class="vr-v">0.3%</span></li>
+      <li class="vr-s"><span class="vr-n">10 per task</span><span class="vr-b"><i style="width:22.3%"></i></span><span class="vr-v">15.6%</span></li>
+      <li class="vr-s"><span class="vr-n">30 per task</span><span class="vr-b"><i style="width:37.9%"></i></span><span class="vr-v">26.5%</span></li>
+      <li class="vr-s"><span class="vr-n">100 per task</span><span class="vr-b"><i style="width:53.1%"></i></span><span class="vr-v">37.2%</span></li>
+      <li class="vr-p"><span class="vr-n">100 per task*</span><span class="vr-b"><i style="width:64.9%"></i></span><span class="vr-v">45.4%</span></li>
+        </ul>
+        <div class="vr-ref"><span class="vr-dash" aria-hidden="true"></span>RoboCasa training fixtures: 63.4% (in-distribution reference)</div>
+        <div class="vr-f">MimicGen demos on our generated assets only; same training steps, except * (steps scale with the data); one training run each.</div>
+      </figure>
+<!-- /gen:vla -->
       </div>
       <div class="fitem">
         <figure class="vcard" tabindex="0" aria-describedby="fp-franka_c_oven037"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" aria-label="A Franka arm controlled by pi0.5, fine-tuned on MimicGen demos on generated assets, reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in." data-px="256"><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="chip tl">&pi;0.5 trained on MimicGen demos</span><span class="chip bl">Slides the rack into a held-out RoboCasa oven</span><span class="info" aria-hidden="true">i</span></figure>
-        <div class="fpanel" id="fp-franka_c_oven037" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack in.</li><li><b>Object</b> A RoboCasa oven made by artists, held out from training.</li><li><b>Motion</b> The &pi;0.5 policy, fine-tuned only on our generated assets with demos that MimicGen collected on them (not demos from our synthesizer).</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the rack fully in. Played at 1.5&times; speed.</li></ul></div>
+        <div class="fpanel" id="fp-franka_c_oven037" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack in.</li><li><b>Object</b> A RoboCasa oven made by artists, held out from training.</li><li><b>Motion</b> The &pi;0.5 policy, fine-tuned only on our generated assets with demos that MimicGen collected on them.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the rack fully in. Played at 1.5&times; speed.</li></ul></div>
       </div>
       <div class="fitem">
         <figure class="vcard" tabindex="0" aria-describedby="fp-franka_b_toaster"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_toaster.jpg" aria-label="In a RoboCasa kitchen, a Franka arm takes the handle of a red generated toaster oven and swings its door down, revealing the rack inside." data-px="768"><source src="assets/v2/video/franka_hd/franka_b_toaster.mp4" type="video/mp4"></video><span class="chip tl">Demo by MimicGen on a generated asset</span><span class="chip bl">Opens the door of a generated toaster oven</span><span class="info" aria-hidden="true">i</span></figure>
