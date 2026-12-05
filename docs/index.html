@@ -804,6 +804,9 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 @media (max-width: 860px) { #wk3 > .wk-vis, #wk3 > .wk-aside { grid-column: auto; grid-row: auto; } }
 .wk-term .kv:first-child .k { display: none; } .wk-term .kv:first-child .v { grid-column: 1 / -1; }
 @media print { .wk-nav { display: none !important; } .walk.live .wk-step:not(.seen) { opacity: 1; filter: none; transform: none; } .walk .wk-mk, .walk .wk-res { opacity: 1 !important; } .walk .wk-gauge i { width: 19% !important; } }
+/* author links (Ziyao 12-05 03:05 UTC) */
+.authors .a a { color: inherit; text-decoration: none; }
+.authors .a a:hover, .authors .a a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 </style>
 </head>
 <body>
@@ -830,7 +833,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
     <div class="h-title">
       <h1><span class="wm-robo">Robo</span><span class="wm-code">Code</span><span class="grad-text">Verse</span></h1>
       <p class="sub">Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects</p>
-      <p class="hlede">3D coding generates simulation-verified articulated assets. Every asset comes with what a robot needs to learn from it.</p>
+      <p class="hlede">3D coding generates simulation-verified articulated assets that can scale up robot manipulation learning.</p>
     </div>
 <!-- gen:herochart -->
     <figure class="herochart" aria-label="Scaling result">
@@ -895,11 +898,11 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
 <!-- /gen:herochart -->
     <div class="h-meta">
       <div class="authors">
-        <span class="a">Ziyao Zeng<sup>1,*,&dagger;</sup></span>, <span class="a">Xinlei Yu<sup>2,*</sup></span>, <span class="a">Yipeng Gao<sup>2,*</sup></span>,
-        <span class="a">Zeqing Wang<sup>2</sup></span>, <span class="a">Xiatao Sun<sup>1</sup></span>, <span class="a">Hao Wang<sup>3</sup></span>,
-        <span class="a">Shenyuan Gao<sup>4</sup></span>, <span class="a">Ziyu Guo<sup>3</sup></span>, <span class="a">Yuan Tian<sup>5</sup></span>,
-        <span class="a">Zihan Wang<sup>6</sup></span>, <span class="a">Fengyu Yang<sup>1</sup></span>, <span class="a">Renrui Zhang<sup>7</sup></span>,
-        <span class="a">Yunhao Ge<sup>2</sup></span>, <span class="a">Heather Culbertson<sup>2</sup></span>, <span class="a">Daniel Rakita<sup>1</sup></span>
+        <span class="a"><a href="https://adonis-galaxy.github.io/homepage" target="_blank" rel="noopener">Ziyao Zeng</a><sup>1,*,&dagger;</sup></span>, <span class="a"><a href="https://xinleiyuleo.com/" target="_blank" rel="noopener">Xinlei Yu</a><sup>2,*</sup></span>, <span class="a"><a href="https://gaoypeng.github.io/" target="_blank" rel="noopener">Yipeng Gao</a><sup>2,*</sup></span>,
+        <span class="a">Zeqing Wang<sup>2</sup></span>, <span class="a"><a href="https://sunxiatao.me/" target="_blank" rel="noopener">Xiatao Sun</a><sup>1</sup></span>, <span class="a"><a href="https://haohww.github.io/" target="_blank" rel="noopener">Hao Wang</a><sup>3</sup></span>,
+        <span class="a"><a href="https://github.com/Little-Podi" target="_blank" rel="noopener">Shenyuan Gao</a><sup>4</sup></span>, <span class="a"><a href="https://ziyuguo99.github.io/" target="_blank" rel="noopener">Ziyu Guo</a><sup>3</sup></span>, <span class="a">Yuan Tian<sup>5</sup></span>,
+        <span class="a"><a href="https://www.linkedin.com/in/zihanwanghms/" target="_blank" rel="noopener">Zihan Wang</a><sup>6</sup></span>, <span class="a">Fengyu Yang<sup>1</sup></span>, <span class="a">Renrui Zhang<sup>7</sup></span>,
+        <span class="a"><a href="https://gyhandy.github.io/" target="_blank" rel="noopener">Yunhao Ge</a><sup>2</sup></span>, <span class="a"><a href="https://sites.usc.edu/culbertson/" target="_blank" rel="noopener">Heather Culbertson</a><sup>2</sup></span>, <span class="a"><a href="https://dannyrakita.net/" target="_blank" rel="noopener">Daniel Rakita</a><sup>1</sup></span>
       </div>
       <div class="affil">
         <span><sup>1</sup>Yale University</span> <span><sup>2</sup>University of Southern California</span> <span><sup>3</sup>Google DeepMind</span>
