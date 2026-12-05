@@ -1056,8 +1056,7 @@ Same policy and training budget
 Test: other categories, 120 tasks on held-out PartNet-Mobility objects
 Success: 21.1% ± 4.6 (s.d. over 3 seeds)</title><line class="eb pn" x1="227.6" y1="240.7" x2="227.6" y2="202.1"/><line class="eb pn" x1="223.6" y1="240.7" x2="231.6" y2="240.7"/><line class="eb pn" x1="223.6" y1="202.1" x2="231.6" y2="202.1"/><circle class="ring" cx="227.6" cy="221.4" r="11"/><path class="mk-hollow" d="M227.6,214.4 L233.2,221.4 L227.6,228.4 L222.0,221.4 Z"/></g>
 <text class="lab" x="239.6" y="226.4" text-anchor="start">PartNet-M.</text>
-<polyline class="line ours" points="70.0,297.0 176.7,193.2 283.3,123.5"/>
-<polyline class="line ours dash" points="283.3,123.5 390.0,79.0"/>
+<polyline class="line ours" points="70.0,297.0 176.7,193.2 283.3,123.5 390.0,79.0"/>
 <g class="pt ours" tabindex="0" data-x="70.0" data-y="297.0"><title>Ours: the first 10 generated assets delivered
 Test: other categories, 120 tasks on held-out PartNet-Mobility objects
 Success: 3.1% ± 2.5 (s.d. over 3 seeds)
@@ -1080,10 +1079,10 @@ Success: 55.0% (one seed)
 Training: 625,200 steps, four times the common budget</title><circle class="ring" cx="390.0" cy="79.0" r="11"/><circle class="mk-ours" cx="390.0" cy="79.0" r="5.5"/></g>
 <text class="lab lab-b" x="390.0" y="63.0" text-anchor="middle">Ours</text>
 </svg>
-        <p class="sub">10k*: four times the training steps (one seed); hollow: the same 10,000 assets at the common budget.</p>
+        <p class="sub">10k*: four times the training steps (one seed); the line ends at the higher of 10k and 10k*, and the other is hollow.</p>
       </figure>
     </div>
-    <p class="cap"><b>Same policy and training budget at every point.</b> Means over training seeds (bars &plusmn;1 s.d. per test); no curve is fitted. Chart shows decade points; every measured point is in the table.</p>
+    <p class="cap"><b>Same policy and training budget at every point.</b> Means over training seeds (bars &plusmn;1 s.d. per test). Chart shows decade points; every measured point is in the table.</p>
     <details class="rv">
       <summary>Show the numbers</summary>
       <div class="tbl">
