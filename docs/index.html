@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b4ee6'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects">
-<meta property="og:image" content="assets/v2/video/hero2/k_wall_oven.jpg">
+<meta property="og:image" content="assets/v2/video/hero3/k_wall_oven.jpg">
 <meta name="rcv-page" content="v2">
 <style>
 /* RoboCodeVerse project page v2 (2026-12-04; v1 2026-12-03). Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
@@ -807,6 +807,41 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 /* author links (Ziyao 12-05 03:05 UTC) */
 .authors .a a { color: inherit; text-decoration: none; }
 .authors .a a:hover, .authors .a a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* R4-5 (collaborator via Ziyao 12-05 02:45: rotate with the mouse, white background with a grid, like Articraft): the program
+   view is an interactive 3D viewer (three.js r170 in assets/v2/viewer/, the asset's simulation meshes and joints from its GLB):
+   drag = orbit, wheel / pinch = zoom (the wheel after a click on the viewer), a slider per joint, play = the open/close loop, a
+   click on a part = its code.  White floor with a light grid (dark theme: dark floor, faint grid); the clips are rendered in the
+   same white look.  Without WebGL, with reduced motion, ?static or from file:// the clip is shown as before. */
+:root { --sim-bg: #ffffff; }
+.tile, .stage .screen { background: var(--sim-bg); }
+.tile video { cursor: pointer; }
+.tile::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(17, 19, 42, 0.10); border-radius: inherit; pointer-events: none; z-index: 1; }
+:root[data-theme="dark"] .tile::after { border-color: rgba(255, 255, 255, 0.10); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile::after { border-color: rgba(255, 255, 255, 0.10); } }
+.stage .screen canvas.v3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.35s ease; touch-action: pan-y; }
+.stage .screen.three canvas.v3d { opacity: 1; }
+.stage .screen.three .part { display: none; }
+.vtools { position: absolute; top: 9px; right: 9px; display: flex; gap: 6px; z-index: 3; }
+.vtools[hidden] { display: none; }
+.vtools button { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(17, 19, 42, 0.14); background: rgba(255, 255, 255, 0.9); color: #2a2e4a; display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 1px 2px rgba(17, 19, 42, 0.08); font: 600 17px/1 var(--font-display); }
+.vtools button:hover, .vtools button:focus-visible { background: var(--acc); color: #fff; border-color: transparent; }
+.vtools svg { width: 14px; height: 14px; }
+:root[data-theme="dark"] .vtools button { background: rgba(22, 25, 34, 0.9); color: #e8eaf7; border-color: rgba(255, 255, 255, 0.14); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vtools button { background: rgba(22, 25, 34, 0.9); color: #e8eaf7; border-color: rgba(255, 255, 255, 0.14); } }
+.stage .vwheel { position: absolute; right: 9px; bottom: 9px; font-family: var(--font-display); font-size: 12px; color: #eef0fa; background: rgba(10, 12, 24, 0.78); padding: 4px 9px; border-radius: 7px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.stage .vwheel.on { opacity: 1; }
+.joints { margin: 12px 2px 0; }
+.joints[hidden] { display: none; }
+.joints .jh { font-family: var(--font-display); font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0 0 9px; }
+.joints .jl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px; }
+.joints label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: center; font-family: var(--font-display); font-size: 12.5px; color: var(--ink-soft); min-width: 0; }
+.joints label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.joints label output { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.joints input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--acc); }
+@media (max-width: 400px) { .joints .jl { grid-template-columns: 1fr; } }
+.stage .screen.three .chip.tl { max-width: calc(100% - 172px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) { .vtools { flex-direction: column; gap: 5px; } .vtools button { width: 30px; height: 30px; }
+  .stage .screen.three .chip.tl { max-width: calc(100% - 58px); } }
 </style>
 </head>
 <body>
@@ -937,13 +972,13 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
   <div class="wrap">
     <div class="shead">
       <h2>Generated assets</h2>
-      <p class="lede">Articulated objects written as code and tested in MuJoCo, in ten categories. Every clip opens and closes all joints of one asset; <span class="k">&lt;/&gt;</span> shows its program.</p>
+      <p class="lede">Articulated objects written as code and tested in MuJoCo, in ten categories. Every clip opens and closes all joints of one asset; click one to turn it in 3D next to its program.</p>
       <div class="rule"></div>
     </div>
     <div class="demo gallery rv" id="demo" aria-label="Generated articulated objects opening and closing in simulation, grouped by category">
       <div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
       <div class="mosaic" id="mosaic"></div>
-      <div class="hint"><span><i class="dot"></i>written as code &middot; verified in <b>MuJoCo</b></span><span><span class="k">&lt;/&gt;</span> on a cell shows its program</span></div>
+      <div class="hint"><span><i class="dot"></i>written as code &middot; verified in <b>MuJoCo</b></span><span>click a cell: 3D view and program</span></div>
     </div>
   </div>
 </section>
@@ -961,7 +996,10 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
           <video id="pvideo" muted loop playsinline preload="none" aria-label="The selected generated asset; its joints open one after another"></video>
           <div class="part" id="ppa" aria-hidden="true"></div><div class="part" id="ppb" aria-hidden="true"></div>
           <span class="chip tl" id="pname"></span><span class="chip bl" id="pjoint">at rest</span>
+          <div class="vtools" id="vtools" hidden><button type="button" id="vplay" aria-label="Play the joint motion" title="Play the joint motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button><button type="button" id="vreset" aria-label="Reset the view and the joints" title="Reset the view and the joints"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M1.6 2.6l1.3 3.8 3.7-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="vin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="vout" aria-label="Zoom out" title="Zoom out">&minus;</button></div>
+          <span class="vwheel" id="vwheel" aria-hidden="true">click the asset first, then scroll to zoom</span>
         </div>
+        <div class="joints" id="pjoints" hidden><p class="jh">Drag to turn the asset, scroll or pinch to zoom, click a part to see its code. Each slider moves one joint through its range in the simulator.</p><div class="jl" id="pjl"></div></div>
         <p class="prompt" id="pprompt"></p>
       </div>
       <div class="editor" aria-label="The asset's generated program">
@@ -973,7 +1011,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
     </div>
     <div class="picker">
       <div class="seg" id="pseg" role="group" aria-label="Asset"></div>
-      <span class="hint2">or press <code>&lt;/&gt;</code> on any asset above</span>
+      <span class="hint2">or click any asset above</span>
     </div>
   </div>
 </section>
@@ -1612,8 +1650,8 @@ const posters = {};
 function warm(name) {                                         // next tab: posters into the image cache, clips into the HTTP cache
   if (warm[name]) return; warm[name] = 1;
   TAB[name].forEach(([k]) => {
-    const im = new Image(); im.decoding = "async"; im.src = V2 + "hero2/" + k + ".jpg"; posters[k] = im;
-    if (/^https?:/.test(location.protocol)) fetch(V2 + "hero2/" + k + ".mp4").catch(() => {});
+    const im = new Image(); im.decoding = "async"; im.src = V2 + "hero3/" + k + ".jpg"; posters[k] = im;
+    if (/^https?:/.test(location.protocol)) fetch(V2 + "hero3/" + k + ".mp4").catch(() => {});
   });
 }
 function fill(t, i, k, label, fade) {
@@ -1634,7 +1672,7 @@ function fill(t, i, k, label, fade) {
   if (!fade) lbl.textContent = label;
   b.setAttribute("aria-label", "Show the program of the " + label.toLowerCase());
   v.setAttribute("aria-label", label + " opening and closing");
-  v.pause(); v.poster = V2 + "hero2/" + k + ".jpg"; v.src = V2 + "hero2/" + k + ".mp4";
+  v.pause(); v.poster = V2 + "hero3/" + k + ".jpg"; v.src = V2 + "hero3/" + k + ".mp4";
   const off = parseFloat(v.dataset.off || "0");
   v.dataset.seeked = "1";
   v.addEventListener("loadedmetadata", () => { try { v.currentTime = off % (v.duration || LOOP); } catch (_) {} }, { once: true });
@@ -1694,11 +1732,11 @@ if (auto.on) {
   requestAnimationFrame(autoStep);
 }
 showScene(curScene, "init");
-tiles.forEach(t => t.querySelector(".codebtn").addEventListener("click", () => {
+tiles.forEach(t => [t.querySelector(".codebtn"), t.querySelector("video")].forEach(el => el.addEventListener("click", () => {
   stopAuto();
-  loadProgram(t.dataset.k, HOME[t.dataset.k][0], false);
+  loadProgram(t.dataset.k, HOME[t.dataset.k][0], false);   // R4-5: a click on the tile itself opens it too (3D viewer + program)
   document.getElementById("program").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-}));
+})));
 
 // ------------------------------------------------------------ every asset is a program: clip + its generated code, the code follows the moving joint
 const CODE_LOADING = {};
@@ -1733,6 +1771,7 @@ function lines(text, re, cls) {
 }
 const P = { key: null, tl: [], py: document.getElementById("ppy"), urdf: document.getElementById("purdf"), v: document.getElementById("pvideo"),
             active: -2, pyLines: [], urLines: [], auto: 0, last: 0, vis: false, src: null };
+P.video = P.v;                                               // P.v: the clip, or the 3D viewer's clock (R4-5)
 function linkLines(src, child) {
   const q = [`"${child}"`, `'${child}'`], hits = [];
   src.split("\n").forEach((ln, i) => { if (q.some(x => ln.includes(x))) hits.push(i); });
@@ -1770,7 +1809,7 @@ function setActive(i) {
 // While the program is "walked", the link whose code is centred in model.py is shown highlighted on the asset (a tile of the
 // asset's part sprite at the clip's rest frame, crossfaded) and named in the chip; then the clip plays with the joint -> code
 // highlight.  Scrolling, hovering or clicking code (model.py or robot.urdf) highlights the part that code builds.  The link
-// maps (assets/v2/code/parts3.js) and the asset's sprite (assets/v2/video/parts3/<key>.jpg) load when a program opens.
+// maps (assets/v2/code/parts3.js) and the asset's sprite (assets/v2/video/parts4/<key>.jpg) load when a program opens.
 let PARTS_LOADING = null;
 function needParts() {
   if (!PARTS_LOADING) PARTS_LOADING = new Promise((ok, no) => {
@@ -1789,6 +1828,7 @@ function tileOn(el, sp, i) {                                 // show tile i of t
   el.style.backgroundPosition = `${c > 1 ? col / (c - 1) * 100 : 0}% ${r > 1 ? row / (r - 1) * 100 : 0}%`;
 }
 function partImg(i) {                                        // crossfade between two tiles; null = back to the clip itself
+  if (P.threeOn) { P.three.highlight(i === null || i === undefined ? null : (P.part || null)); return; }   // 3D: tint the part
   const sp = P.sprite;
   if (i === null || i === undefined || !sp) { ++paTok; PA.forEach(x => x.classList.remove("on")); return; }
   const cur = PA[paI], nx = PA[paI ^ 1], tok = ++paTok, id = sp.src + "#" + i;
@@ -1804,7 +1844,7 @@ function centrePane(pane, r) {                               // centre a block i
   pane._prog = performance.now();
   if (reduce) pane.scrollTop = top; else pane.scrollTo({ top, behavior: "smooth" });
 }
-function showPart(link, skip) {
+function showPart(link, skip, noTint) {
   const x = P.parts && P.parts.links[link]; if (!x) return;
   P.part = link;
   const chip = document.getElementById("pjoint");
@@ -1814,6 +1854,7 @@ function showPart(link, skip) {
   if (skip !== P.urdf && x.urdf.length) centrePane(P.urdf, x.urdf[x.urdf.length - 1]);
   document.getElementById("pwhat1").textContent = "builds " + link;
   document.getElementById("pwhat2").textContent = x.joint ? "defines " + x.joint : "defines " + link;
+  if (noTint && P.threeOn) { P.three.highlight(null); return; }   // a slider moves this part: code only, no x-ray
   partImg(x.img == null ? P.parts.rest : x.img);              // a link without geometry of its own: the rest frame
 }
 function owners(pp, field) {                                 // line -> link (the first link listed wins a shared block)
@@ -1853,7 +1894,7 @@ function partsFor(key) {                                     // key null: no map
   P.part = null; P.v.loop = !P.parts; P.sprite = null;
   if (!P.parts) return;
   P.pyOwn = owners(P.parts, "py"); P.urOwn = owners(P.parts, "urdf");
-  const sp = P.sprite = { src: V2 + "parts3/" + key + ".jpg", cols: P.parts.cols, rows: P.parts.rows, ok: false, wait: [] };
+  const sp = P.sprite = { src: V2 + "parts4/" + key + ".jpg", cols: P.parts.cols, rows: P.parts.rows, ok: false, wait: [] };
   const im = new Image(); im.decoding = "async";
   im.onload = () => { sp.ok = true; sp.wait.splice(0).forEach(f => f()); };
   im.src = sp.src;
@@ -1861,13 +1902,14 @@ function partsFor(key) {                                     // key null: no map
   try { P.v.currentTime = 0; } catch (_) {}
   startWalk();
 }
-P.v.addEventListener("ended", () => { if (P.parts && P.mode === "motion") { try { P.v.currentTime = 0; } catch (_) {} startWalk(); } });
+function onClipEnded() { if (P.parts && P.mode === "motion") { try { P.v.currentTime = 0; } catch (_) {} startWalk(); } }
+P.v.addEventListener("ended", onClipEnded);
 [P.py, P.urdf].forEach(pane => {
   const touched = () => { pane._uin = performance.now(); };  // wheel, touch, keys or a scrollbar drag: the reader scrolls this pane
   ["wheel", "touchstart", "touchmove", "keydown", "mousedown"].forEach(ev => pane.addEventListener(ev, touched, { passive: true }));
   pane.addEventListener("scroll", () => {
     const now = performance.now();
-    if (!P.parts || (now - (pane._uin || -1e9) > 1200 && now - (pane._prog || -1e9) < 1500)) return;   // ignore our own smooth scrolls
+    if (!P.parts || now - (pane._uin || -1e9) > 1200) return;   // only the reader's own scrolling counts (wheel, touch, keys, scrollbar)
     userHold(6000);
     const own = pane === P.py ? P.pyOwn : P.urOwn, link = own[lineAt(pane, pane.scrollTop + pane.clientHeight / 2)];
     if (link && link !== P.part) showPart(link, pane);
@@ -1915,11 +1957,12 @@ function tick(now) {
 }
 async function loadProgram(key, scene, featured) {
   P.key = key; P.started = true; P.code = null;
+  detach3D();
   document.querySelectorAll("#pseg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === key && featured)));
   const label = (SCENES[scene].find(r => r[0] === key) || [key, key])[1];
   document.getElementById("pname").textContent = label;
   P.py.innerHTML = P.urdf.innerHTML = '<div class="msg">loading the program&hellip;</div>';
-  const clip = featured ? V2 + "code2/" + key : V2 + "hero2/" + key;
+  const clip = featured ? V2 + "code3/" + key : V2 + "hero3/" + key;
   partsFor(null);
   const chip = document.getElementById("pjoint");             // nothing of the previous program stays on screen while this one loads
   chip.textContent = "at rest"; chip.classList.remove("on"); P.active = -2; P.part = null;
@@ -1940,7 +1983,143 @@ async function loadProgram(key, scene, featured) {
   document.getElementById("pprompt").innerHTML = `<span>prompt</span>${esc(c.p)}`;
   if (P.parts) { startWalk(); if (STATIC) showPart(P.parts.order[0]); }
   else if (reduce || STATIC) { setActive(0); }
+  attach3D(key);
 }
+// ------------------------------------------------------------ R4-5: interactive 3D viewer of the program's asset (three.js r170, on demand)
+// assets/v2/viewer/model/<key>.json (the GLB in base64; the host serves no .glb) holds the simulation package's own visual meshes, joints, ranges and couplings (export_glb.py).
+// Drag = orbit, wheel / pinch = zoom (the wheel only after a click on the viewer, so the page still scrolls over it), a slider
+// per driven joint, play = the open/close loop (joints one after another, as in the program clips), a click on a part
+// highlights it and its code.  The part walk and the motion drive the viewer through a clock that stands in for the clip (P.v).
+// No WebGL, reduced motion, ?static or file:// keep the clip.
+const CAN3D = !STATIC && /^https?:$/.test(location.protocol);
+const SCREEN = document.querySelector("#program .screen"), VT = document.getElementById("vtools"), PJ = document.getElementById("pjoints"), PJL = document.getElementById("pjl");
+let V3P = null;
+function need3D() {
+  if (!V3P) V3P = import("./assets/v2/viewer/viewer.js").then(m => (m.supported() ? m : null)).catch(() => null);
+  return V3P;
+}
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+               pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>' };
+function setPlayIcon() {
+  const b = document.getElementById("vplay"), on = !!(P.threeOn && !P.v.paused);
+  if (b.dataset.on === String(on)) return;
+  b.dataset.on = String(on); b.innerHTML = on ? ICON.pause : ICON.play;
+  b.setAttribute("aria-label", on ? "Pause the joint motion" : "Play the joint motion"); b.title = b.getAttribute("aria-label");
+}
+function detach3D() {
+  P.threeOn = false;
+  if (P.v !== P.video) { P.v.pause(); P.v = P.video; }
+  SCREEN.classList.remove("three"); VT.hidden = true; PJ.hidden = true; PJL.innerHTML = ""; P.sl = [];
+  if (P.three) { P.three.setClock(null); P.three.highlight(null); }
+}
+function VClip(view, tl) {                                    // the clip's interface (currentTime, play, pause, "ended") over the viewer
+  const c = {
+    t: 0, paused: true, loop: false, manual: false, duration: tl.duration, ls: {}, poster: "", src: "", preload: "", controls: false, last: 0,
+    get currentTime() { return this.t; },
+    set currentTime(v) { this.t = Math.max(0, Math.min(this.duration, +v || 0)); if (!this.manual) { view.setFracs(tl.at(this.t)); syncSliders(); } },
+    play() { this.manual = false; this.paused = false; this.last = 0; setPlayIcon(); view.wake(); return Promise.resolve(); },
+    pause() { this.paused = true; setPlayIcon(); },
+    addEventListener(ev, f) { (this.ls[ev] = this.ls[ev] || []).push(f); },
+    removeEventListener() {},
+    step(now) {
+      if (this.paused) return;
+      const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0; this.last = now;
+      const t = this.t + dt;
+      if (t >= this.duration && !this.loop) { this.currentTime = this.duration; this.paused = true; setPlayIcon(); (this.ls.ended || []).forEach(f => f()); return; }
+      this.currentTime = this.loop ? t % this.duration : t;
+    }
+  };
+  view.setClock(now => c.step(now));
+  return c;
+}
+function fmtSlider(s) {
+  const v = +s.inp.value - s.j.ref;
+  s.out.textContent = s.j.type === "slide" ? (v * 100).toFixed(1) + " cm" : Math.round(v * 180 / Math.PI) + "°";
+}
+function syncSliders() {
+  if (!P.sl || !P.sl.length || !P.three) return;
+  const q = P.three.q;
+  P.sl.forEach(s => { const v = q[s.j.name]; if (v !== undefined && document.activeElement !== s.inp) s.inp.value = v; fmtSlider(s); });
+}
+function buildJoints(info) {
+  const rows = [];
+  info.drive.forEach(d => {
+    const j = info.joints.find(x => x.name === d.joint); if (!j) return;
+    const lo = j.range ? j.range[0] : j.ref, hi = j.range ? j.range[1] : j.ref + 2 * Math.PI;   // an unlimited hinge: one turn
+    if (!(hi - lo > 1e-6)) return;
+    const nm = (P.parts && P.parts.links[j.body] && P.parts.links[j.body].name) || j.body.replace(/_/g, " ");
+    rows.push({ j, lo, hi, nm });
+  });
+  PJL.innerHTML = rows.map((r, i) => `<label><span title="${esc(r.j.name)}">${esc(r.nm)}</span><output id="pjo${i}"></output>` +
+    `<input type="range" id="pjr${i}" min="${r.lo}" max="${r.hi}" step="${(r.hi - r.lo) / 400}" value="${r.j.ref}" ` +
+    `aria-label="${esc(r.nm)}: ${r.j.type === "slide" ? "prismatic" : "revolute"} joint ${esc(r.j.name)}"></label>`).join("");
+  P.sl = rows.map((r, i) => Object.assign(r, { inp: document.getElementById("pjr" + i), out: document.getElementById("pjo" + i) }));
+  P.sl.forEach(s => s.inp.addEventListener("input", () => {
+    if (!P.threeOn) return;
+    P.v.manual = true; P.v.pause(); P.mode = "user"; P.holdUntil = performance.now() + 20000;
+    P.three.setQ(s.j.name, +s.inp.value); fmtSlider(s);
+    if (P.parts && P.parts.links[s.j.body]) showPart(s.j.body, null, true);
+  }));
+  syncSliders();
+}
+function pick3D(body) {                                       // a click on the viewer: that part and its code (empty floor: none)
+  if (!P.parts || !P.threeOn) return;
+  P.v.manual = true;                                          // the joints stay where they are
+  userHold(12000);
+  if (body && P.parts.links[body]) { showPart(body); return; }
+  P.part = null; partImg(null); mark(P.py, []); mark(P.urdf, []);
+  const chip = document.getElementById("pjoint"); chip.textContent = "at rest"; chip.classList.remove("on");
+}
+let wheelT = 0;
+function wheelHint() {
+  const w = document.getElementById("vwheel"); w.classList.add("on");
+  clearTimeout(wheelT); wheelT = setTimeout(() => w.classList.remove("on"), 1600);
+}
+async function attach3D(key) {
+  if (!CAN3D) return;
+  const mod = await need3D();
+  if (!mod || P.key !== key) return;
+  if (!P.three) {
+    try {
+      P.three = mod.createViewer(SCREEN, { dark: isDark(), onPick: pick3D, onWheelIdle: wheelHint });
+    } catch (_) { P.three = null; V3P = Promise.resolve(null); return; }
+    P.video.after(P.three.canvas);                             // under the chips and the tools
+    new MutationObserver(() => P.three.theme(isDark())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", () => P.three.theme(isDark()));
+  }
+  let info = null;
+  try { info = await P.three.load("assets/v2/viewer/model/" + key + ".json"); } catch (_) { return; }   // the clip stays
+  if (!info || P.key !== key || !P.code) return;
+  P.video.pause();
+  const tl = info.timeline;
+  P.tl = info.drive.map((d, i) => { const j = info.joints.find(x => x.name === d.joint) || {}; return [d.joint, j.body, j.type, tl.spans[i][0], tl.spans[i][1]]; });
+  P.v = VClip(P.three, tl);
+  P.v.addEventListener("ended", onClipEnded);
+  P.v.currentTime = 0;
+  P.threeOn = true;
+  buildJoints(info);
+  SCREEN.classList.add("three"); VT.hidden = false; PJ.hidden = false;
+  P.three.setVisible(P.vis); setPlayIcon();
+  P.active = -2;
+  if (P.parts) startWalk(); else if (P.vis) P.v.play();
+}
+document.getElementById("vplay").addEventListener("click", () => {
+  if (!P.threeOn) return;
+  if (!P.v.paused) { P.v.pause(); P.v.manual = true; P.mode = "user"; P.holdUntil = performance.now() + 30000; return; }
+  P.part = null; partImg(null); mark(P.py, []); mark(P.urdf, []); P.active = -2;
+  P.mode = "motion"; P.v.currentTime = 0; P.v.play();
+});
+document.getElementById("vreset").addEventListener("click", () => {
+  if (!P.threeOn) return;
+  P.three.reset(); P.v.pause(); P.v.manual = false; P.v.currentTime = 0;
+  P.part = null; partImg(null); mark(P.py, []); mark(P.urdf, []); P.active = -2;
+  const chip = document.getElementById("pjoint"); chip.textContent = "at rest"; chip.classList.remove("on");
+  if (P.parts) { P.mode = "user"; P.holdUntil = performance.now() + 4000; }
+});
+document.getElementById("vin").addEventListener("click", () => { if (P.threeOn) P.three.zoom(0.8); });
+document.getElementById("vout").addEventListener("click", () => { if (P.threeOn) P.three.zoom(1.25); });
 document.getElementById("pseg").innerHTML = FEATURED.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(n)}</button>`).join("");
 document.querySelectorAll("#pseg button").forEach((b, i) => b.addEventListener("click", () => loadProgram(FEATURED[i][0], FEATURED[i][2], true)));
 if (reduce) P.v.controls = true;
@@ -1950,6 +2129,7 @@ if (reduce) P.v.controls = true;
   new IntersectionObserver(es => {
     for (const e of es) {
       P.vis = e.isIntersecting;
+      if (P.three) P.three.setVisible(e.isIntersecting);
       if (e.isIntersecting) { go(); if (!reduce) { P.v.preload = "auto"; if (!P.parts || P.mode === "motion") P.v.play().catch(() => {}); } }
       else if (!P.v.paused) P.v.pause();
     }
