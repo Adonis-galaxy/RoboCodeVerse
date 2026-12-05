@@ -686,6 +686,124 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .wm-robo, .brand .wm-robo { background: var(--wm-robo-g); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-right: 0.04em; margin-right: -0.04em; }
 @media (forced-colors: active) { .wm-robo, .brand .wm-robo, .grad-text, .brand span { background: none; color: CanvasText; -webkit-text-fill-color: currentColor; } }
 @media print { .wm-robo, .brand .wm-robo { background: none; color: var(--wm-robo); -webkit-text-fill-color: currentColor; } }
+/* R4-3 (Ziyao 12-05 02:05): "Simulation in the generation loop" as a walk-through of one real run.  Without JS every step is
+   shown in order; with JS a step that has not been reached is a faint placeholder and appears when the reader gets there. */
+.walk { position: relative; display: grid; gap: 18px; }
+.wk-nav { display: none; }
+.js .wk-nav { display: flex; position: sticky; top: calc(66px + env(safe-area-inset-top, 0px)); z-index: 7; justify-self: center; align-items: center; gap: 6px; max-width: 100%;
+  padding: 5px; border: 1px solid var(--rule); border-radius: 999px; background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow); }
+.wk-dots { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; min-width: 0; }
+.wk-dots a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; color: var(--muted); text-decoration: none; font-family: var(--font-display); font-size: 13.5px; white-space: nowrap; }
+.wk-dots b { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--chip); color: var(--ink-soft); border: 1px solid var(--rule); transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.wk-dots a:hover { color: var(--ink); }
+.wk-dots a.done b { background: color-mix(in srgb, var(--acc) 16%, var(--surface)); color: var(--acc); border-color: color-mix(in srgb, var(--acc) 45%, var(--rule)); }
+.wk-dots a.on { color: var(--ink); background: var(--chip); }
+.wk-dots a.on b { background: var(--acc); color: #fff; border-color: var(--acc); }
+.wk-prev, .wk-next { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 15px; line-height: 1; }
+.wk-prev:hover:not(:disabled), .wk-next:hover:not(:disabled) { border-color: var(--acc); }
+.wk-prev:disabled, .wk-next:disabled { opacity: 0.35; cursor: default; }
+@media (max-width: 860px) { .wk-dots a span { display: none; } .wk-dots a.on span { display: inline; } .wk-dots a { padding: 3px; } .wk-dots a.on { padding-right: 10px; } }
+@media (max-width: 400px) { .wk-dots a.on span { display: none; } .wk-dots a.on { padding-right: 3px; } .wk-dots b { width: 24px; height: 24px; } }
+.wk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.wk-step { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 26px; align-items: start; padding: 24px 26px; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; box-shadow: var(--shadow); scroll-margin-top: 124px; }
+.wk-step > * { min-width: 0; }
+.wk-k { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); }
+.wk-txt h3 { margin: 6px 0 8px; font-size: 22px; }
+.wk-txt p { color: var(--ink-soft); font-size: 17px; line-height: 1.55; margin: 0 0 0.7em; }
+.wk-txt p b { color: var(--ink); }
+.wk-note { font-family: var(--font-display); font-size: 13.5px !important; color: var(--muted) !important; }
+.wk-vis { display: grid; gap: 12px; }
+.walk.live .wk-step { transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease; }
+.walk.live .wk-step:not(.seen) { opacity: 0.14; filter: saturate(0); transform: translateY(18px); }
+/* description -> plan */
+.wk-desc { margin: 0; padding: 12px 16px; border-left: 3px solid var(--acc); background: color-mix(in srgb, var(--acc) 6%, var(--surface)); border-radius: 0 12px 12px 0; font-size: 16.5px; line-height: 1.5; color: var(--ink); font-style: italic; }
+.wk-desc span { display: block; font-style: normal; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 2px; }
+.wk-down { justify-self: center; width: 2px; height: 18px; background: color-mix(in srgb, var(--acc) 55%, var(--rule)); position: relative; }
+.wk-down::after { content: ""; position: absolute; left: -5px; bottom: -6px; border: 6px solid transparent; border-top: 7px solid color-mix(in srgb, var(--acc) 55%, var(--rule)); border-bottom: 0; }
+/* code, report, diff (verbatim from the run; built by _src/v2/build_walk.py) */
+.wk-code { margin: 0; background: #0e1122; color: #d7dbf2; border: 1px solid #23284a; border-radius: 12px; padding: 10px 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.62; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #2c3260 transparent; }
+.wk-code .l { display: block; padding: 0 14px; white-space: pre; min-height: 1.62em; }
+.wk-code .c { color: #6f76a0; font-style: italic; }
+.wk-code .f { color: #a9adff; font-size: 11.5px; letter-spacing: 0.03em; }
+.wk-code .hl { background: rgba(141, 145, 250, 0.18); box-shadow: inset 3px 0 0 #8d91fa; }
+.wk-code .del { background: rgba(255, 122, 88, 0.13); box-shadow: inset 3px 0 0 #ff7a58; color: #ffc2b0; }
+.wk-code .add { background: rgba(62, 208, 138, 0.13); box-shadow: inset 3px 0 0 #3ed08a; color: #b9f3d3; }
+.wk-code .bad { color: #ff9a7f; } .wk-code .fix { color: #7fe0ad; } .wk-code .dim { color: #8b90b3; }
+.wk-code.wk-plan { font-size: 13px; }
+/* tests */
+.wk-tests { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wk-test { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+.wk-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 12px; font-weight: 700; background: var(--chip); color: var(--ink-soft); }
+.wk-tt { display: grid; gap: 1px; font-family: var(--font-display); }
+.wk-tt b { font-size: 15px; color: var(--ink); }
+.wk-tt > span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.wk-tt > span:empty { display: none; }
+.wk-res { font-style: normal; font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
+.wk-test.bad .wk-res { color: var(--coral); font-weight: 600; }
+.wk-test.ok .wk-res { color: var(--green); }
+.wk-mk { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #fff; }
+.wk-mk.ok { background: var(--green); } .wk-mk.bad { background: var(--coral); }
+.wk-test.bad { border-color: color-mix(in srgb, var(--coral) 45%, var(--rule)); background: color-mix(in srgb, var(--coral) 6%, var(--surface)); }
+.walk.live .wk-step .wk-test .wk-mk, .walk.live .wk-step .wk-test .wk-res { opacity: 0; transition: opacity 0.3s ease; transition-delay: calc(0.5s + var(--i) * 0.55s); }
+.walk.live .wk-step.seen .wk-test .wk-mk, .walk.live .wk-step.seen .wk-test .wk-res { opacity: 1; }
+.walk.live .wk-step.seen .wk-test { animation: wkrun 0.55s ease both; animation-delay: calc(var(--i) * 0.55s); }
+@keyframes wkrun { 0% { box-shadow: 0 0 0 0 transparent; } 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.wk-compact .wk-test { padding: 5px 10px; }
+.wk-compact .wk-tt b { font-size: 14px; }
+.wk-compact .wk-res { font-size: 13px; }
+/* stills and clips */
+.wk-img { margin: 0; display: grid; gap: 6px; align-content: start; }
+.wk-img img, .wk-img video { display: block; width: 100%; height: auto; border-radius: 12px; background: color-mix(in srgb, var(--chip) 70%, var(--surface)); object-fit: contain; aspect-ratio: 1; padding: 8px; }
+.wk-img.wk-clip video { padding: 0; object-fit: cover; }
+.wk-img figcaption { font-family: var(--font-display); font-size: 13px; line-height: 1.4; color: var(--muted); }
+.wk-img figcaption b { color: var(--ink); font-weight: 650; }
+.wk-small { max-width: 260px; margin-top: 6px; }
+.wk-tiny { max-width: 230px; }
+.wk-aside { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.wk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wk-sweep { position: relative; }
+.wk-gauge { position: relative; height: 8px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+.wk-gauge i { position: absolute; inset: 0 auto 0 0; width: 19%; border-radius: 99px; background: var(--coral); }
+.wk-gauge::after { content: ""; position: absolute; top: -2px; bottom: -2px; left: calc(19% - 1px); width: 2px; background: var(--ink); opacity: 0.6; }
+.walk.live .wk-step .wk-gauge i { width: 0; transition: width 1s cubic-bezier(.3, .7, .3, 1) 1.6s; }
+.walk.live .wk-step.seen .wk-gauge i { width: 19%; }
+.wk-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.wk-col { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--coral); }
+.wk-col.ok { color: var(--green); }
+.wk-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wk-card { display: grid; gap: 4px; align-content: start; padding: 14px; border: 1px solid var(--rule); border-radius: 14px; background: color-mix(in srgb, var(--green) 4%, var(--surface)); }
+.wk-card svg { width: 30px; height: 30px; fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wk-card b { font-family: var(--font-display); font-size: 15.5px; color: var(--ink); }
+.wk-card span { font-family: var(--font-display); font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.wk-big { display: grid; gap: 4px; margin: 6px 0 4px; }
+.wk-big-v { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.wk-big-v small { font-size: 0.55em; margin-left: 0.04em; }
+.wk-big-v i { font-style: normal; color: var(--muted); font-weight: 500; padding: 0 0.12em; }
+.wk-big-v b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wk-big-k { font-family: var(--font-display); font-size: 14px; color: var(--muted); }
+#wk7 .gates { max-width: none; }
+.wk-all { margin-top: 2px; }
+.wk-all summary { margin-bottom: 0; }
+.wk-all[open] summary { margin-bottom: 14px; }
+@media (max-width: 860px) {
+  .wk-step { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; gap: 14px; scroll-margin-top: 116px; }
+  .wk-txt p { font-size: 16px; }
+  .wk-small { max-width: 200px; }
+}
+@media (max-width: 520px) { .wk-pair, .wk-cards { grid-template-columns: minmax(0, 1fr); } .wk-pair .wk-img img, .wk-pair .wk-img video { max-width: 320px; } .wk-code { font-size: 11.5px; } .wk-test { padding: 7px 9px; gap: 3px 9px; } }
+@media (prefers-reduced-motion: reduce) {
+  .walk.live .wk-step, .walk.live .wk-step .wk-test, .walk.live .wk-step .wk-gauge i { transition: none !important; animation: none !important; }
+}
+.wk-kv .kv { display: grid; grid-template-columns: 13ch minmax(0, 1fr); column-gap: 1ch; white-space: normal; }
+.wk-kv .kv .v { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wk-kv .kv .k { white-space: pre; }
+.wk-kv .kv.bad .k { color: #ff9a7f; } .wk-kv .kv.bad .v { color: #e6e8f7; }
+.wk-kv.wk-plan .kv { grid-template-columns: 10ch minmax(0, 1fr); }
+#wk3 > .wk-vis { grid-column: 2; grid-row: 1 / span 2; }
+#wk3 > .wk-aside { grid-column: 1; grid-row: 2; margin-top: 0; }
+@media (max-width: 860px) { #wk3 > .wk-vis, #wk3 > .wk-aside { grid-column: auto; grid-row: auto; } }
+.wk-term .kv:first-child .k { display: none; } .wk-term .kv:first-child .v { grid-column: 1 / -1; }
+@media print { .wk-nav { display: none !important; } .walk.live .wk-step:not(.seen) { opacity: 1; filter: none; transform: none; } .walk .wk-mk, .walk .wk-res { opacity: 1 !important; } .walk .wk-gauge i { width: 19% !important; } }
 </style>
 </head>
 <body>
@@ -861,10 +979,103 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
   <div class="wrap">
     <div class="shead">
       <h2>Simulation in the generation loop</h2>
-      <p class="lede">MuJoCo tests every round; failures go back to the coding model as quantitative reports until the asset passes.</p>
+      <p class="lede">One real run, step by step: a gas range whose oven door fails MuJoCo&rsquo;s tests in round 0, and the report that makes round 1 pass.</p>
       <div class="rule"></div>
     </div>
-    <div class="rv">
+    <div class="walk" id="walk">
+      <nav class="wk-nav" aria-label="Steps of the walk-through">
+        <button type="button" class="wk-prev" aria-label="Previous step">&larr;</button>
+        <ol class="wk-dots"><li><a href="#wk1"><b>1</b><span>Plan</span></a></li><li><a href="#wk2"><b>2</b><span>Code</span></a></li><li><a href="#wk3"><b>3</b><span>Test</span></a></li><li><a href="#wk4"><b>4</b><span>Report</span></a></li><li><a href="#wk5"><b>5</b><span>Fix</span></a></li><li><a href="#wk6"><b>6</b><span>Verify</span></a></li><li><a href="#wk7"><b>7</b><span>Numbers</span></a></li></ol>
+        <button type="button" class="wk-next" aria-label="Next step">&rarr;</button>
+      </nav>
+      <ol class="wk-steps">
+        <li class="wk-step" id="wk1">
+          <div class="wk-txt"><span class="wk-k">Step 1 &middot; Plan</span><h3>One sentence becomes a plan</h3>
+            <p>A planner turns the description into parts, joints with their axes and ranges, and physical properties, before any code is written.</p>
+            <p class="wk-note">The planner's output for this run, abridged.</p></div>
+          <div class="wk-vis">
+            <blockquote class="wk-desc"><span>Description</span>&ldquo;A standard 30-inch stainless steel freestanding gas range with four front control knobs, a drop-down oven door, and a bottom storage drawer.&rdquo;</blockquote>
+            <div class="wk-down" aria-hidden="true"></div>
+            <pre class="wk-code wk-kv wk-plan" tabindex="0"><span class="l kv "><span class="k">parts (9)</span><span class="v">range body, oven door, storage drawer, 4 control knobs, 2 oven racks</span></span><span class="l kv "><span class="k">size</span><span class="v">0.76 x 0.72 x 0.92 m, floor-standing</span></span><span class="l kv hl"><span class="k">oven door</span><span class="v">revolute, x axis, 0 to 1.571 rad, bottom hinge</span></span><span class="l kv "><span class="k">drawer</span><span class="v">prismatic, forward, 0 to 0.45 m</span></span><span class="l kv "><span class="k">knobs (4)</span><span class="v">revolute, 0 to 4.712 rad</span></span><span class="l kv "><span class="k">racks (2)</span><span class="v">prismatic, forward, 0 to 0.38 m</span></span><span class="l kv "><span class="k">mass</span><span class="v">85 kg in all; oven door 9.5 kg, drawer 4.5 kg</span></span><span class="l kv "><span class="k">oven door</span><span class="v">counterbalance spring; pulled at the towel-bar handle</span></span></pre>
+          </div>
+        </li>
+        <li class="wk-step" id="wk2">
+          <div class="wk-txt"><span class="wk-k">Step 2 &middot; Code</span><h3>The coding model writes the program</h3>
+            <p>Blender code builds one mesh per part; a URDF joins the parts with joints. In round 0 the door's hinge sits at the back of the door (highlighted).</p>
+            <figure class="wk-img wk-small"><img src="assets/v2/loop/r0_closed.webp" alt="Round 0 of the generated gas range, door closed" loading="lazy" decoding="async"><figcaption>Round 0, built from this program.</figcaption></figure></div>
+          <div class="wk-vis"><pre class="wk-code" tabindex="0"><span class="l f">model.py     round 0, the oven door (abridged)</span><span class="l py"><span class="c"># 2. OvenDoor</span></span><span class="l py"><span class="c"># Joint pivot: (0.000, -0.275, 0.220), axis (1, 0, 0), limits [0, 1.571]</span></span><span class="l py">door_parts = []</span><span class="l py">door_parts.append(make_box(&quot;door_skin_bot_main&quot;, (0.754, 0.044, 0.110), (0.000, -0.294, 0.295), mat=mat_steel))</span><span class="l py">door_parts.append(make_box(&quot;door_glass_outer&quot;, (0.480, 0.008, 0.300), (0.000, -0.298, 0.500), mat=mat_tinted_glass))</span><span class="l py">door_parts.append(make_cyl(&quot;door_handle_bar&quot;, 0.016, 0.680, (0.000, -0.344, 0.670), axis=&#x27;X&#x27;, segments=24, mat=mat_steel))</span><span class="l py">oven_door = join_as(&quot;oven_door&quot;, door_parts)</span><span class="l f"></span><span class="l f">robot.urdf   round 0, the door&#x27;s joint</span><span class="l x">  &lt;joint name=&quot;range_body_to_oven_door&quot; type=&quot;revolute&quot;&gt;</span><span class="l x">    &lt;parent link=&quot;range_body&quot;/&gt;</span><span class="l x">    &lt;child link=&quot;oven_door&quot;/&gt;</span><span class="l hl">    &lt;origin xyz=&quot;0 -0.275 0.22&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l x">    &lt;axis xyz=&quot;1 0 0&quot;/&gt;</span><span class="l x">    &lt;limit lower=&quot;0&quot; upper=&quot;1.571&quot; effort=&quot;10&quot; velocity=&quot;1&quot;/&gt;</span><span class="l x">  &lt;/joint&gt;</span></pre></div>
+        </li>
+        <li class="wk-step" id="wk3">
+          <div class="wk-txt"><span class="wk-k">Step 3 &middot; Test</span><h3>MuJoCo runs five tests</h3>
+            <p>The oven loads, nothing penetrates at rest, and it stays still under gravity. Two tests fail: the door stops early in the joint sweep, and no gripper can open it.</p></div>
+          <div class="wk-vis">
+            <ol class="wk-tests"><li class="wk-test ok" style="--i:0"><span class="wk-n">1</span><span class="wk-tt"><b>Load</b><span>MuJoCo compiles the model; every part sits at its pose</span><em class="wk-res">compiles</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li><li class="wk-test ok" style="--i:1"><span class="wk-n">2</span><span class="wk-tt"><b>Rest contacts</b><span>no two parts penetrate at rest</span><em class="wk-res">0 contacts</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li><li class="wk-test bad" style="--i:2"><span class="wk-n">3</span><span class="wk-tt"><b>Joint sweep</b><span>an actuator drives every joint to both limits, gravity off</span><em class="wk-res">the oven door stops at 19% of its range, blocked by the storage drawer (5.7&nbsp;mm)</em></span><span class="wk-mk bad" aria-label="failed">&#10007;</span></li><li class="wk-test ok" style="--i:3"><span class="wk-n">4</span><span class="wk-tt"><b>Gravity</b><span>the asset stays still under gravity with no actuation</span><em class="wk-res">nothing drifts</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li><li class="wk-test bad" style="--i:4"><span class="wk-n">5</span><span class="wk-tt"><b>Gripper</b><span>jaw grippers and a suction cup open and close every part</span><em class="wk-res">the jaw grippers slip off the door and suction is blocked by the drawer; the drawer opens only by suction</em></span><span class="wk-mk bad" aria-label="failed">&#10007;</span></li></ol>
+            <div class="wk-pair">
+              <figure class="wk-img wk-sweep"><img src="assets/v2/loop/r0_blocked.webp" alt="Round 0: the oven door stopped about a fifth of the way open" loading="lazy" decoding="async">
+                <div class="wk-gauge" aria-hidden="true"><i></i></div>
+                <figcaption><b>Joint sweep.</b> The door stops at 19% of its range, oven door against storage drawer, 5.7&nbsp;mm deep.</figcaption></figure>
+              <figure class="wk-img wk-clip"><video data-auto muted loop playsinline preload="none" poster="assets/v2/loop/grip_r0.jpg" width="320" height="320" aria-label="Gripper test, round 0: the gripper takes the door handle, the door moves a little and the grasp slips"><source src="assets/v2/loop/grip_r0.mp4" type="video/mp4"></video><figcaption><b>Gripper test.</b> The grasp on the handle slips.</figcaption></figure>
+            </div>
+          </div>
+          <div class="wk-aside"><figure class="wk-img wk-tiny"><img src="assets/v2/loop/rest_microwave.webp" alt="A generated over-the-range microwave in MuJoCo, body transparent: the red turntable intersects the blue door" loading="lazy" decoding="async"><figcaption>A different asset, for the rest test: an over-the-range microwave whose turntable (red) started 17.0&nbsp;mm inside the door (blue) in its round 1.</figcaption></figure></div>
+        </li>
+        <li class="wk-step" id="wk4">
+          <div class="wk-txt"><span class="wk-k">Step 4 &middot; Report</span><h3>Failures go back as numbers</h3>
+            <p>Every failure becomes a structured report: the links involved, how deep they collide, where the motion stopped, with a fix hint. The coding model reads it and writes round 1.</p>
+            <p class="wk-note">The report of round 0, abridged.</p></div>
+          <div class="wk-vis"><pre class="wk-code wk-kv wk-term" tabindex="0"><span class="l kv dim"><span class="k"></span><span class="v">round 0 report, back to the coding model</span></span><span class="l kv bad"><span class="k">&#10007; joint sweep</span><span class="v">joint &#x27;range_body_to_oven_door&#x27; cannot be driven to its upper limit 1.571 rad: it stops at 0.293 rad (19% of the way), blocked by &#x27;oven_door&#x27; vs &#x27;storage_drawer&#x27; 5.7 mm</span></span><span class="l kv fix"><span class="k"></span><span class="v">FIX give the moving part 1-3 mm clearance along its WHOLE path</span></span><span class="l kv bad"><span class="k">&#10007; overlap</span><span class="v">&#x27;oven_door&#x27; and &#x27;storage_drawer&#x27; overlap in 3 of the sampled poses</span></span><span class="l kv fix"><span class="k"></span><span class="v">FIX move the pivot/axis in robot.urdf so the part swings clear</span></span><span class="l kv bad"><span class="k">&#10007; gripper</span><span class="v">no end-effector can open the oven door: franka, slim, wide: grasp slipped; suction: the part did not follow (blocked by storage_drawer)</span></span><span class="l kv bad"><span class="k">&#10007; gripper</span><span class="v">only suction can open the storage drawer</span></span><span class="l kv fix"><span class="k"></span><span class="v">FIX leave about 30 mm for fingers around the real grip feature</span></span><span class="l kv dim"><span class="k">judge</span><span class="v">move the hinge pivot forward to the front-bottom outer edge of the oven door</span></span></pre></div>
+        </li>
+        <li class="wk-step" id="wk5">
+          <div class="wk-txt"><span class="wk-k">Step 5 &middot; Fix</span><h3>Round 1 moves the hinge, and passes</h3>
+            <p>The coding model moves the door's hinge 41&nbsp;mm forward, to the front-bottom edge of the door, and reshapes the door's bottom flange around it. All five tests pass.</p>
+            <ol class="wk-tests wk-compact"><li class="wk-test ok" style="--i:0"><span class="wk-n">1</span><span class="wk-tt"><b>Load</b><span></span><em class="wk-res">compiles</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li><li class="wk-test ok" style="--i:1"><span class="wk-n">2</span><span class="wk-tt"><b>Rest contacts</b><span></span><em class="wk-res">none</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li><li class="wk-test ok" style="--i:2"><span class="wk-n">3</span><span class="wk-tt"><b>Joint sweep</b><span></span><em class="wk-res">all 8 joints reach their limits</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li><li class="wk-test ok" style="--i:3"><span class="wk-n">4</span><span class="wk-tt"><b>Gravity</b><span></span><em class="wk-res">stable</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li><li class="wk-test ok" style="--i:4"><span class="wk-n">5</span><span class="wk-tt"><b>Gripper</b><span></span><em class="wk-res">all 16 tasks done by a parallel jaw and another end-effector</em></span><span class="wk-mk ok" aria-label="passed">&#10003;</span></li></ol></div>
+          <div class="wk-vis">
+            <pre class="wk-code wk-diff" tabindex="0"><span class="l f">robot.urdf   joint range_body_to_oven_door</span><span class="l del">&minus; &lt;origin xyz=&quot;0 -0.275 0.22&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l add">+ &lt;origin xyz=&quot;0 -0.316 0.222&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l f">model.py     the oven door</span><span class="l del">&minus; # Joint pivot: (0.000, -0.275, 0.220), axis (1, 0, 0), limits [0, 1.571]</span><span class="l add">+ # Joint pivot: (0.000, -0.316, 0.222), axis (1, 0, 0), limits [0, 1.571]</span><span class="l del">&minus; door_parts.append(make_box(&quot;door_skin_bot_flange&quot;, (0.754, 0.008, 0.024), (0.000, -0.312, 0.228), mat=mat_steel))</span><span class="l add">+ # Bottom return flange at hinge line (Z in [0.222, 0.235], Y in [-0.316, -0.306])</span><span class="l add">+ door_parts.append(make_box(&quot;door_skin_bot_flange&quot;, (0.754, 0.010, 0.013), (0.000, -0.311, 0.2285), mat=mat_steel))</span></pre>
+            <div class="wk-cmp">
+              <span class="wk-col">Round 0</span><span class="wk-col ok">Round 1</span>
+              <figure class="wk-img"><img src="assets/v2/loop/r0_blocked.webp" alt="Round 0: the door stops early" loading="lazy" decoding="async"><figcaption>Joint sweep: stops at 19%.</figcaption></figure>
+              <figure class="wk-img"><img src="assets/v2/loop/r1_open.webp" alt="Round 1: the door drops fully open" loading="lazy" decoding="async"><figcaption>Joint sweep: fully open.</figcaption></figure>
+              <figure class="wk-img wk-clip"><video data-auto muted loop playsinline preload="none" poster="assets/v2/loop/grip_r0.jpg" width="320" height="320" aria-label="Gripper test, round 0: the grasp slips"><source src="assets/v2/loop/grip_r0.mp4" type="video/mp4"></video><figcaption>Gripper: the grasp slips.</figcaption></figure>
+              <figure class="wk-img wk-clip"><video data-auto muted loop playsinline preload="none" poster="assets/v2/loop/grip_r1.jpg" width="320" height="320" aria-label="Gripper test, round 1: the gripper pulls the door fully open"><source src="assets/v2/loop/grip_r1.mp4" type="video/mp4"></video><figcaption>Gripper: the door opens.</figcaption></figure>
+            </div>
+          </div>
+        </li>
+        <li class="wk-step" id="wk6">
+          <div class="wk-txt"><span class="wk-k">Step 6 &middot; Verify</span><h3>A separate evaluator decides what counts</h3>
+            <p>The loop's tests decide when to stop. Which assets count is decided by an evaluator that does not trust the generator: an LLM writes how a person operates each joint, and a task counts against the asset only if no interaction strategy completes it.</p>
+            <p>An asset is <b>verified</b> when it is operable (every task done by some strategy) and structurally plausible (no edit the structure guard marks as one a real product would not have).</p></div>
+          <div class="wk-vis"><div class="wk-cards">
+            <div class="wk-card"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 V12 M9 12 H31 M9 12 V30 M31 12 V30 M9 30 H14 M31 30 H26"/></svg><b>Interaction strategies</b><span>a Franka-sized gripper, the same after opening parts in the way, a push, slim fingers, a 140&nbsp;mm gripper, a slower stroke, a 40&nbsp;mm suction cup; the same physical limits for all</span></div>
+            <div class="wk-card"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="3"/><rect x="15" y="15" width="20" height="20" rx="3"/></svg><b>A second simulator</b><span>Isaac Sim replays the recorded interaction trajectories</span></div>
+            <div class="wk-card"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="22" rx="8" ry="11"/><path d="M14 13 C14 8 26 8 26 13 M20 13 V33"/><path d="M12 18 L5 15 M12 24 H4 M12 30 L5 34 M28 18 L35 15 M28 24 H36 M28 30 L35 34"/></svg><b>Defect injection</b><span>known defects are planted in delivered assets and must be caught</span></div>
+            <div class="wk-card"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L33 9 V19 C33 27 27 33 20 36 C13 33 7 27 7 19 V9 Z"/><path d="M14 20 L18.5 24.5 L26.5 15.5"/></svg><b>Structure guard</b><span>flags shortcuts such as deleting an oven door's glass to reach the rack, or bolting on a handle the product does not have</span></div>
+          </div></div>
+        </li>
+        <li class="wk-step" id="wk7">
+          <div class="wk-txt"><span class="wk-k">Step 7 &middot; Numbers</span><h3>What the loop changes</h3>
+            <p>The loop runs for up to six rounds and stops early once a round passes every test and the judge. Across the benchmark, it changes which assets end up verified:</p>
+<!-- gen:loopnums -->
+            <div class="wk-big"><span class="wk-big-v">7.5<small>%</small><i>&rarr;</i><b>51.0<small>%</small></b></span><span class="wk-big-k">verified assets, without &rarr; with the simulator in the loop</span></div>
+<!-- /gen:loopnums -->
+          </div>
+          <div class="wk-vis">
+<!-- gen:gates -->
+    <figure class="gates rv" aria-labelledby="gates-t">
+      <p class="gates-t" id="gates-t"><b>Why a simulator:</b> geometry checks and a vision-language critic miss about 40% of the failures the simulator finds.</p>
+      <div class="gates-leg" aria-hidden="true"><span><i class="s1"></i>also flagged by geometry checks or a vision-language critic</span><span><i class="s2"></i>found only by the simulator</span></div>
+      <div class="gates-rows">
+        <div class="grow"><span class="gname">Gemini 4 Argon</span><div class="gbar"><span class="seg s1" style="--w:60.3%" tabindex="0" aria-label="Gemini 4 Argon: 60.3% of 1,745 simulator-found failures were also flagged by geometry checks or a vision-language critic"></span><span class="seg s2" style="--w:39.7%" tabindex="0" aria-label="Gemini 4 Argon: 39.7% of 1,745 simulator-found failures were found only by the simulator"><b>39.7%</b></span></div></div>
+        <div class="grow"><span class="gname">Gemini 3.8 Flash</span><div class="gbar"><span class="seg s1" style="--w:58.5%" tabindex="0" aria-label="Gemini 3.8 Flash: 58.5% of 2,971 simulator-found failures were also flagged by geometry checks or a vision-language critic"></span><span class="seg s2" style="--w:41.5%" tabindex="0" aria-label="Gemini 3.8 Flash: 41.5% of 2,971 simulator-found failures were found only by the simulator"><b>41.5%</b></span></div></div>
+      </div>
+      <p class="sub">Share of the failures the simulator finds in each coding model's assets; hover a bar for the counts.</p>
+    </figure>
+<!-- /gen:gates -->
+          </div>
+        </li>
+      </ol>
+    </div>
+    <details class="wk-all">
+      <summary>The whole loop in one animated figure</summary>
 <figure class="mfig" aria-label="Method overview, animated. (a) Generate with the simulator in the loop: a description goes to a planner and a coding LLM, which writes a Blender and URDF program; the build is tested in MuJoCo every round (load, rest contacts, joint sweep, gravity, gripper). In round 0 the oven door stops at 19% of its range against the storage drawer and the report goes back to the coding LLM; round 1 passes all tests, passes the structure guard and becomes a sim-ready asset. (b) Verify independently with several end-effectors, a second simulator and defect injection. (c) Learn from generated assets only: a point-cloud policy trained on 10 to 10,000 assets is tested on held-out fixtures.">
 <svg class="lay-d" viewBox="0 0 1200 690" role="img" aria-label="Method overview, animated. (a) Generate with the simulator in the loop: a description goes to a planner and a coding LLM, which writes a Blender and URDF program; the build is tested in MuJoCo every round (load, rest contacts, joint sweep, gravity, gripper). In round 0 the oven door stops at 19% of its range against the storage drawer and the report goes back to the coding LLM; round 1 passes all tests, passes the structure guard and becomes a sim-ready asset. (b) Verify independently with several end-effectors, a second simulator and defect injection. (c) Learn from generated assets only: a point-cloud policy trained on 10 to 10,000 assets is tested on held-out fixtures." xmlns="http://www.w3.org/2000/svg">
 <rect class="panel" x="8" y="8" width="1184" height="404" rx="18"/>
@@ -953,37 +1164,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
 </svg>
 <div class="mf-bar"><button class="mf-pp" type="button" aria-pressed="false">Pause</button><a href="assets/method_v2.png">View the paper figure</a></div>
 </figure>
-    </div>
-    <div class="loopdemo rv">
-      <figure class="player">
-        <video data-auto muted loop playsinline preload="none" poster="assets/video/loop_oven.jpg" width="968" height="480"
-          aria-label="Two renderings of the same generated oven in MuJoCo. Left, round 0: a servo drives the oven door toward its open limit, and the door stops early against the storage drawer. Right, round 1: the door swings down to its limit.">
-          <source src="assets/video/loop_oven.mp4" type="video/mp4"></video>
-      </figure>
-      <div class="term" id="term" aria-label="Simulator report for the oven">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="ln dim">$ verify freestanding_range  # round 0</div>
-        <div class="ln"><span class="key">joint-range test</span> <span class="fail">FAIL</span></div>
-        <div class="ln">joint <span class="key">range_body_to_oven_door</span> stops at 0.29 of 1.57&nbsp;rad (19%), blocked by
-          <span class="key">oven_door</span> vs <span class="key">storage_drawer</span> at 5.7&nbsp;mm</div>
-        <div class="ln"><span class="key">gripper test</span> <span class="fail">FAIL</span> <span class="dim">grasp slips</span></div>
-        <div class="ln dim">&rarr; report sent to the coding model; program revised</div>
-        <div class="ln dim">$ verify freestanding_range  # round 1</div>
-        <div class="ln"><span class="key">joint-range test</span> <span class="pass">PASS</span> &nbsp;<span class="key">gripper test</span> <span class="pass">PASS</span></div>
-      </div>
-    </div>
-    <p class="cap"><b>Round 0 fails, round 1 passes.</b> The paper's oven example, re-simulated for this page (the door stops at 17% here, 19% in the logged test).</p>
-<!-- gen:gates -->
-    <figure class="gates rv" aria-labelledby="gates-t">
-      <p class="gates-t" id="gates-t"><b>Why a simulator:</b> geometry checks and a vision-language critic miss about 40% of the failures the simulator finds.</p>
-      <div class="gates-leg" aria-hidden="true"><span><i class="s1"></i>also flagged by geometry checks or a vision-language critic</span><span><i class="s2"></i>found only by the simulator</span></div>
-      <div class="gates-rows">
-        <div class="grow"><span class="gname">Gemini 4 Argon</span><div class="gbar"><span class="seg s1" style="--w:60.3%" tabindex="0" aria-label="Gemini 4 Argon: 60.3% of 1,745 simulator-found failures were also flagged by geometry checks or a vision-language critic"></span><span class="seg s2" style="--w:39.7%" tabindex="0" aria-label="Gemini 4 Argon: 39.7% of 1,745 simulator-found failures were found only by the simulator"><b>39.7%</b></span></div></div>
-        <div class="grow"><span class="gname">Gemini 3.8 Flash</span><div class="gbar"><span class="seg s1" style="--w:58.5%" tabindex="0" aria-label="Gemini 3.8 Flash: 58.5% of 2,971 simulator-found failures were also flagged by geometry checks or a vision-language critic"></span><span class="seg s2" style="--w:41.5%" tabindex="0" aria-label="Gemini 3.8 Flash: 41.5% of 2,971 simulator-found failures were found only by the simulator"><b>41.5%</b></span></div></div>
-      </div>
-      <p class="sub">Share of the failures the simulator finds in each coding model's assets; hover a bar for the counts.</p>
-    </figure>
-<!-- /gen:gates -->
+    </details>
   </div>
 </section>
 
@@ -2012,6 +2193,44 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
   const ls = document.querySelectorAll("#term .ln");
   if (STATIC || !("IntersectionObserver" in window)) { ls.forEach(l => l.classList.add("on")); return; }
   onView(document.getElementById("term"), () => { ls.forEach((l, i) => setTimeout(() => l.classList.add("on"), 380 * i)); }, 0.3);
+})();
+
+// ------------------------------------------------------------ R4-3: the simulation walk-through (one real run, step by step).
+// A step that has not been reached is a faint placeholder and becomes visible when it scrolls into view (and stays visible);
+// the sticky bar shows the current step, and back / next or a step number jump there.  Reduced motion, ?static and no JS: all
+// steps are shown at once.
+(function () {
+  const walk = document.getElementById("walk"); if (!walk) return;
+  const steps = [...walk.querySelectorAll(".wk-step")], dots = [...walk.querySelectorAll(".wk-dots a")];
+  const prev = walk.querySelector(".wk-prev"), next = walk.querySelector(".wk-next");
+  let cur = -1;
+  const seeUpTo = i => steps.forEach((s, j) => { if (j <= i) s.classList.add("seen"); });
+  function setCur(i) {
+    if (i === cur) return; cur = i;
+    dots.forEach((d, j) => { d.classList.toggle("on", j === i); d.classList.toggle("done", j < i); if (j === i) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+    prev.disabled = i <= 0; next.disabled = i >= steps.length - 1;
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    seeUpTo(i); setCur(i);
+    steps[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+  prev.addEventListener("click", () => go(cur - 1));
+  next.addEventListener("click", () => go(cur + 1));
+  dots.forEach((d, j) => d.addEventListener("click", e => { e.preventDefault(); go(j); }));
+  function where() {                                          // the current step: the last one whose top is above 45% of the view
+    const y = innerHeight * 0.45; let c = 0;
+    steps.forEach((s, j) => { if (s.getBoundingClientRect().top < y) c = j; });
+    setCur(c);
+  }
+  addEventListener("scroll", where, { passive: true }); addEventListener("resize", where);
+  where();
+  if (STATIC || !("IntersectionObserver" in window)) { steps.forEach(s => s.classList.add("seen")); return; }
+  walk.classList.add("live");
+  const o = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) seeUpTo(steps.indexOf(e.target)); },
+                                     { rootMargin: "0px 0px -30% 0px", threshold: 0 });
+  steps.forEach(s => o.observe(s));
+  addEventListener("beforeprint", () => steps.forEach(s => s.classList.add("seen")));
 })();
 
 // ------------------------------------------------------------ nav highlight, theme, copy
