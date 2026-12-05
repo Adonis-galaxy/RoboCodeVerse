@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/v2/video/hero5/k_wall_oven.jpg">
 <meta name="rcv-page" content="v2">
 <style>
-/* RoboCodeVerse project page v2 (2026-12-04; v1 2026-12-03). Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
+/* RoboCodeVerse project page. Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
    hero with a live media card, big-number stats, sections with a gradient rule, cards with a gradient top edge), with a
    different palette (indigo -> violet -> cyan; coral for failures and the Articraft baseline) and a blueprint-grid hero.
    No external fonts, scripts or trackers: system font stacks only. */
@@ -164,7 +164,7 @@ figure > .cap { margin-top: 12px; }
 .term .fail { color: #ff9a7f; } .term .pass { color: #7fe0ad; } .term .dim { color: #8b90b3; } .term .key { color: #a9adff; }
 @media (max-width: 860px) { .loopdemo { grid-template-columns: 1fr; } }
 
-/* charts (from v0, recoloured) */
+/* charts */
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-family: var(--font-display); font-size: 14px; color: var(--ink-soft); }
 .legend span { display: inline-flex; align-items: center; gap: 0.45em; }
 .legend svg { width: 16px; height: 16px; }
@@ -277,14 +277,14 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 }
 @media print { .nav, .copy, #herofx, .theme { display: none; } }
 
-/* ---------------- v2 additions ---------------- */
+/* ---------------- hero tabs, charts, cards ---------------- */
 /* hero scene tabs: the authors' Ego2Wrist pattern (chips swap the media), here one 3x3 grid per scene */
 .scenes { position: relative; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 2px 0; }
 .scenes button { font-family: var(--font-display); font-size: 13.5px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink-soft); border-radius: 999px; padding: 4px 11px; cursor: pointer; line-height: 1.3; }
 .scenes button:hover { border-color: var(--acc); }
 .scenes button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .scenes button { position: relative; overflow: hidden; }
-/* item 13: ten category tabs, two rows of five on wider screens (a zero-height break after the fifth), one scrolling row on phones */
+/* ten tabs (Overview and nine categories), two rows of five on wider screens (a zero-height break after the fifth), one scrolling row on phones */
 .scenes .row-break { flex-basis: 100%; height: 0; }
 @media (min-width: 641px) { .scenes button { font-size: 13px; padding: 4px 10px; white-space: nowrap; } }
 @media (max-width: 640px) { .scenes .row-break { display: none; } }
@@ -292,14 +292,14 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 22px; font-family
 @media (min-width: 941px) and (max-width: 1180px) { .hero .wrap { grid-template-columns: 1fr 1.12fr; gap: 36px; } .scenes { gap: 5px; } .scenes button { font-size: 12px; padding: 4px 7px; } }
 .scenes .pbar { position: absolute; left: 9px; right: 9px; bottom: 2px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.75; transform: scaleX(0); transform-origin: left center; pointer-events: none; }
 @media (max-width: 640px) { .scenes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 2px; } .scenes::-webkit-scrollbar { display: none; } .scenes button { flex: none; } }
-/* first-view scaling chart (gen:minichart from page_numbers.py): pooled curve, decades only, names only */
+/* first-view scaling chart: pooled curve, decades only, names only */
 .minichart { display: block; margin-top: 18px; max-width: 440px; color: inherit; text-decoration: none; border-radius: 12px; }
 .minichart .mini-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-display); font-size: 14px; color: var(--ink); padding: 0 2px 2px 4px; }
 .minichart .mini-h b { font-weight: 700; }
 .minichart .more { font-size: 13px; color: var(--acc); white-space: nowrap; }
 .minichart:hover .more { text-decoration: underline; }
 .minichart { cursor: pointer; }
-/* chart point tooltips (chart_tips.js; Ziyao 12-04 21:50): a box at the point, a ring on the point */
+/* chart point tooltips: a box at the point, a ring on the point */
 .chartbox, .minichart { position: relative; }
 svg.chart .ring { fill: none; stroke-width: 2; opacity: 0; transform: scale(0.55); transform-box: fill-box; transform-origin: center; transition: opacity 0.15s ease, transform 0.15s ease; pointer-events: none; }
 svg.chart .pt.ours .ring { stroke: var(--c-ours); }
@@ -354,8 +354,7 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 @media (max-width: 520px) { .grow { grid-template-columns: 1fr; gap: 4px; } .gname { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .gbar .seg { transition: none; } }
 .tile .ghost { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; }
-/* wordmark (Ziyao 12-04): Robo in a warm orange, Code in the ink colour, Verse keeps the gradient; Robo contrast:
-   light #d9480f 3.95:1 on --bg, 4.30:1 on --surface; dark #ff8a4c 8.3:1 on --bg, 7.7:1 on --surface (large text >= 3:1) */
+/* wordmark: Robo in a solid teal (fallback of the green -> teal gradient set below), Code in the ink colour, Verse keeps the gradient */
 :root { --wm-robo: #0f766e; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo: #2dd4bf; } }
 :root[data-theme="dark"] { --wm-robo: #2dd4bf; }
@@ -433,7 +432,7 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 @media (max-width: 1000px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Franka detail panels: beside the clip on wide screens (never over it), over the clip's lower part on narrow ones */
 .fitem { position: relative; min-width: 0; }
-/* sr_arxiv step 26: VLA result card (gen:vla from page_numbers.py) in a grid cell of its own (.fres, not .fitem: no detail panel) */
+/* VLA result card in a grid cell of its own (.fres, not .fitem: no detail panel) */
 .fres { position: relative; min-width: 0; }
 .fres > .vres { height: 100%; box-sizing: border-box; margin: 0; padding: 8px 12px 7px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: 4px; font-family: var(--font-display); color: var(--ink); }
 .vres .vr-k { font-weight: 650; font-size: 13px; line-height: 1.2; }
@@ -464,8 +463,8 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 .sfig { display: grid; gap: 10px; }
 .sfig .more { font-family: var(--font-display); font-size: 14px; }
 
-/* animated method figure (built by method/build_method.py) */
-/* animated method figure (v2): every selector scoped under .mfig; colours from the page's CSS variables */
+/* animated method figure */
+/* animated method figure: every selector scoped under .mfig; colours from the page's CSS variables */
 .mfig { margin: 0; position: relative; }
 .mfig svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-display); }
 .mfig .lay-m { display: none; }
@@ -602,8 +601,8 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
   .mfig * { transition: none !important; }
 }
 
-/* ---------------- round 4 (2026-12-05) ---------------- */
-/* R4-2: the hero = title + the All-categories scaling chart (gen:herochart); on narrow screens the chart sits under the title */
+/* ---------------- hero chart, gallery, two ways, walk-through, viewer ---------------- */
+/* the hero = title + the All-categories scaling chart (gen:herochart); on narrow screens the chart sits under the title */
 .hero .wrap { grid-template-areas: "t c" "m c"; grid-template-rows: auto auto; row-gap: 0; }
 .hero .h-title { grid-area: t; align-self: end; }
 .hero .h-meta { grid-area: m; align-self: start; }
@@ -639,7 +638,7 @@ svg.chart.hero .line.ours { stroke: url(#hc-ln); stroke-width: 3.2; }
 @media (max-width: 560px) { svg.chart.hero .tick, svg.chart.hero .axt { font-size: 15px; } svg.chart.hero .lab { font-size: 16px; } svg.chart.hero .lab-b { font-size: 17px; } }
 @media (max-width: 480px) { .herochart { padding: 12px 10px 10px; border-radius: 14px; } .herochart .hc-head b { font-size: 17px; } .herochart .hc-head span { font-size: 13px; } .herochart .hc-cap { font-size: 12.5px; } .hero .hlede { font-size: 15px; margin-top: 10px; } .hero .wrap { row-gap: 20px; } }
 @media print { .js svg.chart.hero .line.ours { stroke-dashoffset: 0; } .js svg.chart.hero .area, .js svg.chart.hero .pt, .js svg.chart.hero .lab { opacity: 1; } }
-/* R4-2: the asset gallery in its own section, full width: one large tile and eight (4 x 3 cells; 3 columns on narrow screens) */
+/* the asset gallery in its own section, full width: one large tile and eight (4 x 3 cells; 3 columns on narrow screens) */
 .demo.gallery { padding: 14px; gap: 12px; box-shadow: var(--shadow); }
 .gallery .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .gallery .tile:first-child { grid-column: span 2; grid-row: span 2; }
@@ -652,7 +651,7 @@ svg.chart.hero .line.ours { stroke: url(#hc-ln); stroke-width: 3.2; }
 @media (max-width: 560px) { .gallery .tile:not(:first-child) .lbl { display: none; } }   /* phones: only the large tile keeps its name; the small ones say it in aria-label */
 @media (max-width: 480px) { .demo.gallery { padding: 8px; border-radius: 14px; gap: 8px; } .gallery .mosaic { gap: 4px; } .gallery .tile { border-radius: 8px; } .gallery .tile:first-child .lbl { font-size: 13px; left: 8px; bottom: 8px; } }
 .shead .lede .k { font-family: var(--font-mono); font-size: 0.85em; color: var(--acc); }
-/* R4-4: two ways to train robots on the assets */
+/* two ways to train robots on the assets */
 .ways { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 3fr); gap: 14px 0; align-items: stretch; }
 .w-src { grid-row: span 2; align-self: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
 .w-src::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad); }
@@ -691,17 +690,16 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
   .w-card b { font-size: 15px; } .w-s { font-size: 13px; } .w-k { font-size: 10.5px; letter-spacing: 0.06em; }
 }
 .eyebrow + h2 { margin-top: -4px; }
-/* R4-1 (Ziyao 12-05 02:05: "title 这个部分的绿色加一下渐变"): Robo in a green -> teal gradient, Code stays ink, Verse keeps --grad.
-   Every stop >= 3:1 on --bg (large text): light #15803d 4.61, #0d9488 3.44; dark #4ade80 11.18, #2dd4bf 10.47.  Alternatives
-   (ROUND4_PROGRESS.md): B emerald > teal > cyan (#047857, #0f766e, #0891b2 / #34d399, #2dd4bf, #67e8f9); D teal > emerald >
-   green (#0f766e, #059669, #16a34a / #2dd4bf, #34d399, #4ade80).  Forced colours and print fall back to the solid colour. */
+/* wordmark colours: Robo in a green -> teal gradient, Code stays ink, Verse keeps --grad.
+   Every stop >= 3:1 on --bg (large text): light #15803d 4.61, #0d9488 3.44; dark #4ade80 11.18, #2dd4bf 10.47.
+   Forced colours and print fall back to the solid colour. */
 :root { --wm-robo-g: linear-gradient(90deg, #15803d 0%, #0d9488 100%); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo-g: linear-gradient(90deg, #4ade80 0%, #2dd4bf 100%); } }
 :root[data-theme="dark"] { --wm-robo-g: linear-gradient(90deg, #4ade80 0%, #2dd4bf 100%); }
 .wm-robo, .brand .wm-robo { background: var(--wm-robo-g); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-right: 0.04em; margin-right: -0.04em; }
 @media (forced-colors: active) { .wm-robo, .brand .wm-robo, .grad-text, .brand span { background: none; color: CanvasText; -webkit-text-fill-color: currentColor; } }
 @media print { .wm-robo, .brand .wm-robo { background: none; color: var(--wm-robo); -webkit-text-fill-color: currentColor; } }
-/* R4-3 (Ziyao 12-05 02:05): "Simulation in the generation loop" as a walk-through of one real run.  Without JS every step is
+/* "Simulation in the generation loop" as a walk-through of one real run.  Without JS every step is
    shown in order; with JS a step that has not been reached is a faint placeholder and appears when the reader gets there. */
 .walk { position: relative; display: grid; gap: 18px; }
 .wk-nav { display: none; }
@@ -735,7 +733,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .wk-desc span { display: block; font-style: normal; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 2px; }
 .wk-down { justify-self: center; width: 2px; height: 18px; background: color-mix(in srgb, var(--acc) 55%, var(--rule)); position: relative; }
 .wk-down::after { content: ""; position: absolute; left: -5px; bottom: -6px; border: 6px solid transparent; border-top: 7px solid color-mix(in srgb, var(--acc) 55%, var(--rule)); border-bottom: 0; }
-/* code, report, diff (verbatim from the run; built by _src/v2/build_walk.py) */
+/* code, report, diff (verbatim from the run) */
 .wk-code { margin: 0; background: #0e1122; color: #d7dbf2; border: 1px solid #23284a; border-radius: 12px; padding: 10px 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.62; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #2c3260 transparent; }
 .wk-code .l { display: block; padding: 0 14px; white-space: pre; min-height: 1.62em; }
 .wk-code .c { color: #6f76a0; font-style: italic; }
@@ -819,11 +817,10 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 @media (max-width: 860px) { #wk3 > .wk-vis, #wk3 > .wk-aside { grid-column: auto; grid-row: auto; } }
 .wk-term .kv:first-child .k { display: none; } .wk-term .kv:first-child .v { grid-column: 1 / -1; }
 @media print { .wk-nav { display: none !important; } .walk.live .wk-step:not(.seen) { opacity: 1; filter: none; transform: none; } .walk .wk-mk, .walk .wk-res { opacity: 1 !important; } .walk .wk-gauge i { width: 19% !important; } }
-/* author links (Ziyao 12-05 03:05 UTC) */
+/* author links */
 .authors .a a { color: inherit; text-decoration: none; }
 .authors .a a:hover, .authors .a a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-/* R4-5 (collaborator via Ziyao 12-05 02:45: rotate with the mouse, white background with a grid, like Articraft): the program
-   view is an interactive 3D viewer (three.js r170 in assets/v2/viewer/, the asset's simulation meshes and joints from its GLB):
+/* the program view is an interactive 3D viewer (three.js r170 in assets/v2/viewer/, the asset's simulation meshes and joints from its GLB):
    drag = orbit, wheel / pinch = zoom (the wheel after a click on the viewer), a slider per joint, play = the open/close loop, a
    click on a part = its code.  White floor with a light grid (dark theme: dark floor, faint grid); the clips are rendered in the
    same white look.  Without WebGL, with reduced motion, ?static or from file:// the clip is shown as before. */
@@ -1653,7 +1650,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
 }, { rootMargin: "120px 0px", threshold: 0.15 }) : null;
 
 // ------------------------------------------------------------ hero: scene tabs (Overview first), one reused 3x3 grid of 9 videos.
-// Auto-advance (Ziyao 12-04 22:50: "每个 asset 动一个来回，就可以自动切到下一个tab了"): all 9 clips start together from rest and
+// Auto-advance: all 9 clips start together from rest and
 // the tab advances after exactly one open-and-close loop of playback (time counts only while the clips are playing); a
 // progress bar runs on the active tab.
 // It pauses on hover, off screen and in hidden tabs, never runs with reduced motion, and stops for good on any click on
@@ -1673,8 +1670,8 @@ mosaic.innerHTML = Array.from({ length: 9 }, (_, i) =>
 const tiles = [...mosaic.querySelectorAll(".tile")];
 let curScene = tabNames[0];
 const posters = {};
-// The large first tile of every tab plays an 864 px render of the same clip (round 5, R5-2) when it is shown at more than
-// 450 device pixels; the 9 assets that open a tab (Overview and Large appliances both open with the wall oven).
+// The large first tile of every tab plays an 864 px render of the same clip when it is shown at more than
+// 450 device pixels.  BIG: the 9 assets that open a tab (Overview and Large appliances both open with the wall oven).
 const BIG = new Set(["k_wall_oven", "k_toaster_oven", "k_base_cabinet", "n_gas_cooktop", "b_nightstand", "d_heritage", "w_twin", "o_printer2", "s_toolchest"]);
 function clipDir(i, k) { return i === 0 && BIG.has(k) && tiles[0].clientWidth * (window.devicePixelRatio || 1) > 450 ? "hero5x/" : "hero5/"; }
 function warm(name) {                                         // next tab: posters into the image cache, clips into the HTTP cache
@@ -1765,7 +1762,7 @@ if (auto.on) {
 showScene(curScene, "init");
 tiles.forEach(t => [t.querySelector(".codebtn"), t.querySelector("video")].forEach(el => el.addEventListener("click", () => {
   stopAuto();
-  loadProgram(t.dataset.k, HOME[t.dataset.k][0], false);   // R4-5: a click on the tile itself opens it too (3D viewer + program)
+  loadProgram(t.dataset.k, HOME[t.dataset.k][0], false);   // a click on the tile itself opens it too (3D viewer + program)
   document.getElementById("program").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 })));
 
@@ -1802,7 +1799,7 @@ function lines(text, re, cls) {
 }
 const P = { key: null, tl: [], py: document.getElementById("ppy"), urdf: document.getElementById("purdf"), v: document.getElementById("pvideo"),
             active: -2, pyLines: [], urLines: [], auto: 0, last: 0, vis: false, src: null };
-P.video = P.v;                                               // P.v: the clip, or the 3D viewer's clock (R4-5)
+P.video = P.v;                                               // P.v: the clip, or the 3D viewer's clock
 function linkLines(src, child) {
   const q = [`"${child}"`, `'${child}'`], hits = [];
   src.split("\n").forEach((ln, i) => { if (q.some(x => ln.includes(x))) hits.push(i); });
@@ -2016,8 +2013,8 @@ async function loadProgram(key, scene, featured) {
   else if (reduce || STATIC) { setActive(0); }
   attach3D(key);
 }
-// ------------------------------------------------------------ R4-5: interactive 3D viewer of the program's asset (three.js r170, on demand)
-// assets/v2/viewer/model/<key>.json (the GLB in base64; the host serves no .glb) holds the simulation package's own visual meshes, joints, ranges and couplings (export_glb.py).
+// ------------------------------------------------------------ interactive 3D viewer of the program's asset (three.js r170, on demand)
+// assets/v2/viewer/model/<key>.json (the GLB in base64; the host serves no .glb) holds the simulation package's own visual meshes, joints, ranges and couplings.
 // Drag = orbit, wheel / pinch = zoom (the wheel only after a click on the viewer, so the page still scrolls over it), a slider
 // per driven joint, play = the open/close loop (joints one after another, as in the program clips), a click on a part
 // highlights it and its code.  The part walk and the motion drive the viewer through a clock that stands in for the clip (P.v).
@@ -2168,10 +2165,10 @@ if (reduce) P.v.controls = true;
 })();
 requestAnimationFrame(tick);
 
-// ------------------------------------------------------------ chart point tooltips (Ziyao 12-04 21:50): hover, focus or tap a point
-// and a box AT that point gives its configuration and value (the lines of its <title>, written by page_numbers.py).  The
+// ------------------------------------------------------------ chart point tooltips: hover, focus or tap a point
+// and a box AT that point gives its configuration and value (the lines of its <title>).  The
 // nearest point within 24 px wins, so targets are larger than the marks; the point gets a ring; the box stays inside the
-// chart box (figure.chartbox or .minichart).  The mini chart in the first view: a click elsewhere opens the full charts.
+// chart box (figure.chartbox or the hero chart).
 (function () {
   const svgs = [...document.querySelectorAll("svg.chart")].filter(s => s.querySelector(".pt[data-y]"));
   let open = null;                                            // [svg, point] of the box on screen
@@ -2381,7 +2378,7 @@ function onView(el, fn, th = 0.4) {
   const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { fn(false); o.disconnect(); } }, { threshold: th });
   o.observe(el);
 }
-const HC = document.querySelector(".herochart");             // round 4: the hero chart draws itself in once it is in view
+const HC = document.querySelector(".herochart");             // the hero chart draws itself in once it is in view
 if (HC) onView(HC, () => HC.classList.add("on"), 0.35);
 onView(document.querySelector(".stats"), still => {
   if (still) return;
@@ -2409,7 +2406,7 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
   onView(document.getElementById("term"), () => { ls.forEach((l, i) => setTimeout(() => l.classList.add("on"), 380 * i)); }, 0.3);
 })();
 
-// ------------------------------------------------------------ R4-3: the simulation walk-through (one real run, step by step).
+// ------------------------------------------------------------ the simulation walk-through (one real run, step by step).
 // A step that has not been reached is a faint placeholder and becomes visible when it scrolls into view (and stays visible);
 // the sticky bar shows the current step, and back / next or a step number jump there.  Reduced motion, ?static and no JS: all
 // steps are shown at once.
@@ -2468,7 +2465,7 @@ document.getElementById("theme").addEventListener("click", () => {
 })();
 </script>
 <script>
-// ------------------------------------------------------------ animated method figure (method/build_method.py)
+// ------------------------------------------------------------ animated method figure
 (function () {
   "use strict";
   // Animated method figure: one loop of the paper's Figure 2 (round 0 fails, the report goes back, round 1 passes, the

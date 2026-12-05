@@ -1,6 +1,6 @@
-// RoboCodeVerse project page: interactive 3D viewer of one generated asset (round 4, R4-5, 2026-12-05).
-// Loads the asset's GLB (exported from the simulation package the verifier tests: same meshes, same joints and ranges, see
-// export_glb.py), shows it on a white floor with a light grid and a soft shadow (dark theme: dark floor, faint grid), lets the
+// RoboCodeVerse project page: interactive 3D viewer of one generated asset.
+// Loads the asset's GLB (exported from the simulation package the verifier tests: same meshes, same joints and ranges),
+// shows it on a white floor with a light grid and a soft shadow (dark theme: dark floor, faint grid), lets the
 // reader orbit / zoom, poses the joints (with the package's joint couplings), tints one part and picks parts under the pointer.
 // Uses three.js r170 (MIT; three.module.min.js and OrbitControls.js sit next to it).  The GLB is read by readGLB() below: the
 // exporter writes one small fixed subset of glTF 2.0 (TRS nodes, one triangle primitive per mesh, KHR_mesh_quantization int16
@@ -151,7 +151,7 @@ export function createViewer(host, opts = {}) {
     S.drive.forEach((d, i) => { const j = S.joints[d.joint]; if (j) setQ(d.joint, j.ref + d.target * (fr[i] || 0)); });
   }
   function ease(t) { t = Math.min(1, Math.max(0, t)); return 0.5 - 0.5 * Math.cos(Math.PI * t); }
-  function timeline() {                                         // render_asset_clip.seq_states(): rest, each joint opens and stays, all close
+  function timeline() {                                         // as in the clips: rest, each joint opens and stays, all close
     const fps = 24, nrest = 10, nopen = 24, nhold = 8, nclose = 30, n = S.drive.length, spans = [];
     let f = nrest;
     for (let i = 0; i < n; i++) { spans.push([f, f + nopen - 1]); f += nopen + nhold; }
@@ -319,7 +319,7 @@ export function createViewer(host, opts = {}) {
     S.centre = lo.clone().add(hi).multiplyScalar(0.5);
     S.floor = ex.floor;
     S.ext = Math.max(hi.x - lo.x, hi.y - lo.y);
-    const cells = [0.05, 0.1, 0.2, 0.25, 0.5, 1.0];             // same rule as the clips' floor (render_asset_clip.apply_look)
+    const cells = [0.05, 0.1, 0.2, 0.25, 0.5, 1.0];             // same rule as the clips' floor
     S.cell = cells.reduce((a, c) => Math.abs(Math.log(c / Math.max(S.ext / 4, 1e-3))) < Math.abs(Math.log(a / Math.max(S.ext / 4, 1e-3))) ? c : a);
     const R = lo.distanceTo(hi) / 2;
     ground.scale.set(R * 14, R * 14, 1); ground.position.set(S.centre.x, S.centre.y, S.floor);
