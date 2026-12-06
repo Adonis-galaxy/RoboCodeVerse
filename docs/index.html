@@ -711,163 +711,345 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .wm-robo, .brand .wm-robo { background: var(--wm-robo-g); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-right: 0.04em; margin-right: -0.04em; }
 @media (forced-colors: active) { .wm-robo, .brand .wm-robo, .grad-text, .brand span { background: none; color: CanvasText; -webkit-text-fill-color: currentColor; } }
 @media print { .wm-robo, .brand .wm-robo { background: none; color: var(--wm-robo); -webkit-text-fill-color: currentColor; } }
-/* "Simulation in the asset generation loop" as the paper's pipeline: description -> planner -> coding LLM -> MuJoCo tests ->
-   structured feedback -> sim-ready asset, each stage a moving visual and a short label, sentences behind an (i) (hover, focus
-   or tap).  Without JS every stage and the five tests are shown in order; with JS the stages light up one after another. */
-.pipe { position: relative; display: grid; gap: 10px; }
-.pl-bar { display: none; }
-.pipe.live .pl-bar { display: flex; justify-self: end; gap: 6px; }
-.pl-bar button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink-soft); font: 600 13px/1 var(--font-display); cursor: pointer; }
-.pl-bar button[hidden] { display: none; }
-.pl-bar button:hover { border-color: var(--acc); color: var(--ink); }
-.pl-play i { width: 10px; height: 10px; display: inline-block; background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%); }
-.pl-play[aria-pressed="true"] i { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.pl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 16px; }
-.pst, .ptest, .puse { position: relative; min-width: 0; }
-.pst { grid-row: 2; display: grid; align-content: start; gap: 8px; padding: 8px 8px 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); cursor: default; }
-.pst::after { content: ""; position: absolute; right: -12px; top: 38%; width: 7px; height: 7px; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); opacity: 0.7; }
-.pst.s6::after { display: none; }
-.pv { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--vid-bg); }
-.pv video, .pt-v video, .pu-v video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pl-h { display: flex; align-items: center; gap: 7px; min-width: 0; padding-right: 24px; }
-.pl-h h3, .pl-h h4 { margin: 0; font-family: var(--font-display); font-size: 15px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; min-width: 0; }
-.pn { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); font: 700 12px/1 var(--font-display); }
-.pn.sm { width: 20px; height: 20px; font-size: 11px; background: var(--chip); color: var(--ink-soft); border: 1px solid var(--rule); }
-.pst.s4 .pn, .pst.s5 .pn { background: var(--grad); color: #fff; }
-/* (i): a native <details>; JS floats the text under its card, inside the viewport */
-.pi summary { position: absolute; right: 8px; bottom: 10px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; list-style: none; cursor: pointer; color: var(--muted); background: var(--surface); font: italic 600 12px/1 Georgia, serif; margin: 0; }
-.pi summary::-webkit-details-marker { display: none; }
-.pi summary:hover, .pi[open] summary { border-color: var(--acc); color: var(--acc); }
-.pi[open] summary { background: var(--acc); color: #fff; }
-.pi > p { margin: 6px 0 0; font-family: var(--font-display); font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
-.pipe.float .pi > p, .pl-use.float .pi > p { position: absolute; z-index: 12; width: min(300px, calc(100vw - 32px)); margin: 0; padding: 10px 12px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--acc) 40%, var(--rule)); border-radius: 10px; box-shadow: var(--shadow); }
-.popen { z-index: 11; }
+/* m2: "Simulation in the asset generation loop" as one band, after the paper's method figure (draft 2026-12-06, built by
+   _src/method2/build_method2.py).  Description -> planner -> coding LLM; the coding LLM and the MuJoCo tests form the loop
+   (build down, structured feedback up and back to the coding LLM); pass + guard -> the sim-ready asset, whose arrow goes down
+   and forks into the two robot-learning panels.  The arrows are CSS boxes in the grid tracks between the cards (direction from
+   --h: 1 horizontal / 0 vertical and --rev: 1 reversed), so the layout holds without JS; with JS the parts light up in turn.
+   Every selector is scoped under .m2; sentences sit behind the page's (i) (details.xi). */
+@property --m2p { syntax: "<number>"; inherits: false; initial-value: 0; }
+.m2 { --m2-gap: 30px; --m2-pass: 82px; --m2-aw: 214px; --m2-pad: 20px; --m2-rg: 62px; --m2-vh: 124px; --m2-np: 8px;
+      --m2-red: var(--coral); --m2-grn: var(--green);
+      position: relative; display: grid; min-width: 0; }
+.m2 h3, .m2 h4 { margin: 0; font-family: var(--font-display); line-height: 1.2; letter-spacing: -0.01em; }
+/* the band: one panel on a faint blueprint grid */
+.m2-band { position: relative; display: grid; min-width: 0;
+  grid-template-columns: [c1] minmax(0, 1fr) [g1] var(--m2-gap) [c2] minmax(0, 1fr) [g2] var(--m2-gap) [c3] minmax(0, 1fr) [g3] var(--m2-gap) [c4] minmax(0, 1fr) [g4] var(--m2-pass) [c5] var(--m2-aw) [ce];
+  grid-template-rows: [r1] auto [rg] var(--m2-rg) [r2] auto [re];
+  padding: var(--m2-pad); border: 1px solid var(--rule); border-radius: 22px; box-shadow: var(--shadow);
+  background:
+    radial-gradient(90% 80% at 18% 0%, color-mix(in srgb, var(--acc) 8%, transparent), transparent 62%),
+    radial-gradient(60% 70% at 100% 100%, color-mix(in srgb, var(--cyan) 7%, transparent), transparent 60%),
+    linear-gradient(color-mix(in srgb, var(--grid) 55%, transparent) 1px, transparent 1px) -1px -1px / 24px 24px,
+    linear-gradient(90deg, color-mix(in srgb, var(--grid) 55%, transparent) 1px, transparent 1px) -1px -1px / 24px 24px,
+    color-mix(in srgb, var(--surface) 60%, var(--bg)); }
+.m2-band > * { min-width: 0; }
+/* cards */
+.m2-n { position: relative; display: grid; grid-template-rows: auto auto; align-content: start; gap: 7px; padding: var(--m2-np); background: var(--surface); border: 1px solid var(--rule); border-radius: 15px; box-shadow: var(--shadow); cursor: default; }
+.m2-v { position: relative; height: var(--m2-vh); border-radius: 10px; overflow: hidden; }
+.m2-h { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 1px 0 2px; }
+.m2-h h3 { font-size: 14.5px; font-weight: 700; min-width: 0; }
+.m2-h h4 { font-size: 13.5px; font-weight: 650; min-width: 0; }
+.m2-h .xi { margin-left: auto; }
+.m2-ic { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--acc); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.m2-ic-red { stroke: var(--m2-red); }
+/* the LLM tag hangs just under the description card, in the empty gap below it */
+.m2-tag { position: absolute; left: 7px; right: 4px; top: calc(100% + 7px); margin: 0; display: flex; gap: 4px; align-items: flex-start; font: 500 11px/1.3 var(--font-display); color: var(--muted); }
+.m2-tag svg { flex: none; width: 12px; height: 12px; margin-top: 1px; fill: var(--vio); }
+/* description: typed */
+.m2-v-desc { display: grid; align-items: center; background: color-mix(in srgb, var(--acc) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--rule)); }
+.m2-quote { margin: 0; padding: 8px 10px; font: italic 12px/1.32 var(--font-body); color: var(--ink); }
+.m2-quote.typing span::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: var(--acc); animation: m2-blink 0.8s steps(1) infinite; }
+@keyframes m2-blink { 50% { opacity: 0; } }
+/* planner: a kinematic tree whose joints move */
+.m2-v-plan { display: grid; place-items: center; background: color-mix(in srgb, var(--chip) 60%, var(--surface)); border: 1px solid var(--rule); }
+.m2-plan-svg { display: block; width: 100%; height: 100%; padding: 4px 3px 2px; font-family: var(--font-display); }
+.m2-plan-svg .nd { fill: var(--surface); stroke: var(--rule); stroke-width: 1.4; }
+.m2-plan-svg .nd.root { stroke: color-mix(in srgb, var(--acc) 55%, var(--rule)); }
+.m2-plan-svg .nt { fill: var(--ink); font-size: 12.5px; font-weight: 700; }
+.m2-plan-svg .nl { fill: var(--ink); font-size: 11.5px; font-weight: 650; }
+.m2-plan-svg .jt { fill: var(--muted); font-size: 10px; }
+.m2-plan-svg .nx { font-size: 9.5px; font-weight: 600; }
+.m2-plan-svg .jt.pm { font-size: 10px; }
+.m2-plan-svg .ed { fill: none; stroke: color-mix(in srgb, var(--acc) 60%, var(--rule)); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 100 100; stroke-dashoffset: 0; }
+.m2-plan-svg .gl .fix { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; }
+.m2-plan-svg .gl .mv { fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform-box: view-box; }
+.m2-plan-svg .g-drw .mv { fill: color-mix(in srgb, var(--acc) 22%, transparent); stroke-width: 2; }
+.m2-plan-svg .hg { fill: var(--surface); stroke: var(--acc); stroke-width: 1.6; }
+.m2-plan-svg .g-door .mv { transform-origin: 13px 77px; animation: m2-door 3.2s ease-in-out infinite; }
+.m2-plan-svg .g-drw .mv { animation: m2-slide 3.2s ease-in-out infinite 0.4s; }
+.m2-plan-svg .g-knb .mv { transform-origin: 19px 114px; animation: m2-knob 3.2s ease-in-out infinite 0.8s; }
+.m2-plan-svg .g-rck .mv { animation: m2-slide 3.2s ease-in-out infinite 1.2s; }
+@keyframes m2-door { 0%, 15% { transform: rotate(0); } 45%, 65% { transform: rotate(78deg); } 95%, 100% { transform: rotate(0); } }
+@keyframes m2-slide { 0%, 15% { transform: translateX(0); } 45%, 65% { transform: translateX(-7px); } 95%, 100% { transform: translateX(0); } }
+@keyframes m2-knob { 0%, 15% { transform: rotate(0); } 45%, 65% { transform: rotate(150deg); } 95%, 100% { transform: rotate(0); } }
+/* code and report: dark panes, text that runs in; the code pane shows the end of the program (the joint and its fix) */
+.m2-v-code, .m2-v-rep { background: #0e1122; border: 1px solid #23284a; }
+.m2-pre { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 8px 0; font-family: var(--font-mono); color: #d7dbf2; font-size: 9.4px; line-height: 1.5; }
+.m2-pre .l { display: block; flex: none; padding: 0 9px; white-space: pre; min-height: 1.5em; }
+.m2-codep { -webkit-mask-image: linear-gradient(180deg, transparent 6px, #000 34px); mask-image: linear-gradient(180deg, transparent 6px, #000 34px); }
+.m2-rep { justify-content: center; font-size: 9.8px; line-height: 1.42; }
+.m2-rep .l { white-space: pre-wrap; overflow-wrap: anywhere; }
+.m2-pre .c { color: #6f76a0; font-style: italic; }
+.m2-pre .f { color: #a9adff; font-size: 0.92em; letter-spacing: 0.03em; }
+.m2-pre .hl { background: rgba(141, 145, 250, 0.18); box-shadow: inset 3px 0 0 #8d91fa; }
+.m2-pre .del { background: rgba(255, 122, 88, 0.13); box-shadow: inset 3px 0 0 #ff7a58; color: #ffc2b0; }
+.m2-pre .add { background: rgba(62, 208, 138, 0.13); box-shadow: inset 3px 0 0 #3ed08a; color: #b9f3d3; }
+.m2-pre .bad { color: #ff9a7f; } .m2-pre .fix { color: #7fe0ad; }
+.m2-codep .o0 { display: none; }
+.m2.live:not(.r1) .m2-codep .o0 { display: block; }
+.m2.live:not(.r1) .m2-codep .o1 { display: none; }
+.m2.r1 .m2-codep .add { animation: m2-flash 1.2s ease 2; }
+@keyframes m2-flash { 50% { background: rgba(62, 208, 138, 0.38); } }
 /* chips on the visuals */
-.pl-rnd { position: absolute; font: 650 11.5px/1.2 var(--font-display); color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
-.pl-rnd.tr { top: 7px; right: 7px; } .pl-rnd.tl { top: 7px; left: 7px; }
-.pl-rnd b { font-weight: 650; display: inline-flex; align-items: center; gap: 5px; }
-.pl-rnd i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.pl-rnd i.ok { background: #3ed08a; } .pl-rnd i.no { background: #ff7a58; }
-.pl-rnd .r1t { display: none; }
-.pipe.r1 .pl-rnd .r0t { display: none; } .pipe.r1 .pl-rnd .r1t { display: inline-flex; }
-.pl-tog { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font: inherit; }
-.pl-tog span { width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.25s; }
-.pl-tog[aria-expanded="false"] span { transform: rotate(-45deg); }
-.pl-tog:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
-/* 1 description: typed */
-.pv-desc { display: grid; align-items: center; background: color-mix(in srgb, var(--acc) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--rule)); }
-.pl-quote { margin: 0; padding: 9px 11px; font-family: var(--font-body); font-style: italic; font-size: 12.6px; line-height: 1.32; color: var(--ink); }
-.pl-quote.typing span::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: var(--acc); animation: pl-blink 0.8s steps(1) infinite; }
-@keyframes pl-blink { 50% { opacity: 0; } }
-/* 2 planner: a kinematic tree whose joints move */
-.pv-plan { background: color-mix(in srgb, var(--chip) 60%, var(--surface)); border: 1px solid var(--rule); }
-.pl-plan { display: block; width: 100%; height: 100%; font-family: var(--font-display); }
-.pl-plan .nd { fill: var(--surface); stroke: var(--rule); stroke-width: 1.4; }
-.pl-plan .nd.root { stroke: color-mix(in srgb, var(--acc) 55%, var(--rule)); }
-.pl-plan .nt { fill: var(--ink); font-size: 11.5px; font-weight: 700; }
-.pl-plan .nl { fill: var(--ink); font-size: 9.8px; font-weight: 650; }
-.pl-plan .jt { fill: var(--muted); font-size: 8.8px; }
-.pl-plan .nx { font-size: 8.4px; font-weight: 600; }
-.pl-plan .jt.pm { font-size: 9px; }
-.pl-plan .ed { fill: none; stroke: color-mix(in srgb, var(--acc) 60%, var(--rule)); stroke-width: 1.6; stroke-linejoin: round; }
-.pl-plan .gl .fix { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; }
-.pl-plan .gl .mv { fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform-box: view-box; }
-.pl-plan .g-drw .mv { fill: color-mix(in srgb, var(--acc) 22%, transparent); stroke-width: 2; }
-.pl-plan .hg { fill: var(--surface); stroke: var(--acc); stroke-width: 1.6; }
-.pl-plan .g-door .mv { transform-origin: 12px 85px; animation: pl-door 3.2s ease-in-out infinite; }
-.pl-plan .g-drw .mv { animation: pl-slide 3.2s ease-in-out infinite 0.4s; }
-.pl-plan .g-knb .mv { transform-origin: 18px 120px; animation: pl-knob 3.2s ease-in-out infinite 0.8s; }
-.pl-plan .g-rck .mv { animation: pl-slide 3.2s ease-in-out infinite 1.2s; }
-@keyframes pl-door { 0%, 15% { transform: rotate(0); } 45%, 65% { transform: rotate(78deg); } 95%, 100% { transform: rotate(0); } }
-@keyframes pl-slide { 0%, 15% { transform: translateX(0); } 45%, 65% { transform: translateX(-7px); } 95%, 100% { transform: translateX(0); } }
-@keyframes pl-knob { 0%, 15% { transform: rotate(0); } 45%, 65% { transform: rotate(150deg); } 95%, 100% { transform: rotate(0); } }
-.pl-plan .ed { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
-.pipe.live .pst:not(.seen) .pl-plan .ed { stroke-dashoffset: 100; }
-.pipe.live .pl-plan .ed { transition: stroke-dashoffset 1.2s ease 0.2s; }
-/* 3, 5: code and report as text that runs in */
-.wk-code { margin: 0; background: #0e1122; color: #d7dbf2; border: 1px solid #23284a; border-radius: 12px; padding: 10px 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.62; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #2c3260 transparent; }
-.wk-code .l { display: block; padding: 0 14px; white-space: pre; min-height: 1.62em; }
-.wk-code .c { color: #6f76a0; font-style: italic; }
-.wk-code .f { color: #a9adff; font-size: 0.92em; letter-spacing: 0.03em; }
-.wk-code .hl { background: rgba(141, 145, 250, 0.18); box-shadow: inset 3px 0 0 #8d91fa; }
-.wk-code .del { background: rgba(255, 122, 88, 0.13); box-shadow: inset 3px 0 0 #ff7a58; color: #ffc2b0; }
-.wk-code .add { background: rgba(62, 208, 138, 0.13); box-shadow: inset 3px 0 0 #3ed08a; color: #b9f3d3; }
-.wk-code .bad { color: #ff9a7f; } .wk-code .fix { color: #7fe0ad; } .wk-code .dim { color: #8b90b3; }
-.pv-code, .pv-rep { background: #0e1122; }
-.pl-code, .pl-rep { height: 100%; border: 0; border-radius: 0; overflow: hidden; padding: 9px 0; }
-.pl-code { font-size: 9.6px; line-height: 1.5; padding-top: 28px; }
-.pl-code .l, .pl-rep .l { padding: 0 9px; min-height: 1.5em; }
-.pl-rep { font-size: 10.4px; line-height: 1.5; }
-.pl-rep .l { white-space: pre-wrap; overflow-wrap: anywhere; }
-.pl-code .o0 { display: none; }
-.pipe.live:not(.r1) .pl-code .o0 { display: block; }
-.pipe.live:not(.r1) .pl-code .o1 { display: none; }
-.pipe.live .pl-code .l, .pipe.live .pl-rep .l { transition: opacity 0.25s ease; }
-.pipe.live .pst:not(.seen) .pl-code .l, .pipe.live .pst:not(.seen) .pl-rep .l { opacity: 0; }
-.pipe.live .pst.seen .pl-code .l:nth-child(n) { transition-delay: calc(var(--n, 0) * 0.16s); }
-.pipe.r1 .pl-code .add { animation: pl-flash 1.2s ease 2; }
-@keyframes pl-flash { 50% { background: rgba(62, 208, 138, 0.38); } }
-.pl-back { display: none; position: absolute; right: 7px; top: 7px; font: 700 12px/1 var(--font-display); color: #fff; background: var(--coral); padding: 4px 7px; border-radius: 6px; }
-/* pass arc above 4 -> 6, loop below 5 -> 3 (wide screens) */
-.pl-pass, .pl-loop { position: relative; pointer-events: none; transition: opacity 0.5s; }
-.pl-pass { grid-row: 1; grid-column: 4 / 7; height: 30px; }
-.pl-loop { grid-row: 3; grid-column: 3 / 6; height: 34px; }
-.pl-pass::before, .pl-loop::before { content: ""; position: absolute; left: calc(100% / 6); right: calc(100% / 6); background-repeat: repeat-x, repeat-y, repeat-y; }
-.pl-pass::before { top: 12px; bottom: 0; border-radius: 12px 12px 0 0;
-  background-image: linear-gradient(90deg, var(--green) 50%, transparent 50%), linear-gradient(0deg, var(--green) 50%, transparent 50%), linear-gradient(0deg, var(--green) 50%, transparent 50%);
-  background-size: 12px 2px, 2px 12px, 2px 12px; background-position: 0 0, 0 0, 100% 0; }
-.pl-loop::before { top: 0; bottom: 12px; border-radius: 0 0 14px 14px;
-  background-image: linear-gradient(90deg, var(--coral) 50%, transparent 50%), linear-gradient(0deg, var(--coral) 50%, transparent 50%), linear-gradient(0deg, var(--coral) 50%, transparent 50%);
-  background-size: 12px 2px, 2px 12px, 2px 12px; background-position: 0 100%, 0 0, 100% 0; }
-.pl-pass::after { content: ""; position: absolute; right: calc(100% / 6 - 5px); bottom: -4px; border: 6px solid transparent; border-top: 8px solid var(--green); border-bottom: 0; }
-.pl-loop::after { content: ""; position: absolute; left: calc(100% / 6 - 5px); top: -4px; border: 6px solid transparent; border-bottom: 8px solid var(--coral); border-top: 0; }
-.pl-pass span, .pl-loop span { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; padding: 0 9px; background: var(--bg); font: 600 12px/1.4 var(--font-mono); white-space: nowrap; }
-.pl-pass span { top: 3px; color: var(--green); }
-.pl-pass svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.pl-loop span { bottom: 3px; color: var(--coral); }
-.pipe.loop .pl-loop::before { animation: pl-ants-l 1.1s linear infinite; }
-.pipe.r1 .pl-pass::before { animation: pl-ants-p 1.1s linear infinite; }
-@keyframes pl-ants-l { to { background-position: -12px 100%, 0 -12px, 100% 12px; } }
-@keyframes pl-ants-p { to { background-position: 12px 0, 0 -12px, 100% 12px; } }
-.pipe.live:not(.loop) .pl-loop, .pipe.live:not(.r1) .pl-pass { opacity: 0.22; }
-/* the five tests, under stage 4 */
-.ptests { grid-row: 4; grid-column: 1 / -1; display: grid; grid-template-rows: 1fr; margin-top: 4px; transition: grid-template-rows 0.6s ease; }
-.pt-in { min-height: 0; overflow: hidden; }
-.ptests.done .pt-in, .pipe:not(.live) .pt-in { overflow: visible; }
-.pt-list { position: relative; list-style: none; margin: 10px 0 2px; padding: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
-  border: 1px solid color-mix(in srgb, var(--green) 45%, var(--rule)); border-radius: 16px; background: color-mix(in srgb, var(--green) 5%, var(--surface)); }
-.pt-list::before { content: ""; position: absolute; top: -9px; left: calc((100% - 32px) * 3.5 / 6 + 16px - 8px); width: 16px; height: 16px; transform: rotate(45deg); border-left: 1px solid color-mix(in srgb, var(--green) 45%, var(--rule)); border-top: 1px solid color-mix(in srgb, var(--green) 45%, var(--rule)); background: color-mix(in srgb, var(--green) 5%, var(--surface)); }
-.ptest { display: grid; gap: 7px; align-content: start; padding-bottom: 2px; }
-.ptest .pi summary { right: 0; bottom: 1px; }
-.ptest .pl-h { padding-right: 24px; }
-.pt-v { position: relative; margin: 0; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--vid-bg); }
-.pt-mk { position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--font-display); color: #fff; }
-.pt-mk.ok { background: var(--green); } .pt-mk.no { background: var(--coral); }
-.pt-g { position: absolute; left: 7px; top: 7px; display: grid; justify-items: center; font: italic 700 12px/1 Georgia, serif; color: #fff; background: rgba(10, 12, 24, 0.6); padding: 3px 6px 15px; border-radius: 6px; }
-.pt-g::after { content: ""; position: absolute; bottom: 4px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top: 6px solid #fff; animation: pl-g 1.2s ease-in-out infinite; }
-@keyframes pl-g { 50% { transform: translateY(3px); } }
-.pipe.live .pst { transition: opacity 0.6s ease, filter 0.6s ease, box-shadow 0.3s ease; }
-.pipe.live .pst:not(.seen):not(.popen) { opacity: 0.3; filter: saturate(0); }
-.pipe.live .pst.cur { box-shadow: 0 0 0 2px var(--acc), var(--shadow); }
-.pipe.live .ptests:not(.on) { grid-template-rows: 0fr; }
-.pipe.live .ptest { transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(0.35s + var(--i) * 0.75s); }
-.pipe.live .ptests:not(.shown) .ptest { opacity: 0; transform: translateY(10px); }
-.pipe.live .ptest .pt-mk { transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(0.85s + var(--i) * 0.75s); }
-.pipe.live .ptests:not(.shown) .ptest .pt-mk { transform: scale(0); }
-/* robot learning on the assets: two small panels */
-.pl-use { display: grid; gap: 8px; margin-top: 6px; }
-.pl-use-k { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); }
-.pl-use-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 820px; }
-.puse { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
-.pu-v { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--vid-bg); }
-.pu-t { display: grid; gap: 3px; align-content: center; padding-right: 22px; }
-.pu-t h3 { margin: 0; font-size: 16px; line-height: 1.2; }
-.pu-s { font-family: var(--font-display); font-size: 13px; color: var(--muted); }
-.pu-go { margin-top: 4px; font-family: var(--font-display); font-size: 13px; font-weight: 600; text-decoration: none; width: fit-content; }
-.pu-go:hover { text-decoration: underline; }
-.puse .pi summary { right: 8px; top: 8px; bottom: auto; }
-.pl-spd { position: absolute; top: 7px; left: 7px; font: 700 11.5px/1.2 var(--font-display); font-variant-numeric: tabular-nums; color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 3px 7px; border-radius: 999px; pointer-events: none; }
-/* what the loop changes */
+.m2-rnd, .m2-chip, .m2-spd { position: absolute; top: 7px; font: 650 11.5px/1.2 var(--font-display); color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+.m2-rnd { right: 7px; } .m2-chip, .m2-spd { left: 7px; }
+.m2-rnd b { font-weight: 650; display: inline-block; }
+.m2-rnd .r0t { display: none; }
+.m2.live:not(.r1) .m2-rnd .r0t { display: inline-block; } .m2.live:not(.r1) .m2-rnd .r1t { display: none; }
+.m2.live.r1 .m2-rnd .r1t { animation: m2-pop 0.5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes m2-pop { from { transform: scale(0.4); opacity: 0; } }
+.m2-chip { display: inline-flex; align-items: center; gap: 5px; }
+.m2-chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #3ed08a; }
+.m2-spd { font-weight: 700; font-variant-numeric: tabular-nums; padding: 3px 7px; border-radius: 999px; }
+/* arrows: a shaft (.ln) from tail to head, a filled overlay that grows when lit, a head, and a token (.tk) that flies once */
+.m2-ar { --h: 1; --rev: 0; --a: 3px; --b: 11px; --c: var(--acc); --f: 1; position: relative; display: block; pointer-events: none; }
+.m2-ar.m2-red { --c: var(--m2-red); } .m2-ar.m2-grn { --c: var(--m2-grn); }
+.m2-ar .ln { position: absolute; display: block; border-radius: 2px; background: color-mix(in srgb, var(--c) 22%, var(--rule));
+  left: calc(var(--h) * (var(--a) + var(--rev) * (var(--b) - var(--a))) + (1 - var(--h)) * (50% - 1px));
+  right: calc(var(--h) * (var(--b) - var(--rev) * (var(--b) - var(--a))) + (1 - var(--h)) * (50% - 1px));
+  top: calc((1 - var(--h)) * (var(--a) + var(--rev) * (var(--b) - var(--a))) + var(--h) * (50% - 1px));
+  bottom: calc((1 - var(--h)) * (var(--b) - var(--rev) * (var(--b) - var(--a))) + var(--h) * (50% - 1px)); }
+.m2-ar .ln::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c);
+  transform-origin: calc(var(--h) * var(--rev) * 100% + (1 - var(--h)) * 50%) calc((1 - var(--h)) * var(--rev) * 100% + var(--h) * 50%);
+  scale: calc(1 - var(--h) * (1 - var(--f))) calc(1 - (1 - var(--h)) * (1 - var(--f))); }
+.m2-ar .hd { position: absolute; display: block; width: 11px; height: 11px; background: var(--c); clip-path: polygon(0 0, 100% 50%, 0 100%);
+  left: calc(var(--h) * (1 - var(--rev)) * (100% - 11px) + (1 - var(--h)) * (50% - 5.5px));
+  top: calc((1 - var(--h)) * (1 - var(--rev)) * (100% - 11px) + var(--h) * (50% - 5.5px));
+  rotate: calc((1 - var(--h)) * 90deg + var(--rev) * 180deg); }
+.m2-ar .tk { --q: calc(var(--rev) + (1 - 2 * var(--rev)) * var(--m2p)); position: absolute; display: block; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; opacity: 0;
+  background: color-mix(in srgb, var(--c) 35%, #fff); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent), 0 0 14px 3px var(--c);
+  left: calc(var(--h) * var(--q) * 100% + (1 - var(--h)) * 50%); top: calc((1 - var(--h)) * var(--q) * 100% + var(--h) * 50%); }
+.m2-fork .m2-ar .tk { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 4px; background: var(--grad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 30%, transparent), 0 0 14px 2px var(--acc); }
+.m2-ar.go .tk { animation: m2-tk var(--t, 0.9s) cubic-bezier(.45, 0, .35, 1) var(--dl, 0s) both; }
+@keyframes m2-tk { 0% { --m2p: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { --m2p: 1; opacity: 0; } }
+/* row-1 arrows point at the middle of the visuals */
+.m2-a-dp, .m2-a-pc, .m2-a-fc { align-self: start; height: calc(var(--m2-vh) + 2 * var(--m2-np) + 2px); }
+.m2-a-fc { --rev: 1; }
+.m2-a-build, .m2-a-up { --h: 0; --a: 2px; --b: 12px; }
+.m2-a-up { --rev: 1; }
+/* placement on wide screens */
+.m2-desc { grid-area: r1 / c1 / rg / g1; }
+.m2-a-dp { grid-area: r1 / g1 / rg / c2; }
+.m2-plan { grid-area: r1 / c2 / rg / g2; }
+.m2-a-pc { grid-area: r1 / g2 / rg / c3; }
+.m2-code { grid-area: r1 / c3 / rg / g3; }
+.m2-a-fc { grid-area: r1 / g3 / rg / c4; }
+.m2-fb { grid-area: r1 / c4 / rg / g4; }
+.m2-a-build { grid-area: rg / c3 / r2 / g3; }
+.m2-a-up { grid-area: rg / c4 / r2 / g4; }
+.m2-loopk { grid-area: rg / c3 / r2 / g4; }
+.m2-tests { grid-area: r2 / c1 / re / g4; }
+.m2-a-pass { grid-area: r2 / g4 / re / c5; }
+.m2-asset { grid-area: r2 / c5 / re / ce; }
+/* the loop's label, in the middle of the loop */
+.m2-loopk { align-self: center; justify-self: center; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--m2-red) 45%, var(--rule)); color: var(--m2-red); font: 600 12px/1.4 var(--font-mono); white-space: nowrap; box-shadow: 0 2px 8px color-mix(in srgb, var(--m2-red) 14%, transparent); }
+.m2-loopk svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* the MuJoCo tests */
+.m2-tests { position: relative; display: grid; align-content: center; padding: 26px 14px 12px; border: 1px solid color-mix(in srgb, var(--m2-grn) 45%, var(--rule)); border-radius: 18px; background: color-mix(in srgb, var(--m2-grn) 5%, var(--surface)); box-shadow: var(--shadow); cursor: default; }
+.m2-th { position: absolute; top: -14px; left: 16px; display: flex; align-items: center; gap: 7px; z-index: 3; }
+.m2-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 9px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--m2-grn) 55%, var(--rule)); color: var(--m2-grn); box-shadow: var(--shadow); }
+.m2-pill h3 { font-size: 13.5px; font-weight: 700; color: inherit; white-space: nowrap; }
+.m2-pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.m2-tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.m2-t { position: relative; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.m2-tv { position: relative; margin: 0; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--vid-bg); }
+.m2-tv video, .m2-av video, .m2-uv video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.m2-mk { position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--font-display); color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+.m2-mk.ok { background: var(--m2-grn); } .m2-mk.no { background: var(--m2-red); }
+.m2-g { position: absolute; left: 7px; top: 7px; display: grid; justify-items: center; font: italic 700 12px/1 Georgia, serif; color: #fff; background: rgba(10, 12, 24, 0.6); padding: 3px 6px 15px; border-radius: 6px; }
+.m2-g::after { content: ""; position: absolute; bottom: 4px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top: 6px solid #fff; animation: m2-g 1.2s ease-in-out infinite; }
+@keyframes m2-g { 50% { transform: translateY(3px); } }
+.m2-scan { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.m2-scan::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 22%; opacity: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--m2-grn) 26%, transparent) 70%, color-mix(in srgb, var(--m2-grn) 55%, transparent) 96%, transparent); }
+.m2.scan .m2-scan::before { animation: m2-scan 1.5s cubic-bezier(.4, 0, .3, 1) 0.45s both; }
+@keyframes m2-scan { 0% { transform: translateX(-100%); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(460%); opacity: 0; } }
+/* pass + guard */
+.m2-a-pass { align-self: center; height: 44px; translate: 0 -13px; --a: 4px; --b: 12px; }
+.m2-passk { position: absolute; left: 50%; bottom: calc(50% + 16px); transform: translateX(-50%); font: 600 12px/1 var(--font-mono); color: var(--m2-grn); white-space: nowrap; }
+.m2-guard { position: absolute; left: calc(50% - 4px); top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1.5px solid var(--m2-grn); color: var(--m2-grn); }
+.m2-guard svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+/* the sim-ready asset: a gradient edge */
+.m2-asset { align-self: end; border: 2px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box;
+  box-shadow: 0 2px 6px rgba(17, 19, 42, 0.08), 0 26px 50px -26px color-mix(in srgb, var(--acc) 70%, transparent), 0 18px 44px -30px color-mix(in srgb, var(--cyan) 70%, transparent); }
+.m2-av { position: relative; margin: 0; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--sim-bg, #fff); }
+/* Pause / Replay */
+.m2-bar { display: none; }
+.m2.live .m2-bar { display: flex; grid-area: r1 / c5 / rg / ce; justify-self: end; align-self: start; gap: 6px; z-index: 2; }
+.m2-bar button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink-soft); font: 600 13px/1 var(--font-display); cursor: pointer; }
+.m2-bar button[hidden] { display: none; }
+.m2-bar button:hover { border-color: var(--acc); color: var(--ink); }
+.m2-play i { width: 10px; height: 10px; display: inline-block; background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%); }
+.m2-play[aria-pressed="true"] i { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+/* the fork: down from the asset, then to both uses */
+.m2-fork { --xs: calc(100% - 1px - var(--m2-pad) - var(--m2-aw) / 2); --xl: calc(25% - 4px); --xr: calc(75% + 4px); --by: 30px;
+  position: relative; z-index: 1; height: 70px; margin-top: calc(-1px - var(--m2-pad)); }
+.m2-fork .m2-ar { position: absolute; --a: 0px; --b: 0px; }
+.m2-fork .m2-ar .hd { display: none; }
+.m2-f-stem { --h: 0; left: calc(var(--xs) - 6px); width: 12px; top: 0; height: calc(var(--by) + 1px); --t: 0.45s; }
+.m2-f-bl { --rev: 1; left: calc(var(--xl) - 1px); width: calc(var(--xs) - var(--xl) + 2px); top: calc(var(--by) - 6px); height: 12px; --dl: 0.4s; --t: 0.75s; }
+.m2-f-br { --rev: 1; left: calc(var(--xr) - 1px); width: calc(var(--xs) - var(--xr) + 2px); top: calc(var(--by) - 6px); height: 12px; --dl: 0.4s; --t: 0.3s; }
+.m2-f-dl, .m2-f-dr { --h: 0; --b: 11px; top: var(--by); bottom: 0; width: 12px; --t: 0.4s; }
+.m2-f-dl { left: calc(var(--xl) - 6px); --dl: 1.1s; }
+.m2-f-dr { left: calc(var(--xr) - 6px); --dl: 0.65s; }
+.m2-fork .m2-f-dl .hd, .m2-fork .m2-f-dr .hd { display: block; }
+.m2-usek { position: absolute; left: 50%; top: var(--by); transform: translate(-50%, -50%); margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--rule)); font: 500 11.5px/1.5 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); white-space: nowrap; }
+/* the two uses */
+.m2-use { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.m2-u { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 16px; align-items: center; padding: 9px; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--shadow); cursor: default; }
+.m2-u::before { content: ""; position: absolute; left: 18px; right: 18px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--grad); }
+.m2-uv { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--vid-bg); }
+.m2-ut { display: grid; gap: 4px; align-content: center; padding-right: 26px; min-width: 0; }
+.m2-ut h3 { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 700; }
+.m2-ut h3 .m2-ic { width: 19px; height: 19px; }
+.m2-ut h3 .m2-ic circle { fill: var(--acc); stroke: none; }
+.m2-u-vla .m2-ut h3 .m2-ic circle { fill: none; stroke: var(--acc); }
+.m2-us { font-family: var(--font-display); font-size: 13.5px; color: var(--muted); }
+.m2-go { margin-top: 4px; font-family: var(--font-display); font-size: 13.5px; font-weight: 600; text-decoration: none; width: fit-content; }
+.m2-go:hover { text-decoration: underline; }
+.m2 .m2-ui { position: absolute; top: 10px; right: 10px; z-index: 2; }
+/* an open (i) lifts its card above its neighbours */
+.m2 :is(.m2-n, .m2-tests, .m2-u):has(details[open]) { z-index: 30; }
+.m2 .m2-t:has(details[open]) { z-index: 2; }
+/* ---- the run (JS adds .live; without it, with reduced motion or ?static, the final state shows) */
+.m2.live :is(.m2-n, .m2-tests, .m2-u) { transition: opacity 0.6s ease, filter 0.6s ease, box-shadow 0.35s ease, transform 0.6s ease, border-color 0.4s ease; }
+.m2.live :is(.m2-n, .m2-tests, .m2-u):not(.on) { opacity: 0.3; filter: saturate(0); }
+.m2.live :is(.m2-n, .m2-tests, .m2-u):not(.on):has(details[open]) { opacity: 1; filter: none; }
+.m2.live .m2-u:not(.on) { transform: translateY(10px); }
+.m2.live .m2-n.cur, .m2.live .m2-u.cur { box-shadow: 0 0 0 2px var(--acc), 0 0 0 8px color-mix(in srgb, var(--acc) 15%, transparent), var(--shadow); }
+.m2.live .m2-tests.cur { box-shadow: 0 0 0 2px var(--m2-grn), 0 0 0 8px color-mix(in srgb, var(--m2-grn) 15%, transparent), var(--shadow); }
+.m2.live .m2-asset.cur { box-shadow: 0 0 0 7px color-mix(in srgb, var(--acc) 16%, transparent), 0 26px 50px -26px color-mix(in srgb, var(--acc) 70%, transparent); }
+.m2.live.passed .m2-tests { border-color: color-mix(in srgb, var(--m2-grn) 80%, var(--rule)); }
+.m2.live .m2-ar:not(.on) { --f: 0; }
+.m2.live .m2-ar .ln::after { transition: scale 0.7s cubic-bezier(.4, 0, .2, 1); }
+.m2.live .m2-ar .hd { transition: opacity 0.3s ease 0.45s; }
+.m2.live .m2-ar:not(.on) .hd { opacity: 0.3; transition-delay: 0s; }
+.m2.live .m2-fork .m2-ar .ln::after { transition-duration: 0.45s; transition-delay: var(--dl, 0s); }
+.m2.live .m2-loopk, .m2.live .m2-usek, .m2.live .m2-passk, .m2.live .m2-guard { transition: opacity 0.5s ease; }
+.m2.live .m2-loopk:not(.on), .m2.live .m2-fork:not(.on) .m2-usek { opacity: 0.35; }
+.m2.live .m2-a-pass:not(.on) :is(.m2-passk, .m2-guard) { opacity: 0.35; }
+.m2.live .m2-a-pass.go .m2-guard { animation: m2-pulse 0.7s ease 0.35s; }
+@keyframes m2-pulse { 50% { transform: scale(1.25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--m2-grn) 25%, transparent); } }
+.m2.loop .m2-loopk svg { animation: m2-spin 1.4s linear infinite; }
+@keyframes m2-spin { to { rotate: 360deg; } }
+.m2.loop .m2-red .ln::after { background: repeating-linear-gradient(calc(90deg - (1 - var(--h)) * 90deg), var(--c) 0 7px, transparent 7px 11px); animation: m2-ants 0.7s linear infinite; }
+@keyframes m2-ants { to { background-position: calc(var(--h) * (1 - 2 * var(--rev)) * 11px) calc((1 - var(--h)) * (1 - 2 * var(--rev)) * 11px); } }
+/* description, planner, code, report as they light up */
+.m2.live .m2-desc:not(.on) .m2-quote span { opacity: 0.5; }
+.m2.live .m2-plan:not(.on) .m2-plan-svg .ed { stroke-dashoffset: 100; }
+.m2.live .m2-plan-svg .ed { transition: stroke-dashoffset 1.2s ease 0.2s; }
+.m2.live .m2-pre .l { transition: opacity 0.25s ease; }
+.m2.live :is(.m2-code, .m2-fb):not(.on) .m2-pre .l { opacity: 0; }
+.m2.live :is(.m2-code, .m2-fb).on .m2-pre .l { transition-delay: calc(var(--n, 0) * 0.16s); }
+/* the tests pop in one by one, then their marks */
+.m2.live .m2-t { transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease; transition-delay: calc(0.35s + var(--i) * 0.7s); }
+.m2.live:not(.t-on) .m2-t { opacity: 0; transform: translateY(10px); }
+.m2.live .m2-mk { transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(0.8s + var(--i) * 0.7s); }
+.m2.live:not(.t-on) .m2-mk { transform: scale(0); }
+.m2.scan .m2-tv { animation: m2-ok 0.5s ease both; animation-delay: calc(0.6s + var(--i) * 0.25s); }
+.m2.scan .m2-t:nth-child(2) .m2-tv { animation-delay: 0.85s; } .m2.scan .m2-t:nth-child(3) .m2-tv { animation-delay: 1.1s; }
+.m2.scan .m2-t:nth-child(4) .m2-tv { animation-delay: 1.35s; } .m2.scan .m2-t:nth-child(5) .m2-tv { animation-delay: 1.6s; }
+@keyframes m2-ok { 50% { box-shadow: inset 0 0 0 3px var(--m2-grn), 0 0 0 3px color-mix(in srgb, var(--m2-grn) 30%, transparent); } }
+/* screenshots: m2Seek(n) settles every part at once (.still); m2Seek(n, s) also stops the tokens s seconds into the step (.freeze) */
+.m2.still *, .m2.still *::before, .m2.still *::after { transition: none !important; }
+.m2.still *:not(.tk), .m2.still *::before, .m2.still *::after, .m2.still:not(.freeze) .tk { animation: none !important; }
+.m2.freeze .m2-ar.go .tk { animation-play-state: paused; animation-delay: calc(var(--dl, 0s) - var(--m2-ft, 0.45s)); }
+/* narrow wide screens: slimmer tracks so the card titles keep their width */
+@media (min-width: 1080px) and (max-width: 1199px) {
+  .m2 { --m2-gap: 24px; --m2-pass: 72px; --m2-aw: 196px; --m2-pad: 18px; }
+  .m2-h h3 { font-size: 14px; }
+}
+/* ---- stacked (tablets and phones): two columns; the loop runs code (right) -> tests -> feedback (left) -> code */
+@media (max-width: 1079px) {
+  .m2 { --m2-gap: 24px; --m2-pad: 14px; --m2-rg: 54px; --m2-vh: 196px; max-width: 640px; width: 100%; justify-self: center; }
+  .m2-band { grid-template-columns: [c1] minmax(0, 1fr) [g1] var(--m2-gap) [c2] minmax(0, 1fr) [ce];
+    grid-template-rows: [rb] auto [r1] auto [rg1] var(--m2-rg) [r2] auto [rg2] var(--m2-rg) [r3] auto [rg3] 70px [r4] auto [re]; }
+  .m2.live .m2-bar { grid-area: rb / c1 / r1 / ce; margin: -4px 0 12px; }
+  .m2-desc { grid-area: r1 / c1 / rg1 / g1; }
+  .m2-a-dp { grid-area: r1 / g1 / rg1 / c2; }
+  .m2-plan { grid-area: r1 / c2 / rg1 / ce; }
+  .m2-a-pc { grid-area: rg1 / c2 / r2 / ce; --h: 0; --a: 2px; --b: 12px; align-self: stretch; height: auto; }
+  .m2-code { grid-area: r2 / c2 / rg2 / ce; }
+  .m2-a-fc { grid-area: r2 / g1 / rg2 / c2; --rev: 0; }
+  .m2-fb { grid-area: r2 / c1 / rg2 / g1; }
+  .m2-a-build { grid-area: rg2 / c2 / r3 / ce; }
+  .m2-a-up { grid-area: rg2 / c1 / r3 / g1; }
+  .m2-loopk { grid-area: rg2 / c1 / r3 / ce; }
+  .m2-tests { grid-area: r3 / c1 / rg3 / ce; }
+  .m2-a-pass { grid-area: rg3 / c1 / r4 / ce; --h: 0; --a: 2px; --b: 12px; align-self: stretch; height: auto; translate: none; }
+  .m2-passk { left: calc(50% + 24px); bottom: auto; top: 50%; transform: translateY(-50%); }
+  .m2-guard { left: 50%; top: calc(50% - 4px); }
+  .m2-asset { grid-area: r4 / c1 / re / ce; justify-self: center; width: min(250px, 72%); }
+  .m2-tl { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 12px; }
+  .m2-t { grid-column: span 2; }
+  .m2-t:nth-child(4) { grid-column: 2 / span 2; }
+  .m2-fork { --xs: 50%; --by: 52px; height: 92px; }
+  .m2-f-stem { --t: 0.5s; }
+  .m2-f-bl, .m2-f-br { --t: 0.5s; }
+  .m2-f-br { --rev: 0; left: calc(var(--xs) - 1px); width: calc(var(--xr) - var(--xs) + 2px); }
+  .m2-f-dl, .m2-f-dr { --dl: 0.9s; }
+  .m2-usek { top: 24px; }
+  .m2-u { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
+  .m2-quote { font-size: 15px; line-height: 1.38; padding: 12px 16px; }
+  .m2-pre { font-size: 10.6px; }
+  .m2-rep { font-size: 11.6px; line-height: 1.45; }
+  .m2-ut { padding: 0 2px 2px; }
+  .m2 .m2-ui { top: 15px; right: 15px; }
+}
+@media (max-width: 560px) {
+  .m2 { --m2-gap: 20px; --m2-pad: 10px; --m2-rg: 52px; --m2-vh: 126px; --m2-np: 7px; }
+  .m2-band { border-radius: 18px; }
+  .m2-h h3 { font-size: 13.5px; }
+  .m2-h h4 { font-size: 12.5px; }
+  .m2-ic { width: 15px; height: 15px; }
+  .m2-h { gap: 5px; }
+  .m2-quote { font-size: 11.4px; line-height: 1.28; padding: 6px 8px; }
+  .m2-pre { font-size: 8.8px; }
+  .m2-rep { font-size: 9.4px; line-height: 1.38; }
+  .m2-tag { font-size: 11px; }
+  .m2-tests { padding: 24px 10px 10px; }
+  .m2-tl { column-gap: 8px; }
+  .m2-loopk { font-size: 11px; padding: 2px 9px 2px 7px; gap: 4px; }
+  .m2-loopk svg { width: 13px; height: 13px; }
+  .m2-use { gap: 12px; }
+  .m2-u { padding: 7px; }
+  .m2-ut h3 { font-size: 14px; gap: 5px; align-items: flex-start; }
+  .m2-ut h3 .m2-ic { width: 16px; height: 16px; margin-top: 1px; }
+  .m2-us, .m2-go { font-size: 12.5px; }
+  .m2-usek { font-size: 10.5px; letter-spacing: 0.08em; }
+}
+@media (max-width: 400px) {
+  .m2 { --m2-gap: 18px; --m2-pad: 9px; }
+  .m2-h { gap: 4px; padding: 0 0 0 1px; }
+  .m2-h h3 { font-size: 13px; letter-spacing: -0.015em; }
+  .m2-h h4 { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .m2-h .m2-ic { display: none; }
+  .m2-h h4 { font-size: 11px; }
+  .m2-tl { column-gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m2 *, .m2 *::before, .m2 *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .m2-ar { forced-color-adjust: none; --c: CanvasText; }
+  .m2-ar .ln { background: GrayText; }
+  .m2-ar .tk { display: none; }
+  .m2-band, .m2-n, .m2-tests, .m2-u, .m2-pill, .m2-loopk, .m2-usek, .m2-guard { border-color: CanvasText; }
+  .m2-asset { border: 2px solid CanvasText; background: Canvas; }
+  .m2-mk { border: 1px solid CanvasText; }
+  .m2-plan-svg .nd, .m2-plan-svg .ed, .m2-plan-svg .gl .fix, .m2-plan-svg .gl .mv { stroke: CanvasText; }
+  .m2-plan-svg text { fill: CanvasText; }
+  .m2.live :is(.m2-n, .m2-tests, .m2-u):not(.on) { opacity: 0.55; filter: none; }
+}
+@media print {
+  .m2-bar { display: none !important; }
+  .m2.live :is(.m2-n, .m2-tests, .m2-u, .m2-t) { opacity: 1 !important; filter: none !important; transform: none !important; }
+  .m2.live .m2-ar { --f: 1 !important; }
+}
+/* what the loop changes (carried over unchanged from the pipeline version: the gen:loopnums and gen:gates wrappers, the method figure) */
 .pl-nums { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 28px; align-items: center; margin-top: 8px; }
 .pl-nums .gates { max-width: none; }
 .wk-big { display: grid; gap: 4px; margin: 0; }
@@ -879,48 +1061,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .wk-all { margin-top: 2px; }
 .wk-all summary { margin-bottom: 0; }
 .wk-all[open] summary { margin-bottom: 14px; }
-/* narrower: stages 3 per row (tests after the row with stage 4), then 2 per row; loop and pass become badges */
-@media (max-width: 1099px) {
-  .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; row-gap: 14px; column-gap: 14px; }
-  .pl-grid { max-width: 780px; width: 100%; justify-self: center; }
-  .pipe.live .pl-bar { justify-self: center; width: 100%; max-width: 780px; justify-content: flex-end; }
-  .pl-quote { font-size: 14.5px; }
-  .pl-code { font-size: 10.6px; }
-  .pl-rep { font-size: 12px; }
-  .pst, .ptests { grid-row: auto; }
-  .pl-pass, .pl-loop { display: none; }
-  .pl-back { display: block; }
-  .pst.s3::after { display: none; }
-  .pt-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pt-list::before { left: calc((100% - 32px) / 6 + 16px - 8px); }
-  .pl-nums { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-}
-@media (max-width: 640px) {
-  .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
-  .pl-quote { font-size: 12.6px; }
-  .pl-code { font-size: 9.6px; }
-  .pl-rep { font-size: 10.4px; }
-  .pst.s3::after { display: block; }
-  .pst.s2::after, .pst.s4::after { display: none; }
-  .pt-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 10px; }
-  .pt-list::before { left: calc((100% - 24px) * 0.75 + 12px - 8px); }
-  .pl-use-g { grid-template-columns: minmax(0, 1fr); }
-  .pl-h h3 { font-size: 14.5px; }
-}
-@media (max-width: 400px) {
-  .pst { padding: 6px 6px 8px; }
-  .pst .pi summary { right: 6px; bottom: 8px; }
-  .pl-quote { font-size: 11.6px; line-height: 1.28; padding: 7px 8px; }
-  .pl-code { font-size: 8.6px; }
-  .pl-rep { font-size: 9.6px; }
-  .pl-h { gap: 5px; }
-  .pl-h h3 { font-size: 13.5px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pl-plan .gl .mv, .pt-g::after, .pipe .pl-loop::before, .pipe .pl-pass::before, .pl-code .add { animation: none !important; }
-  .pipe .pst, .pipe .ptest, .pipe .ptest .pt-mk, .ptests, .pl-plan .ed { transition: none !important; }
-}
-@media print { .pl-bar { display: none !important; } .pipe.live .pst { opacity: 1 !important; filter: none !important; } .pipe.live .ptests { grid-template-rows: 1fr !important; } .pipe.live .ptest { opacity: 1 !important; transform: none !important; } }
+@media (max-width: 1099px) { .pl-nums { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 /* author links */
 .authors .a a { color: inherit; text-decoration: none; }
 .authors .a a:hover, .authors .a a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -999,6 +1140,24 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 
 /* stat labels wrap to 1 or 2 lines; keep the three big numbers on one baseline */
 @media (min-width: 641px) { .stat .k { min-height: 3.2em; } }
+/* scaling2 layout */
+.scl2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 34px; row-gap: 6px;
+        grid-template-areas: "roll chart" "roll ccap" "num num"; align-items: start; margin-top: 8px; }
+.scl2 > .cwrap { grid-area: chart; justify-items: stretch; }
+.scl2 > .cwrap .ctabs { justify-self: center; flex-wrap: nowrap; max-width: 100%; }
+.scl2 > .cwrap .ctabs button { font-size: 13.5px; padding: 6px 12px; white-space: nowrap; }
+.scl2 > .cwrap .chartbox { max-width: none; }
+.scl2 > p.cap { grid-area: ccap; margin-top: 6px; font-size: 14px; }
+.scl2 > details { grid-area: num; margin-top: 18px; }
+.scl2 > .sroll { grid-area: roll; display: flex; flex-direction: column; gap: 10px; }
+.scl2 > .sroll h3 { margin: 0; font-size: 17px; text-align: center; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+.scl2 > .sroll .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.scl2 > .sroll p.cap { margin-top: 2px; font-size: 14px; }
+@media (max-width: 900px) {
+  .scl2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "chart" "ccap" "roll" "num"; row-gap: 10px; }
+  .scl2 > .sroll { margin-top: 18px; }
+}
+@media (max-width: 480px) { .scl2 > .cwrap .ctabs { overflow-x: auto; scrollbar-width: none; justify-self: stretch; } .scl2 > .cwrap .ctabs button { font-size: 13px; padding: 5px 10px; } }
 </style>
 </head>
 <body>
@@ -1177,100 +1336,104 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
       <p class="lede">A coding model writes each asset as a program; MuJoCo tests it and sends what fails back.</p>
       <div class="rule"></div>
     </div>
-    <div class="pipe" id="pipe">
-      <div class="pl-bar"><button type="button" class="pl-play" aria-pressed="false"><i aria-hidden="true"></i><span>Pause</span></button><button type="button" class="pl-again"><span aria-hidden="true">&#8634;</span> Replay</button></div>
-      <div class="pl-grid">
-        <div class="pl-pass" aria-hidden="true"><span><svg viewBox="0 0 40 40"><path d="M20 4 L33 9 V19 C33 27 27 33 20 36 C13 33 7 27 7 19 V9 Z"/><path d="M14 20 L18.5 24.5 L26.5 15.5"/></svg>pass</span></div>
-        <div class="pst s1" data-k="1">
-          <div class="pv pv-desc"><blockquote class="pl-quote" aria-label="Description: A standard 30-inch stainless steel freestanding gas range with four front control knobs, a drop-down oven door, and a bottom storage drawer."><span>&ldquo;A standard 30-inch stainless steel freestanding gas range with four front control knobs, a drop-down oven door, and a bottom storage drawer.&rdquo;</span></blockquote></div>
-          <div class="pl-h"><span class="pn" aria-hidden="true">1</span><h3>Description</h3></div>
-          <details class="pi"><summary aria-label="About the description"><span aria-hidden="true">i</span></summary><p>The only input is one sentence. Shown: the running example of the paper, a freestanding gas range.</p></details>
+    <div class="m2" id="m2" role="group" aria-label="The asset generation loop: a description and a plan go to a coding LLM; MuJoCo tests every round and sends structured feedback back to the coding LLM; a round that passes becomes a sim-ready asset, which trains a point-cloud policy and a VLA policy.">
+      <div class="m2-band">
+        <div class="m2-bar"><button type="button" class="m2-play" aria-pressed="false"><i aria-hidden="true"></i><span>Pause</span></button><button type="button" class="m2-again"><span aria-hidden="true">&#8634;</span> Replay</button></div>
+
+        <div class="m2-n m2-desc" data-k="1">
+          <div class="m2-v m2-v-desc"><blockquote class="m2-quote" aria-label="Description: A standard 30-inch stainless steel freestanding gas range with four front control knobs, a drop-down oven door, and a bottom storage drawer."><span>&ldquo;A standard 30-inch stainless steel freestanding gas range with four front control knobs, a drop-down oven door, and a bottom storage drawer.&rdquo;</span></blockquote></div>
+          <div class="m2-h"><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5H10l-4.5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg><h3>Description</h3><details class="xi"><summary aria-label="About the description"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>The only input is one sentence. An LLM (Gemini 4 Argon) writes the descriptions from real product-type names alone, never from test objects. Shown: the running example of the paper, a freestanding gas range.</p></div></details></div>
+          <p class="m2-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z"/></svg><span>written by an LLM from real product types</span></p>
         </div>
-        <div class="pst s2" data-k="2">
-          <div class="pv pv-plan"><svg class="pl-plan" viewBox="0 0 160 160" role="img" aria-label="The plan as a kinematic tree: the range body carries the oven door and four knobs on revolute joints, and the storage drawer and two oven racks on prismatic joints.">
-            <rect class="nd root" x="34" y="6" width="92" height="26" rx="8"/><text class="nt" x="80" y="23.5" text-anchor="middle">range body</text>
-            <path class="ed" pathLength="100" d="M80 32 V42 M42 50 V42 H118 V50 M42 94 V98 M118 94 V98"/>
-            <rect class="nd" x="5" y="50" width="74" height="44" rx="8"/><rect class="nd" x="81" y="50" width="74" height="44" rx="8"/>
-            <rect class="nd" x="5" y="98" width="74" height="44" rx="8"/><rect class="nd" x="81" y="98" width="74" height="44" rx="8"/>
-            <g class="gl g-door"><path class="fix" d="M10 86 H28"/><path class="mv" d="M12 85 V61"/><circle class="hg" cx="12" cy="85" r="2.2"/></g>
-            <g class="gl g-drw"><path class="fix" d="M86 60 V84"/><rect class="mv" x="88" y="64" width="17" height="15" rx="2"/></g>
-            <g class="gl g-knb"><circle class="fix" cx="18" cy="120" r="9"/><path class="mv" d="M18 120 V112"/></g>
-            <g class="gl g-rck"><path class="fix" d="M86 108 V132"/><path class="mv" d="M89 113 H107 M89 120 H107 M89 127 H107"/></g>
-            <text class="nl" x="33" y="69">door</text><text class="jt" x="33" y="81">revolute</text>
-            <text class="nl" x="109" y="69">drawer</text><text class="jt" x="109" y="81">prismatic</text>
-            <text class="nl" x="33" y="117">knobs<tspan class="nx" dx="2">&times;4</tspan></text><text class="jt" x="33" y="129">revolute</text>
-            <text class="nl" x="109" y="117">racks<tspan class="nx" dx="2">&times;2</tspan></text><text class="jt" x="109" y="129">prismatic</text>
-            <text class="jt pm" x="80" y="155" text-anchor="middle">+ masses, springs, mounting</text>
+        <div class="m2-ar m2-a-dp" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></div>
+
+        <div class="m2-n m2-plan" data-k="2">
+          <div class="m2-v m2-v-plan"><svg class="m2-plan-svg" viewBox="0 0 200 152" role="img" aria-label="The plan as a kinematic tree: the range body carries the oven door and four knobs on revolute joints, and the storage drawer and two oven racks on prismatic joints.">
+            <rect class="nd root" x="54" y="3" width="92" height="25" rx="8"/><text class="nt" x="100" y="20" text-anchor="middle">range body</text>
+            <path class="ed" pathLength="100" d="M100 28 V35 M51.5 42 V35 H148.5 V42 M51.5 86 V92 M148.5 86 V92"/>
+            <rect class="nd" x="6" y="42" width="91" height="44" rx="8"/><rect class="nd" x="103" y="42" width="91" height="44" rx="8"/>
+            <rect class="nd" x="6" y="92" width="91" height="44" rx="8"/><rect class="nd" x="103" y="92" width="91" height="44" rx="8"/>
+            <g class="gl g-door"><path class="fix" d="M11 78 H29"/><path class="mv" d="M13 77 V53"/><circle class="hg" cx="13" cy="77" r="2.2"/></g>
+            <g class="gl g-drw"><path class="fix" d="M108 52 V76"/><rect class="mv" x="110" y="56" width="17" height="15" rx="2"/></g>
+            <g class="gl g-knb"><circle class="fix" cx="19" cy="114" r="9"/><path class="mv" d="M19 114 V106"/></g>
+            <g class="gl g-rck"><path class="fix" d="M108 102 V126"/><path class="mv" d="M111 107 H129 M111 114 H129 M111 121 H129"/></g>
+            <text class="nl" x="35" y="61">door</text><text class="jt" x="35" y="75">revolute</text>
+            <text class="nl" x="133" y="61">drawer</text><text class="jt" x="133" y="75">prismatic</text>
+            <text class="nl" x="35" y="111">knobs<tspan class="nx" dx="2">&times;4</tspan></text><text class="jt" x="35" y="125">revolute</text>
+            <text class="nl" x="133" y="111">racks<tspan class="nx" dx="2">&times;2</tspan></text><text class="jt" x="133" y="125">prismatic</text>
+            <text class="jt pm" x="100" y="148" text-anchor="middle">+ masses, springs, mounting</text>
           </svg></div>
-          <div class="pl-h"><span class="pn" aria-hidden="true">2</span><h3>Planner</h3></div>
-          <details class="pi"><summary aria-label="About the planner"><span aria-hidden="true">i</span></summary><p>Before any code is written, a planner LLM lists the parts, the joints with their types, axes and ranges, the physical properties, and checkable requirements. The coding model and the simulator both refer to this plan.</p></details>
+          <div class="m2-h"><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></svg><h3>Planner</h3><details class="xi"><summary aria-label="About the planner"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Before any code is written, a planner LLM lists the parts, the joints with their types, axes and ranges, the physical properties, and checkable requirements. The coding model and the simulator both refer to this plan.</p></div></details></div>
         </div>
-        <div class="pst s3" data-k="3">
-          <div class="pv pv-code"><pre class="wk-code pl-code" aria-label="The program: Blender code for the oven door and the door's joint in the URDF. In round 0 the hinge origin is at y = -0.275; round 1 moves it forward to -0.316."><span class="l c"># 2. OvenDoor</span><span class="l">door_parts = []</span><span class="l">door_parts.append(make_box(&quot;door_skin_bot_main&quot;, (0.754, 0.044, 0.110), (0.000, -0.294, 0.295), mat=mat_steel))</span><span class="l">door_parts.append(make_box(&quot;door_glass_outer&quot;, (0.480, 0.008, 0.300), (0.000, -0.298, 0.500), mat=mat_tinted_glass))</span><span class="l">oven_door = join_as(&quot;oven_door&quot;, door_parts)</span><span class="l f">robot.urdf</span><span class="l">&lt;joint name=&quot;range_body_to_oven_door&quot; type=&quot;revolute&quot;&gt;</span><span class="l hl o0">  &lt;origin xyz=&quot;0 -0.275 0.22&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l del o1">&minus; &lt;origin xyz=&quot;0 -0.275 0.22&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l add o1">+ &lt;origin xyz=&quot;0 -0.316 0.222&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l">  &lt;axis xyz=&quot;1 0 0&quot;/&gt;</span></pre><span class="pl-rnd tr"><b class="r0t">round 0</b><b class="r1t">round 1</b></span></div>
-          <div class="pl-h"><span class="pn" aria-hidden="true">3</span><h3>Coding LLM</h3></div>
-          <details class="pi"><summary aria-label="About the coding model"><span aria-hidden="true">i</span></summary><p>The coding model writes the asset as a Python program: Blender geometry for every part and a URDF kinematic tree. In round 0 the oven door's hinge sits too far back; after the feedback, round 1 moves it to the front edge of the door.</p></details>
+        <div class="m2-ar m2-a-pc" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></div>
+
+        <div class="m2-n m2-code" data-k="3">
+          <div class="m2-v m2-v-code"><pre class="m2-pre m2-codep" aria-label="The program: Blender code for the oven door and the door's joint in the URDF. In round 0 the hinge origin is at y = -0.275; round 1 moves it forward to -0.316."><span class="l c"># 2. OvenDoor</span><span class="l">door_parts = []</span><span class="l">door_parts.append(make_box(&quot;door_skin_bot_main&quot;, (0.754, 0.044, 0.110), (0.000, -0.294, 0.295), mat=mat_steel))</span><span class="l">door_parts.append(make_box(&quot;door_glass_outer&quot;, (0.480, 0.008, 0.300), (0.000, -0.298, 0.500), mat=mat_tinted_glass))</span><span class="l">oven_door = join_as(&quot;oven_door&quot;, door_parts)</span><span class="l f">robot.urdf</span><span class="l">&lt;joint name=&quot;range_body_to_oven_door&quot; type=&quot;revolute&quot;&gt;</span><span class="l hl o0">  &lt;origin xyz=&quot;0 -0.275 0.22&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l del o1">&minus; &lt;origin xyz=&quot;0 -0.275 0.22&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l add o1">+ &lt;origin xyz=&quot;0 -0.316 0.222&quot; rpy=&quot;0 0 0&quot;/&gt;</span><span class="l">  &lt;axis xyz=&quot;1 0 0&quot;/&gt;</span></pre><span class="m2-rnd"><b class="r0t">round 0</b><b class="r1t">round 1</b></span></div>
+          <div class="m2-h"><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg><h3>Coding LLM</h3><details class="xi"><summary aria-label="About the coding model"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>The coding model writes the asset as a Python program: Blender geometry for every part and a URDF kinematic tree. In round 0 the oven door's hinge sits too far back; after the feedback, round 1 moves it to the front edge of the door.</p></div></details></div>
         </div>
-        <div class="pst s4" data-k="4">
-          <div class="pv"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/tests.jpg" width="360" height="360" aria-label="The five MuJoCo tests in quick succession: load, rest contacts, joint sweep, gravity and gripper."><source src="assets/pipeline/tests.mp4" type="video/mp4"></video></div>
-          <div class="pl-h"><span class="pn" aria-hidden="true">4</span><h3><button type="button" class="pl-tog" aria-expanded="true" aria-controls="ptests">MuJoCo tests<span aria-hidden="true"></span></button></h3></div>
-          <details class="pi"><summary aria-label="About the MuJoCo tests"><span aria-hidden="true">i</span></summary><p>Every round is built, exported to MuJoCo and tested. A round that passes all five tests is sim-ready. One example of each test is below.</p></details>
+        <div class="m2-ar m2-a-build" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></div>
+
+        <div class="m2-tests" data-k="4">
+          <div class="m2-th"><span class="m2-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><h3>MuJoCo tests</h3></span><details class="xi"><summary aria-label="About the MuJoCo tests"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Every round is built, exported to MuJoCo and tested. A round that passes all five tests is sim-ready. Shown: one example of each test.</p></div></details></div>
+          <ol class="m2-tl" aria-label="The five MuJoCo tests, one example each">
+            <li class="m2-t" style="--i:0">
+              <figure class="m2-tv"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/load.jpg" width="480" height="480" aria-label="MuJoCo loads the generated gas range: its parts appear one after another, one colour per part, each at the pose its kinematic tree gives it."><source src="assets/pipeline/load.mp4" type="video/mp4"></video><span class="m2-mk ok" role="img" aria-label="passes">&#10003;</span></figure>
+              <div class="m2-h"><h4>Load</h4><details class="xi"><summary aria-label="About the load test"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>MuJoCo loads the model, and every part sits where the kinematic tree puts it. Shown: the oven of round 0, one colour per part.</p></div></details></div>
+            </li>
+            <li class="m2-t" style="--i:1">
+              <figure class="m2-tv"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/rest.jpg" width="480" height="480" aria-label="A generated over-the-range microwave, body transparent: the view zooms in on its red turntable, which starts inside the blue door."><source src="assets/pipeline/rest.mp4" type="video/mp4"></video><span class="m2-mk no" role="img" aria-label="fails">&#10007;</span></figure>
+              <div class="m2-h"><h4>Rest contacts</h4><details class="xi"><summary aria-label="About the rest-contact test"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>No two parts may interpenetrate at rest. The oven never failed this test, so this is a microwave from another run: its turntable (red) starts 17.0&nbsp;mm inside the door (blue).</p></div></details></div>
+            </li>
+            <li class="m2-t" style="--i:2">
+              <figure class="m2-tv"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/sweep_r0.jpg" width="480" height="480" aria-label="Joint sweep, round 0: an actuator drives the oven door toward its open limit, and the door stops early against the storage drawer."><source src="assets/pipeline/sweep_r0.mp4" type="video/mp4"></video><span class="m2-mk no" role="img" aria-label="fails">&#10007;</span></figure>
+              <div class="m2-h"><h4>Joint sweep</h4><details class="xi"><summary aria-label="About the joint sweep"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>A position-controlled actuator drives every joint to both of its limits with gravity off. Shown: round 0, whose oven door is blocked by the storage drawer (the logged test stopped it at 19% of its range, this re-run at 17%).</p></div></details></div>
+            </li>
+            <li class="m2-t" style="--i:3">
+              <figure class="m2-tv"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/gravity.jpg" width="480" height="480" aria-label="The gas range under gravity with no actuation, in real time: nothing moves."><source src="assets/pipeline/gravity.mp4" type="video/mp4"></video><span class="m2-mk ok" role="img" aria-label="passes">&#10003;</span><span class="m2-g" aria-hidden="true">g</span></figure>
+              <div class="m2-h"><h4>Gravity</h4><details class="xi"><summary aria-label="About the gravity test"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>The asset must stay stable under gravity with no actuation. Shown: the oven of round 0 for the test's simulated time, in real time; no joint drifts.</p></div></details></div>
+            </li>
+            <li class="m2-t" style="--i:4">
+              <figure class="m2-tv"><video data-auto muted loop playsinline preload="metadata" poster="assets/v2/loop/grip_r0.jpg" width="320" height="320" aria-label="Gripper test, round 0: the gripper takes the door handle, the door moves a little and the grasp slips."><source src="assets/v2/loop/grip_r0.mp4" type="video/mp4"></video><span class="m2-mk no" role="img" aria-label="fails">&#10007;</span></figure>
+              <div class="m2-h"><h4>Gripper</h4><details class="xi"><summary aria-label="About the gripper test"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>A free-floating parallel-jaw gripper the size of a Franka Hand opens and closes every articulated part; the joint must travel at least 80% of the stroke with less than 100&nbsp;N at the grasp point. Shown: round 0, where the grasp on the door handle slips.</p></div></details></div>
+            </li>
+          </ol>
+          <i class="m2-scan" aria-hidden="true"></i>
         </div>
-        <div class="ptests on" id="ptests">
-          <div class="pt-in">
-            <ol class="pt-list" aria-label="The five MuJoCo tests, one example each">
-              <li class="ptest" style="--i:0">
-                <figure class="pt-v"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/load.jpg" width="480" height="480" aria-label="MuJoCo loads the generated gas range: its parts appear one after another, one colour per part, each at the pose its kinematic tree gives it."><source src="assets/pipeline/load.mp4" type="video/mp4"></video><span class="pt-mk ok" role="img" aria-label="passes">&#10003;</span></figure>
-                <div class="pl-h"><span class="pn sm" aria-hidden="true">1</span><h4>Load</h4></div>
-                <details class="pi"><summary aria-label="About the load test"><span aria-hidden="true">i</span></summary><p>MuJoCo loads the model, and every part sits where the kinematic tree puts it. Shown: the oven of round 0, one colour per part.</p></details>
-              </li>
-              <li class="ptest" style="--i:1">
-                <figure class="pt-v"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/rest.jpg" width="480" height="480" aria-label="A generated over-the-range microwave, body transparent: the view zooms in on its red turntable, which starts inside the blue door."><source src="assets/pipeline/rest.mp4" type="video/mp4"></video><span class="pt-mk no" role="img" aria-label="fails">&#10007;</span></figure>
-                <div class="pl-h"><span class="pn sm" aria-hidden="true">2</span><h4>Rest contacts</h4></div>
-                <details class="pi"><summary aria-label="About the rest-contact test"><span aria-hidden="true">i</span></summary><p>No two parts may interpenetrate at rest. The oven never failed this test, so this is a microwave from another run: its turntable (red) starts 17.0&nbsp;mm inside the door (blue).</p></details>
-              </li>
-              <li class="ptest" style="--i:2">
-                <figure class="pt-v"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/sweep_r0.jpg" width="480" height="480" aria-label="Joint sweep, round 0: an actuator drives the oven door toward its open limit, and the door stops early against the storage drawer."><source src="assets/pipeline/sweep_r0.mp4" type="video/mp4"></video><span class="pt-mk no" role="img" aria-label="fails">&#10007;</span></figure>
-                <div class="pl-h"><span class="pn sm" aria-hidden="true">3</span><h4>Joint sweep</h4></div>
-                <details class="pi"><summary aria-label="About the joint sweep"><span aria-hidden="true">i</span></summary><p>A position-controlled actuator drives every joint to both of its limits with gravity off. Shown: round 0, whose oven door is blocked by the storage drawer (the logged test stopped it at 19% of its range, this re-run at 17%).</p></details>
-              </li>
-              <li class="ptest" style="--i:3">
-                <figure class="pt-v"><video data-auto muted loop playsinline preload="metadata" poster="assets/pipeline/gravity.jpg" width="480" height="480" aria-label="The gas range under gravity with no actuation, in real time: nothing moves."><source src="assets/pipeline/gravity.mp4" type="video/mp4"></video><span class="pt-mk ok" role="img" aria-label="passes">&#10003;</span><span class="pt-g" aria-hidden="true">g</span></figure>
-                <div class="pl-h"><span class="pn sm" aria-hidden="true">4</span><h4>Gravity</h4></div>
-                <details class="pi"><summary aria-label="About the gravity test"><span aria-hidden="true">i</span></summary><p>The asset must stay stable under gravity with no actuation. Shown: the oven of round 0 for the test's simulated time, in real time; no joint drifts.</p></details>
-              </li>
-              <li class="ptest" style="--i:4">
-                <figure class="pt-v"><video data-auto muted loop playsinline preload="metadata" poster="assets/v2/loop/grip_r0.jpg" width="320" height="320" aria-label="Gripper test, round 0: the gripper takes the door handle, the door moves a little and the grasp slips."><source src="assets/v2/loop/grip_r0.mp4" type="video/mp4"></video><span class="pt-mk no" role="img" aria-label="fails">&#10007;</span></figure>
-                <div class="pl-h"><span class="pn sm" aria-hidden="true">5</span><h4>Gripper</h4></div>
-                <details class="pi"><summary aria-label="About the gripper test"><span aria-hidden="true">i</span></summary><p>A free-floating parallel-jaw gripper the size of a Franka Hand opens and closes every articulated part; the joint must travel at least 80% of the stroke with less than 100&nbsp;N at the grasp point. Shown: round 0, where the grasp on the door handle slips.</p></details>
-              </li>
-            </ol>
-          </div>
+        <div class="m2-ar m2-a-up m2-red" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></div>
+
+        <div class="m2-n m2-fb" data-k="5">
+          <div class="m2-v m2-v-rep"><pre class="m2-pre m2-rep" aria-label="Structured feedback for round 0: the joint sweep fails because the oven door stops at 19% of its range, blocked by the storage drawer at 5.7 mm; the gripper test fails because the grasp slips; a fix hint asks for 1 to 3 mm of clearance."><span class="l bad">&#10007; joint sweep</span><span class="l">oven_door stops</span><span class="l">at 19%, blocked by</span><span class="l">storage_drawer,</span><span class="l">depth 5.7 mm</span><span class="l bad">&#10007; gripper</span><span class="l">grasp slipped</span><span class="l fix">FIX 1-3 mm clearance</span></pre></div>
+          <div class="m2-h"><svg class="m2-ic m2-ic-red" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8.5L19 7.3v13.9H6z"/><path d="M9.5 11.5l5 5M14.5 11.5l-5 5"/></svg><h3>Structured feedback</h3><details class="xi"><summary aria-label="About the feedback"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Each failure goes back to the coding model as a report that names the links, the penetration depth, where the motion stopped and the force needed, with a fix hint. A vision-language judge also scores each round against the description. Up to six rounds.</p></div></details></div>
         </div>
-        <div class="pst s5" data-k="5">
-          <div class="pv pv-rep"><pre class="wk-code pl-rep" aria-label="Structured feedback for round 0: the joint sweep fails because the oven door stops at 19% of its range, blocked by the storage drawer at 5.7 mm; the gripper test fails because the grasp slips; a fix hint asks for 1 to 3 mm of clearance."><span class="l bad">&#10007; joint sweep</span><span class="l">oven_door stops</span><span class="l">at 19%, blocked by</span><span class="l">storage_drawer,</span><span class="l">depth 5.7 mm</span><span class="l bad">&#10007; gripper</span><span class="l">grasp slipped</span><span class="l fix">FIX 1-3 mm clearance</span></pre><span class="pl-back" aria-hidden="true">&#8634; 3</span></div>
-          <div class="pl-h"><span class="pn" aria-hidden="true">5</span><h3>Structured feedback</h3></div>
-          <details class="pi"><summary aria-label="About the feedback"><span aria-hidden="true">i</span></summary><p>Each failure goes back to the coding model as a report that names the links, the penetration depth, where the motion stopped and the force needed, with a fix hint. A vision-language judge also scores each round against the description. Up to six rounds.</p></details>
+        <div class="m2-ar m2-a-fc m2-red" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></div>
+        <div class="m2-loopk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.8v4.6h-4.6"/></svg><span>revise, &le; 6 rounds</span></div>
+
+        <div class="m2-ar m2-a-pass m2-grn" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i><span class="m2-passk">pass</span><span class="m2-guard"><svg viewBox="0 0 40 40"><path d="M20 4 L33 9 V19 C33 27 27 33 20 36 C13 33 7 27 7 19 V9 Z"/><path d="M14 20 L18.5 24.5 L26.5 15.5"/></svg></span></div>
+
+        <div class="m2-n m2-asset" data-k="8">
+          <figure class="m2-av"><video data-auto muted loop playsinline preload="metadata" poster="assets/v2/loop/grip_r1.jpg" width="320" height="320" aria-label="Gripper test, round 1: the gripper pulls the door fully open."><source src="assets/v2/loop/grip_r1.mp4" type="video/mp4"></video><span class="m2-chip"><i class="ok"></i>round 1</span></figure>
+          <div class="m2-h"><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M8.3 12.2l2.6 2.6 4.8-5.3"/></svg><h3>Sim-ready asset</h3><details class="xi"><summary aria-label="About the sim-ready asset"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Round 1 passes all five tests; here the gripper pulls the oven door fully open. Before delivery, a structure guard rejects edits a real product would not have, such as removing the glass from an oven door.</p></div></details></div>
         </div>
-        <div class="pst s6" data-k="6">
-          <div class="pv"><video data-auto muted loop playsinline preload="metadata" poster="assets/v2/loop/grip_r1.jpg" width="320" height="320" aria-label="Gripper test, round 1: the gripper pulls the door fully open."><source src="assets/v2/loop/grip_r1.mp4" type="video/mp4"></video><span class="pl-rnd tl"><b><i class="ok"></i>round 1</b></span></div>
-          <div class="pl-h"><span class="pn" aria-hidden="true">6</span><h3>Sim-ready asset</h3></div>
-          <details class="pi"><summary aria-label="About the sim-ready asset"><span aria-hidden="true">i</span></summary><p>Round 1 passes all five tests; here the gripper pulls the oven door fully open. Before delivery, a structure guard rejects edits a real product would not have, such as removing the glass from an oven door.</p></details>
-        </div>
-        <div class="pl-loop" aria-hidden="true"><span>revise, &le; 6 rounds</span></div>
       </div>
-    </div>
-    <div class="pl-use rv">
-      <p class="pl-use-k">Robot learning on the assets</p>
-      <div class="pl-use-g">
-        <div class="puse">
-          <figure class="pu-v"><video data-auto muted loop playsinline preload="metadata" poster="assets/video/roll/microwave.jpg" width="640" height="480" aria-label="Policy episode in simulation: a gripper controlled by the point-cloud policy opens the door of a held-out microwave."><source src="assets/video/roll/microwave.mp4" type="video/mp4"></video></figure>
-          <div class="pu-t"><h3>Point-cloud policy</h3><span class="pu-s">from simulator labels</span><a class="pu-go" href="#scaling">Results <span aria-hidden="true">&rarr;</span></a></div>
-          <details class="pi"><summary aria-label="About the point-cloud policy"><span aria-hidden="true">i</span></summary><p>The simulator labels each asset: where a grasp opens each part and how the part moves. A point-cloud policy trained on these labels alone opens held-out objects in simulation and on a real robot.</p></details>
+
+      <div class="m2-fork">
+        <i class="m2-ar m2-f-stem" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></i>
+        <i class="m2-ar m2-f-bl" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></i>
+        <i class="m2-ar m2-f-br" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></i>
+        <i class="m2-ar m2-f-dl" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></i>
+        <i class="m2-ar m2-f-dr" aria-hidden="true"><i class="ln"><i class="tk"></i></i><i class="hd"></i></i>
+        <p class="m2-usek">Robot learning on the assets</p>
+      </div>
+      <div class="m2-use">
+        <div class="m2-u m2-u-pc" data-k="9">
+          <figure class="m2-uv"><video data-auto muted loop playsinline preload="metadata" poster="assets/video/roll/microwave.jpg" width="640" height="480" aria-label="Policy episode in simulation: a gripper controlled by the point-cloud policy opens the door of a held-out microwave."><source src="assets/video/roll/microwave.mp4" type="video/mp4"></video></figure>
+          <div class="m2-ut"><h3><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="1.4"/><circle cx="11" cy="5.5" r="1.4"/><circle cx="16.5" cy="7" r="1.4"/><circle cx="8.5" cy="12.5" r="1.4"/><circle cx="14" cy="11.5" r="1.4"/><circle cx="19" cy="12.5" r="1.4"/><circle cx="5.5" cy="17" r="1.4"/><circle cx="11" cy="17.5" r="1.4"/><circle cx="16.5" cy="18" r="1.4"/></svg>Point-cloud policy</h3><span class="m2-us">from simulator labels</span><a class="m2-go" href="#scaling">Results <span aria-hidden="true">&rarr;</span></a></div>
+          <details class="xi m2-ui"><summary aria-label="About the point-cloud policy"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>The simulator labels each asset: where a grasp opens each part and how the part moves. A point-cloud policy trained on these labels alone opens held-out objects in simulation and on a real robot.</p></div></details>
         </div>
-        <div class="puse">
-          <figure class="pu-v"><video data-auto muted loop playsinline preload="metadata" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" width="256" height="256" aria-label="A Franka arm controlled by pi0.5, fine-tuned on MimicGen demos on generated assets, reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in."><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="pl-spd" title="Played at 1.5x speed">&times;1.5</span></figure>
-          <div class="pu-t"><h3>VLA policy (&pi;0.5)</h3><span class="pu-s">from MimicGen demos</span><a class="pu-go" href="#robot">Results <span aria-hidden="true">&rarr;</span></a></div>
-          <details class="pi"><summary aria-label="About the vision-language-action policy"><span aria-hidden="true">i</span></summary><p>Each program names the joints and regions that a task's success check reads, so MimicGen can synthesize demonstrations on every asset; &pi;0.5 is fine-tuned on them alone.</p></details>
+        <div class="m2-u m2-u-vla" data-k="9">
+          <figure class="m2-uv"><video data-auto muted loop playsinline preload="metadata" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" width="256" height="256" aria-label="A Franka arm controlled by pi0.5, fine-tuned on MimicGen demos on generated assets, reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in."><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="m2-spd" title="Played at 1.5x speed">&times;1.5</span></figure>
+          <div class="m2-ut"><h3><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h9M8.5 21v-4.2"/><circle cx="8.5" cy="15" r="1.8"/><path d="M9.8 13.7l4.4-5.2M14.2 8.5l4.3 2.3"/><circle cx="14.2" cy="8.5" r="1.5"/><path d="M18.5 10.8l1.6-1.6M18.5 10.8l.6 2.2"/></svg>VLA policy (&pi;0.5)</h3><span class="m2-us">from MimicGen demos</span><a class="m2-go" href="#robot">Results <span aria-hidden="true">&rarr;</span></a></div>
+          <details class="xi m2-ui"><summary aria-label="About the vision-language-action policy"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Each program names the joints and regions that a task's success check reads, so MimicGen can synthesize demonstrations on every asset; &pi;0.5 is fine-tuned on them alone.</p></div></details>
         </div>
       </div>
     </div>
@@ -1394,6 +1557,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
       <p class="lede">The same policy, trained only on 10 to 10,000 generated assets, keeps improving on held-out objects.</p>
       <div class="rule"></div>
     </div>
+  <div class="scl2">
 <!-- gen:scaling -->
     <div class="cwrap rv">
       <div class="seg ctabs" role="group" aria-label="Test set">
@@ -1641,9 +1805,12 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
       <p class="tcap">Mean &plusmn; s.d. over three training seeds; 95% bootstrap intervals over fixtures.</p>
     </details>
 <!-- /gen:scaling -->
-    <h3>The point-cloud policy on fixtures it has never seen</h3>
-    <div class="rgrid rv" id="rollgrid"></div>
-    <p class="cap">Trained on 10,000 generated assets; percentages are the share of the joint range opened.</p>
+    <div class="sroll rv">
+      <h3>The point-cloud policy on fixtures it has never seen</h3>
+      <div class="rgrid" id="rollgrid"></div>
+      <p class="cap">Trained on 10,000 generated assets; percentages are the share of the joint range opened.</p>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -2593,115 +2760,91 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
   onView(document.getElementById("term"), () => { ls.forEach((l, i) => setTimeout(() => l.classList.add("on"), 380 * i)); }, 0.3);
 })();
 
-// ------------------------------------------------------------ the asset generation loop as a pipeline that runs step by step.
-// The stages light up one after another while the pipeline is on screen (a stage below the fold waits until it is scrolled to);
-// the five MuJoCo tests open under stage 4, the feedback (5) runs the loop back to the coding LLM, and stage 6 shows round 1
-// passing.  Pause, replay, or a click on a stage.  Reduced motion, ?static and no JS: every stage at once.  The (i) of a card
-// opens on hover (mouse), focus or tap, one at a time, placed under its card inside the viewport.
+// ------------------------------------------------------------ m2: the asset generation loop as one band, after the paper's figure.
+// Description -> planner -> coding LLM; the coding LLM and the MuJoCo tests form the loop (build down; structured feedback up
+// and back to the coding LLM, round 0 -> round 1; the tests run again and pass); pass + guard -> the sim-ready asset, whose
+// arrow goes down and forks into the two robot-learning panels.  The parts light up in turn while the diagram is on screen
+// (a part below the fold waits until it is scrolled to); Pause, Replay, or a click on a part jumps there.  Reduced motion,
+// ?static and no JS: the final state at once (no .live).  The (i) panels are the page's details.xi (script further down).
 (function () {
-  const sec = document.getElementById("method"), pipe = document.getElementById("pipe");
-  if (!sec || !pipe) return;
-  // ---- details: hover / tap / keyboard, floated under the card
-  const infos = [...sec.querySelectorAll(".pi")];
-  const host = d => d.closest(".pst, .ptest, .puse");
-  sec.querySelectorAll(".pipe, .pl-use").forEach(el => el.classList.add("float"));
-  function place(d) {
-    const p = d.querySelector("p"), card = host(d); if (!p || !card) return;
-    const r = card.getBoundingClientRect(), W = p.offsetWidth;
-    const L = Math.max(16, Math.min(r.left, innerWidth - 16 - W));
-    p.style.left = (L - r.left) + "px"; p.style.top = (r.height + 6) + "px";
-  }
-  function shut(d) { if (d.open) d.open = false; d._hover = d._pin = false; }
-  infos.forEach(d => {
-    const s = d.querySelector("summary"), card = host(d);
-    d.addEventListener("toggle", () => {
-      if (card) card.classList.toggle("popen", d.open);
-      if (d.open) { infos.forEach(x => { if (x !== d) shut(x); }); place(d); }
-      else d._hover = d._pin = false;
-    });
-    s.addEventListener("click", e => {                         // a click on an (i) that hover opened pins it instead of closing it
-      if (d.open && d._hover) { e.preventDefault(); d._hover = false; d._pin = true; }
-      else if (!d.open) d._pin = true;
-    });
-    if (!card) return;
-    let t = 0;
-    card.addEventListener("pointerenter", e => {
-      if (e.pointerType !== "mouse" || d.open) return;
-      clearTimeout(t); t = setTimeout(() => { if (!infos.some(x => x._pin && x.open)) { d._hover = true; d.open = true; } }, 320);
-    });
-    card.addEventListener("pointerleave", e => {
-      if (e.pointerType !== "mouse") return;
-      clearTimeout(t); if (d.open && d._hover && !d._pin) shut(d);
-    });
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") infos.forEach(shut); });
-  document.addEventListener("click", e => { if (!e.target.closest(".pi")) infos.forEach(d => { if (d.open && !host(d)?.contains(e.target)) shut(d); }); });
-  addEventListener("resize", () => infos.forEach(d => { if (d.open) place(d); }));
+  const root = document.getElementById("m2");
+  if (!root) return;
+  const q = s => root.querySelector(s), qa = s => [...root.querySelectorAll(s)];
+  qa(".m2-pre .l").forEach(l => l.style.setProperty("--n", [...l.parentNode.children].indexOf(l)));
+  if (STATIC || !("IntersectionObserver" in window)) return;
 
-  // ---- the run
-  const st = [...pipe.querySelectorAll(".pst")], tests = document.getElementById("ptests"), tog = pipe.querySelector(".pl-tog");
-  const play = pipe.querySelector(".pl-play"), again = pipe.querySelector(".pl-again");
-  const quote = pipe.querySelector(".pl-quote"), qspan = quote && quote.querySelector("span"), full = qspan ? qspan.textContent : "";
-  pipe.querySelectorAll(".pl-code .l, .pl-rep .l").forEach(l => l.style.setProperty("--n", [...l.parentNode.children].indexOf(l)));
-  let userTests = null;                                       // the reader opened or closed the tests: their choice wins
-  function setTests(open) {
-    tests.classList.toggle("on", open); tog.setAttribute("aria-expanded", String(open));
-    if (open) { tests.classList.add("shown"); setTimeout(() => { if (tests.classList.contains("on")) tests.classList.add("done"); }, 650); }
-    else tests.classList.remove("done");
-  }
-  tog.addEventListener("click", () => { userTests = !tests.classList.contains("on"); setTests(userTests); });
-  if (STATIC || !("IntersectionObserver" in window)) { setTests(true); return; }
-
-  pipe.classList.add("live");
-  const DUR = [900, 3600, 2600, 3200, 6600, 4200, 0];          // time on each step (0: before step 1)
+  const END = 9;
+  // step at which each part lights up (and stays lit)
+  const LIT = [["desc", 1], ["a-dp", 2], ["plan", 2], ["a-pc", 3], ["code", 3], ["a-build", 4], ["tests", 4], ["a-up", 5], ["fb", 5],
+               ["a-fc", 6], ["loopk", 6], ["a-pass", 8], ["asset", 8], ["fork", 9], ["fork .m2-ar", 9], ["u", 9]]
+    .map(([n, i]) => [qa(".m2-" + n), i]);
+  // arrows whose token flies when a step starts
+  const GO = { 2: ".m2-a-dp", 3: ".m2-a-pc", 4: ".m2-a-build", 5: ".m2-a-up", 6: ".m2-a-fc", 7: ".m2-a-build", 8: ".m2-a-pass", 9: ".m2-fork .m2-ar" };
+  const CUR = [null, ".m2-desc", ".m2-plan", ".m2-code", ".m2-tests", ".m2-fb", ".m2-code", ".m2-tests", ".m2-asset", null];
+  const ANC = [null, ".m2-desc", ".m2-plan", ".m2-code", ".m2-tests", ".m2-fb", ".m2-code", ".m2-tests", ".m2-asset", ".m2-use"].map(s => s && q(s));
+  const DUR = [700, 2500, 2300, 2700, 4800, 3000, 2800, 2400, 2300, 0];   // time on each step (0: before step 1)
+  const play = q(".m2-play"), again = q(".m2-again");
+  const quote = q(".m2-quote"), qs = quote && quote.querySelector("span"), full = qs ? qs.textContent : "";
   let k = 0, paused = false, vis = false, timer = 0, typer = 0;
+  root.classList.add("live");
+
   function type(on) {
-    clearInterval(typer); if (!qspan) return;
-    if (!on) { qspan.textContent = full; quote.classList.remove("typing"); return; }
-    let n = 0; qspan.textContent = ""; quote.classList.add("typing");
-    typer = setInterval(() => { n += 2; qspan.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typer); quote.classList.remove("typing"); } }, 30);
+    clearInterval(typer); if (!qs) return;
+    if (!on) { qs.textContent = full; quote.classList.remove("typing"); return; }
+    let n = 0; qs.textContent = ""; quote.classList.add("typing");
+    typer = setInterval(() => { n += 2; qs.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typer); quote.classList.remove("typing"); } }, 30);
   }
-  function apply(nk) {
+  function apply(nk, fly) {
     const was = k; k = nk;
-    st.forEach((s, i) => { s.classList.toggle("seen", i < k); s.classList.toggle("cur", i === k - 1); });
+    LIT.forEach(([els, i]) => els.forEach(e => e.classList.toggle("on", k >= i)));
+    qa(".cur").forEach(e => e.classList.remove("cur"));
+    if (CUR[k]) qa(CUR[k]).forEach(e => e.classList.add("cur"));
+    qa(".m2-ar.go").forEach(e => e.classList.remove("go"));
+    if (fly && GO[k]) { void root.offsetWidth; qa(GO[k]).forEach(e => e.classList.add("go")); }   // restart the token
     if (k === 1 && was !== 1) type(true); else if (k !== 1) type(false);
-    if (userTests === null) setTests(k >= 4);
-    if (k < 4 && userTests === null) tests.classList.remove("shown");
-    pipe.classList.toggle("loop", k >= 5);
-    pipe.classList.toggle("r1", k >= 6);
-    play.hidden = k >= 6 && !timer;
+    root.classList.toggle("t-on", k >= 4);
+    root.classList.toggle("loop", k >= 5 && k <= 7);
+    root.classList.toggle("r1", k >= 6);
+    root.classList.toggle("scan", k === 7);
+    root.classList.toggle("passed", k >= 7);
+    play.hidden = k >= END && !timer;
   }
-  function ready(i) {                                          // stage i (1-based) is on screen far enough to be watched
-    const el = i === 4 ? st[3] : st[i - 1]; if (!el) return true;
+  function ready(i) {                                          // step i's part is on screen far enough to be watched
+    const el = ANC[i]; if (!el) return true;
     const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.86 && r.bottom > 40;
   }
   function tick() {
     clearTimeout(timer); timer = 0;
-    if (paused || !vis || k >= 6) { play.hidden = k >= 6; return; }
+    if (paused || !vis || k >= END) { play.hidden = k >= END; return; }
     timer = setTimeout(function step() {
       timer = 0;
       if (paused || !vis) return;
       if (!ready(k + 1)) { timer = setTimeout(step, 400); return; }
-      apply(k + 1); tick();
+      apply(k + 1, true); tick();
     }, DUR[k]);
   }
-  function setPaused(p) { paused = p; play.setAttribute("aria-pressed", String(p)); play.querySelector("span").textContent = p ? "Play" : "Pause"; if (!p) tick(); else clearTimeout(timer); }
+  function setPaused(p) { paused = p; play.setAttribute("aria-pressed", String(p)); play.querySelector("span").textContent = p ? "Play" : "Pause"; if (!p) tick(); else { clearTimeout(timer); timer = 0; } }
   play.addEventListener("click", () => setPaused(!paused));
-  again.addEventListener("click", () => { userTests = null; apply(0); play.hidden = false; setPaused(false); });
-  st.forEach((s, i) => s.addEventListener("click", e => {
-    if (e.target.closest(".pi, button, a, video[controls]")) return;
-    apply(i + 1); tick();
+  again.addEventListener("click", () => { root.classList.remove("still", "freeze"); apply(0); play.hidden = false; setPaused(false); });
+  qa("[data-k]").forEach(el => el.addEventListener("click", e => {    // a click on a part jumps to it
+    if (e.target.closest("details, button, a, video[controls]")) return;
+    let i = +el.dataset.k; if (i === 3 && k >= 6) i = 6;
+    apply(i, true); tick();
   }));
-  const narrow = matchMedia("(max-width: 1099px)");
-  addEventListener("scroll", () => {                           // a reader who scrolls past a stage sees it (stacked layouts)
-    if (k >= 6 || paused || !narrow.matches) return;
-    let j = k; st.forEach((s, i) => { if (s.getBoundingClientRect().bottom < innerHeight * 0.45) j = Math.max(j, i + 1); });
-    if (j > k) { apply(j); tick(); }
+  const narrow = matchMedia("(max-width: 1079px)");
+  addEventListener("scroll", () => {                           // stacked layout: a reader who scrolls past a part sees it lit
+    if (k >= END || paused || !narrow.matches) return;
+    let j = k; while (j < END && ANC[j + 1] && ANC[j + 1].getBoundingClientRect().bottom < innerHeight * 0.4) j++;
+    if (j > k) { apply(j, true); tick(); }
   }, { passive: true });
   new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis) tick(); else { clearTimeout(timer); timer = 0; } },
-                           { rootMargin: "-12% 0px -12% 0px", threshold: 0 }).observe(pipe);
+                           { rootMargin: "-12% 0px -12% 0px", threshold: 0 }).observe(root);
   apply(0);
-  addEventListener("beforeprint", () => { apply(6); setTests(true); });
+  addEventListener("beforeprint", () => apply(END));
+  // test hook for screenshots: jump to step n ("end" = the final state), settled, and hold there; t (seconds) = the tokens stopped
+  // t seconds into the step
+  root.m2Seek = (n, t) => { paused = true; clearTimeout(timer); timer = 0; root.classList.add("still"); root.classList.toggle("freeze", t != null);
+    if (t != null) root.style.setProperty("--m2-ft", t + "s"); apply(n === "end" ? END : n, true); };
 })();
 
 // ------------------------------------------------------------ nav highlight, theme, copy
