@@ -1068,7 +1068,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 /* the program view is an interactive 3D viewer (three.js r170 in assets/v2/viewer/, the asset's simulation meshes and joints from its GLB):
    drag = orbit, wheel / pinch = zoom (the wheel after a click on the viewer), a slider per joint, play = the open/close loop, a
    click on a part = its code.  White floor with a light grid (dark theme: dark floor, faint grid); the clips are rendered in the
-   same white look.  Without WebGL, with reduced motion, ?static or from file:// the clip is shown as before. */
+   same white look.  Without WebGL, ?static or from file:// the clip is shown (a chip says so); reduced motion keeps the still 3D view. */
 :root { --sim-bg: #ffffff; }
 .tile, .stage .screen { background: var(--sim-bg); }
 .tile video { cursor: pointer; }
@@ -1099,6 +1099,18 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .stage .screen.three .chip.tl { max-width: calc(100% - 172px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 560px) { .vtools { flex-direction: column; gap: 5px; } .vtools button { width: 30px; height: 30px; }
   .stage .screen.three .chip.tl { max-width: calc(100% - 58px); } }
+/* 12-07: the 3D view takes the pointer only once it is on screen (before that the clip shows and nothing invisible sits on it);
+   a drag never selects text; a hover hint; a status chip says when the view is still loading or is a video */
+.stage .screen { -webkit-user-select: none; user-select: none; }
+.stage .screen canvas.v3d { pointer-events: none; }
+.stage .screen.three canvas.v3d { pointer-events: auto; }
+.v3hint { position: absolute; top: 48px; right: 9px; z-index: 2; display: flex; gap: 10px; align-items: center; font: 600 11.5px/1 var(--font-display); color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 5px 9px; border-radius: 7px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.v3hint span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.v3hint svg { width: 13px; height: 13px; flex: none; }
+.stage .screen.three:hover .v3hint { opacity: 1; }
+@media (hover: none), (max-width: 560px) { .v3hint { display: none; } }
+.v3s { position: absolute; top: 9px; right: 9px; z-index: 3; font: 600 11.5px/1.2 var(--font-display); color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 4px 9px; border-radius: 7px; cursor: help; }
+.v3s[hidden], .stage .screen.three .v3s { display: none; }
 /* textpass: (i) panels */
 /* Details behind an (i): a native <details class="xi">.  The (i) is the pipeline's (i) (.pi summary), the panel is the pipeline's
    floated (i) text.  The script opens one on hover (mouse), keyboard focus or tap, keeps it inside the viewport, and closes it on
@@ -1327,6 +1339,8 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
           <span class="chip tl" id="pname"></span><span class="chip bl" id="pjoint">at rest</span>
           <div class="vtools" id="vtools" hidden><button type="button" id="vplay" aria-label="Play the joint motion" title="Play the joint motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button><button type="button" id="vreset" aria-label="Reset the view and the joints" title="Reset the view and the joints"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M1.6 2.6l1.3 3.8 3.7-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="vin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="vout" aria-label="Zoom out" title="Zoom out">&minus;</button></div>
           <span class="vwheel" id="vwheel" aria-hidden="true">click the asset first, then scroll to zoom</span>
+          <span class="v3hint" id="v3hint" aria-hidden="true"><span><svg viewBox="0 0 16 16"><path d="M13.2 8.6A5.3 5.3 0 1 1 11.4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.2 1.6v3h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>drag</span><span><svg viewBox="0 0 16 16"><rect x="4.4" y="1.4" width="7.2" height="13.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.3v2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>scroll</span><span><svg viewBox="0 0 16 16"><path d="M4 1.8l8.6 6.4-3.9.7 2.2 4.4-1.9.9-2.2-4.4L4 12.6z" fill="currentColor"/></svg>click a part</span></span>
+          <span class="v3s" id="v3s" hidden></span>
         </div>
         <div class="joints" id="pjoints" hidden><div class="jh"><span class="jchip">drag to rotate</span><details class="xi"><summary aria-label="How to use the viewer"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Drag to turn the asset, scroll or pinch to zoom, click a part to see its code. Each slider moves one joint through its range in the simulator.</p></div></details></div><div class="jl" id="pjl"></div></div>
         <p class="prompt" id="pprompt"></p>
@@ -2294,9 +2308,10 @@ function lineAt(pane, y) {
 }
 function userHold(ms) {                                      // the reader takes over: clip back to its rest frame, walk paused
   if (!P.parts) return;
+  const was = P.mode;
   P.mode = "user"; P.holdUntil = performance.now() + (ms || 5000);
   if (STATIC) return;
-  if (P.threeOn && P.demo) { if (!P.v.paused) P.v.pause(); if (!P.v.manual) demoRest(); return; }   // 3D demo: the joints stay where they are                                        // reduced motion: the clip is the reader's to play
+  if (P.threeOn && P.demo) { P.keep = was === "demo" || (was === "user" && P.keep); if (!P.v.paused) P.v.pause(); if (!P.v.manual) demoRest(); return; }   // 3D demo: the joints stay where they are                                        // reduced motion: the clip is the reader's to play
   if (!P.v.paused) P.v.pause();
   try { P.v.currentTime = 0; } catch (_) {}
 }
@@ -2334,7 +2349,7 @@ function partsFor(key) {                                     // key null: no map
   try { P.v.currentTime = 0; } catch (_) {}
   startWalk();
 }
-function onClipEnded() { if (P.threeOn && P.demo && P.mode === "motion") { P.mode = "user"; P.holdUntil = 0; return; } if (P.parts && P.mode === "motion") { try { P.v.currentTime = 0; } catch (_) {} startWalk(); } }
+function onClipEnded() { if (P.threeOn && P.demo && P.mode === "motion") { P.mode = "user"; P.holdUntil = 0; P.keep = false; return; } if (P.parts && P.mode === "motion") { try { P.v.currentTime = 0; } catch (_) {} startWalk(); } }
 P.v.addEventListener("ended", onClipEnded);
 [P.py, P.urdf].forEach(pane => {
   const touched = () => { pane._uin = performance.now(); };  // wheel, touch, keys or a scrollbar drag: the reader scrolls this pane
@@ -2402,6 +2417,10 @@ async function loadProgram(key, scene, featured) {
   document.getElementById("pwhat1").textContent = "geometry, one mesh per part"; document.getElementById("pwhat2").textContent = "links and joints";
   P.v.poster = clip + ".jpg"; P.v.src = clip + ".mp4";
   if (!reduce && P.vis) P.v.preload = "auto";
+  if (CAN3D) {                                                // the viewer and the model download while the program loads
+    status3D(V3FAIL || "loading");
+    if (!V3FAIL) { need3D(); P.pre = { key, p: fetch("assets/v2/viewer/model/" + key + ".json").then(r => (r.ok ? r.json() : null)).catch(() => null) }; }
+  }
   const maps = needParts().catch(() => null);                // without the maps the clip simply loops
   try { await needCode(scene); } catch (_) { P.py.innerHTML = '<div class="msg">The program could not be loaded.</div>'; return; }
   await maps;
@@ -2423,13 +2442,32 @@ async function loadProgram(key, scene, featured) {
 // Drag = orbit, wheel / pinch = zoom (the wheel only after a click on the viewer, so the page still scrolls over it), a slider
 // per driven joint, play = the open/close loop (joints one after another, as in the program clips), a click on a part
 // highlights it and its code.  The part walk and the motion drive the viewer through a clock that stands in for the clip (P.v).
-// No WebGL, reduced motion, ?static or file:// keep the clip.
-const CAN3D = !STATIC && /^https?:$/.test(location.protocol);
+// No WebGL, ?static or file:// keep the clip, and a chip then says it is a video.  Reduced motion keeps the 3D view (12-07: it
+// used to fall back to the clip, so a reader with macOS "Reduce motion" could never drag); it starts still, without the auto demo.
+const CAN3D = !/[?&]static\b/.test(location.search) && /^https?:$/.test(location.protocol);
 const SCREEN = document.querySelector("#program .screen"), VT = document.getElementById("vtools"), PJ = document.getElementById("pjoints"), PJL = document.getElementById("pjl");
-let V3P = null;
+let V3P = null, V3FAIL = "";                                   // V3FAIL: "webgl" (no WebGL in this browser) or "load"
 function need3D() {
-  if (!V3P) V3P = import("./assets/v2/viewer/viewer.js").then(m => (m.supported() ? m : null)).catch(() => null);
+  if (!V3P) V3P = import("./assets/v2/viewer/viewer.js").then(m => (m.supported() ? m : (V3FAIL = "webgl", console.warn("3D view: no WebGL in this browser"), null)))
+    .catch(e => { V3FAIL = "load"; console.warn("3D view: viewer did not load", e); return null; });
   return V3P;
+}
+const V3S = document.getElementById("v3s");
+function status3D(s) {                                        // "", "loading", "webgl" or "load": the reader knows whether the view is 3D
+  V3S.hidden = !s; if (!s) return;
+  V3S.textContent = s === "loading" ? "loading 3D\u2026" : s === "webgl" ? "video \u00b7 3D needs WebGL" : "video \u00b7 3D did not load";
+  V3S.title = s === "loading" ? "This is the asset's video; the interactive 3D view is loading."
+    : s === "webgl" ? "This is the asset's video. The interactive 3D view needs WebGL, which is turned off in this browser (in Chrome: Settings > System > Use graphics acceleration when available)."
+    : "This is the asset's video. The interactive 3D view could not be loaded; reloading the page may help.";
+}
+const IDLE_MS = 4000;                                         // the demo resumes this long after the reader's last drag, click or zoom
+function engage3D(kind) {                                     // the reader presses, drags, clicks or zooms the 3D view
+  if (!P.threeOn || !P.demo) return;
+  if (P.mode === "demo") { P.mode = "user"; P.keep = true; P.holdUntil = 0; }   // the demo stops where it stands; the view is the reader's
+  if (P.mode !== "user") return;                              // the reader's own play keeps running while they look around
+  if (kind === "down") { P.holdPrev = P.holdUntil; P.holdUntil = Infinity; return; }   // held while the button is down
+  const base = P.holdUntil === Infinity ? (P.holdPrev || 0) : P.holdUntil;
+  P.holdUntil = Math.max(base, performance.now() + IDLE_MS);
 }
 const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
@@ -2490,7 +2528,7 @@ function buildJoints(info) {
   P.sl = rows.map((r, i) => Object.assign(r, { inp: document.getElementById("pjr" + i), out: document.getElementById("pjo" + i) }));
   P.sl.forEach(s => s.inp.addEventListener("input", () => {
     if (!P.threeOn) return;
-    P.v.manual = true; P.v.pause(); P.mode = "user"; P.holdUntil = performance.now() + 20000;
+    P.v.manual = true; P.v.pause(); P.mode = "user"; P.holdUntil = performance.now() + 20000; P.keep = false;
     P.three.setQ(s.j.name, +s.inp.value); fmtSlider(s);
     if (P.parts && P.parts.links[s.j.body]) showPart(s.j.body, null, true);
   }));
@@ -2573,7 +2611,9 @@ function demoTick(now) {
   if (STATIC) return;
   if (P.mode === "user") {
     if (now < P.holdUntil) { D.last = 0; return; }
-    P.mode = "demo"; P.v.manual = true; demoRest(); D.i = 0; D.t = 0; D.cur = -1;
+    P.mode = "demo"; P.v.manual = true; D.cur = -1;             // D.cur = -1: the step's part and code come back
+    if (!P.keep) { demoRest(); D.i = 0; D.t = 0; }             // the reader moved joints or played the motion: start over from rest
+    P.keep = false;
   }
   if (P.mode !== "demo") { D.last = 0; return; }
   const dt = D.last ? Math.min(0.1, (now - D.last) / 1000) : 0; D.last = now;
@@ -2587,23 +2627,28 @@ function demoTick(now) {
 function startDemo(info) {
   P.demo = buildDemo(info);
   if (!P.demo) { if (P.parts) startWalk(); else if (P.vis) P.v.play(); return; }
-  P.v.pause(); P.v.manual = true; P.mode = "demo"; P.part = null; P.active = -2;
+  P.v.pause(); P.v.manual = true; P.mode = "demo"; P.part = null; P.active = -2; P.keep = false;
+  if (STATIC) { P.mode = "user"; P.holdUntil = Infinity; partImg(null); mark(P.py, []); mark(P.urdf, []);   // reduced motion: no auto demo
+    const chip = document.getElementById("pjoint"); chip.textContent = "at rest"; chip.classList.remove("on"); }
 }
 async function attach3D(key) {
   if (!CAN3D) return;
   const mod = await need3D();
-  if (!mod || P.key !== key) return;
+  if (P.key !== key) return;
+  if (!mod) { status3D(V3FAIL || "load"); return; }
   if (!P.three) {
     try {
-      P.three = mod.createViewer(SCREEN, { dark: isDark(), onPick: pick3D, onWheelIdle: wheelHint });
-    } catch (_) { P.three = null; V3P = Promise.resolve(null); return; }
+      P.three = mod.createViewer(SCREEN, { dark: isDark(), onPick: pick3D, onWheelIdle: wheelHint, onEngage: engage3D });
+    } catch (e) { P.three = null; V3FAIL = "webgl"; V3P = Promise.resolve(null); console.warn("3D view: WebGL renderer failed", e); status3D("webgl"); return; }
     P.video.after(P.three.canvas);                             // under the chips and the tools
     new MutationObserver(() => P.three.theme(isDark())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const mq = matchMedia("(prefers-color-scheme: dark)");
     if (mq.addEventListener) mq.addEventListener("change", () => P.three.theme(isDark()));
   }
   let info = null;
-  try { info = await P.three.load("assets/v2/viewer/model/" + key + ".json"); } catch (_) { return; }   // the clip stays
+  const pre = P.pre && P.pre.key === key ? P.pre.p : null;
+  try { info = await P.three.load("assets/v2/viewer/model/" + key + ".json", pre); }
+  catch (e) { console.warn("3D view: model did not load", e); if (P.key === key) status3D("load"); return; }   // the clip stays
   if (!info || P.key !== key || !P.code) return;
   P.video.pause();
   const tl = info.timeline;
@@ -2615,12 +2660,12 @@ async function attach3D(key) {
   buildJoints(info);
   SCREEN.classList.add("three"); VT.hidden = false; PJ.hidden = false;
   P.three.setVisible(P.vis); setPlayIcon();
-  P.active = -2;
+  P.active = -2; status3D("");
   startDemo(info);
 }
 document.getElementById("vplay").addEventListener("click", () => {
   if (!P.threeOn) return;
-  if (!P.v.paused) { P.v.pause(); P.v.manual = true; P.mode = "user"; P.holdUntil = performance.now() + 30000; return; }
+  if (!P.v.paused) { P.v.pause(); P.v.manual = true; P.mode = "user"; P.holdUntil = performance.now() + 30000; P.keep = false; return; }
   P.part = null; partImg(null); mark(P.py, []); mark(P.urdf, []); P.active = -2;
   P.mode = "motion"; demoRest(); P.v.currentTime = 0; P.v.play();
 });
@@ -2629,7 +2674,7 @@ document.getElementById("vreset").addEventListener("click", () => {
   P.three.reset(); P.v.pause(); demoRest(); P.v.manual = false; P.v.currentTime = 0;
   P.part = null; partImg(null); mark(P.py, []); mark(P.urdf, []); P.active = -2;
   const chip = document.getElementById("pjoint"); chip.textContent = "at rest"; chip.classList.remove("on");
-  if (P.parts) { P.mode = "user"; P.holdUntil = performance.now() + 4000; }
+  if (P.parts) { P.mode = "user"; P.holdUntil = performance.now() + 4000; P.keep = false; }
 });
 document.getElementById("vin").addEventListener("click", () => { if (P.threeOn) P.three.zoom(0.8); });
 document.getElementById("vout").addEventListener("click", () => { if (P.threeOn) P.three.zoom(1.25); });

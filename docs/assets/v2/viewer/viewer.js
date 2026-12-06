@@ -201,16 +201,34 @@ export function createViewer(host, opts = {}) {
     const hit = ray.intersectObjects(S.meshes, false).find(h => h.object.visible);
     return hit ? hit.object.userData.body : null;
   }
+  // A drag must never be lost: OrbitControls ignores a press while it still tracks a pointer whose release never arrived
+  // (released outside the page or frame, a window switch, a cancelled native drag), and it then turns the camera on a plain
+  // mouse move.  Capture-phase listeners run before its own, so a new press or a buttonless move clears such a stale drag.
+  function dropDrag() {
+    if (!controls._pointers.length) return;
+    controls._pointers.length = 0; controls.state = -1;         // OrbitControls' NONE
+    cv.removeEventListener("pointermove", controls._onPointerMove); cv.removeEventListener("pointerup", controls._onPointerUp);
+    controls.dispatchEvent({ type: "end" });
+  }
+  cv.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "touch") dropDrag();                  // a mouse or pen press always starts a fresh drag
+    S.vis = true; wake();                                       // the reader is looking at it: render
+  }, true);
+  cv.addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !e.buttons) dropDrag(); }, true);
+  cv.addEventListener("lostpointercapture", e => { if (controls._pointers.includes(e.pointerId)) dropDrag(); });
+  cv.addEventListener("dragstart", e => e.preventDefault());
   let down = null;
   cv.addEventListener("pointerdown", e => {
     down = { x: e.clientX, y: e.clientY, t: performance.now() };
     controls.enableZoom = true;                                 // engaged: the wheel zooms until the pointer leaves
-    if (opts.onEngage) opts.onEngage("pointer");
+    if (e.pointerType === "mouse") cv.style.cursor = "grabbing";
+    if (opts.onEngage) opts.onEngage("down");
   });
   cv.addEventListener("pointerup", e => {
     if (!down) return;
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t;
     down = null;
+    if (e.pointerType === "mouse") cv.style.cursor = "grab";
     if (moved < 6 && dt < 600 && opts.onPick) opts.onPick(partAt(e));
   });
   cv.addEventListener("pointerleave", () => { controls.enableZoom = false; cv.style.cursor = ""; });
@@ -221,8 +239,9 @@ export function createViewer(host, opts = {}) {
     cv.style.cursor = partAt(e) ? "pointer" : "grab";
   });
   cv.addEventListener("wheel", e => { if (!controls.enableZoom && opts.onWheelIdle) opts.onWheelIdle(e); }, { passive: true });
-  controls.addEventListener("start", () => { if (opts.onEngage) opts.onEngage("orbit"); });
-  controls.addEventListener("change", () => { S.dirty = true; });
+  controls.addEventListener("end", () => { if (opts.onEngage) opts.onEngage("end"); });   // after a drag, a click or a wheel zoom
+  controls.addEventListener("change", () => { S.dirty = true; wake(); });
+  cv.addEventListener("webglcontextrestored", () => { S.dirty = true; wake(); });
 
   // ---------------------------------------------------------------- load one asset
   function readGLB(ab) {                                       // -> a Group whose userData is the scene extras
@@ -277,13 +296,13 @@ export function createViewer(host, opts = {}) {
     S.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
     S.root = null; S.meshes = []; S.bodies = {}; S.joints = {}; S.q = {}; S.hl = null; S.info = null;
   }
-  async function load(url) {
+  async function load(url, pre) {                               // pre: the model JSON, already being fetched by the page
     const my = ++token;
     let gltf;
-    if (/\.json(\?|$)/.test(url)) {                             // {"format": "glb-base64", "glb": ...}: the GLB's bytes in JSON
-      const r = await fetch(url);
-      if (!r.ok) throw new Error("model " + r.status);
-      const j = await r.json(), s = atob(j.glb), u8 = new Uint8Array(s.length);
+    if (pre || /\.json(\?|$)/.test(url)) {                      // {"format": "glb-base64", "glb": ...}: the GLB's bytes in JSON
+      let j = pre ? await pre : null;
+      if (!j) { const r = await fetch(url); if (!r.ok) throw new Error("model " + r.status); j = await r.json(); }
+      const s = atob(j.glb), u8 = new Uint8Array(s.length);
       for (let i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
       gltf = readGLB(u8.buffer);
     } else {
@@ -336,13 +355,16 @@ export function createViewer(host, opts = {}) {
 
   // ---------------------------------------------------------------- render loop: only when something changed and on screen
   let raf = 0;
+  let failed = false;
   function frame(now) {
     raf = 0;
     if (!S.vis || document.hidden) return;
-    if (S.clock) S.clock(now);
-    const moved = controls.update();
-    if (moved || S.dirty) { renderer.render(scene, camera); S.dirty = false; }
-    raf = requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);                         // first: an error in one frame never stops the loop
+    try {
+      if (S.clock) S.clock(now);
+      const moved = controls.update();
+      if (moved || S.dirty) { renderer.render(scene, camera); S.dirty = false; }
+    } catch (e) { if (!failed) { failed = true; console.error("viewer frame", e); } }
   }
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }
   document.addEventListener("visibilitychange", wake);
