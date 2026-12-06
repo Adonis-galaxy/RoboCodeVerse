@@ -997,7 +997,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 /* real robot: the caption in an (i) under the table */
 .xi-end { display: flex; justify-content: flex-end; margin: 8px 2px 0; }
 
-/* main session 12-06: stat labels wrap to 1 or 2 lines; keep the three big numbers on one baseline */
+/* stat labels wrap to 1 or 2 lines; keep the three big numbers on one baseline */
 @media (min-width: 641px) { .stat .k { min-height: 3.2em; } }
 </style>
 </head>
@@ -1660,10 +1660,10 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
     <div class="fgrid rv">
       <div class="fres">
 <!-- gen:vla -->
-      <figure class="vres vchart" aria-label="pi0.5 success on held-out RoboCasa fixtures: 0.3% without fine-tuning; fine-tuned on MimicGen demos on our assets, 15.8%, 26.5% and 45.4% with 10, 30 and 100 generated assets per task; RoboCasa training fixtures 63.4%.">
+      <figure class="vres vchart" aria-label="pi0.5 success on held-out RoboCasa fixtures: 0.3% without fine-tuning; fine-tuned on MimicGen demos on our assets, 15.8%, 26.5% and 45.4% with 10, 30 and 100 generated assets per task (23, 68 and 186 qualified); on Articraft, 11.3% with up to 10 qualified assets per task (40 qualified); RoboCasa training fixtures 63.4%.">
         <div class="vr-k">&pi;0.5 success on held-out RoboCasa fixtures</div>
 <svg class="chart vla" viewBox="0 0 320 214" role="img" aria-labelledby="vl-t" xmlns="http://www.w3.org/2000/svg">
-<title id="vl-t">pi0.5 success on 56 held-out RoboCasa fixtures versus generated assets per task</title>
+<title id="vl-t">pi0.5 success on 56 held-out RoboCasa fixtures versus qualified training assets</title>
 <line class="grid" x1="48" y1="168.0" x2="308" y2="168.0"/>
 <text class="tick" x="42" y="172.5" text-anchor="end">0</text>
 <line class="grid" x1="48" y1="124.0" x2="308" y2="124.0"/>
@@ -1675,34 +1675,45 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
 <line class="axis" x1="48" y1="168" x2="308" y2="168"/>
 <line class="axis" x1="58.0" y1="168" x2="58.0" y2="173"/>
 <text class="tick" x="58.0" y="188" text-anchor="middle">none</text>
-<line class="axis" x1="120.0" y1="168" x2="120.0" y2="173"/>
-<text class="tick" x="120.0" y="188" text-anchor="middle">10</text>
-<line class="axis" x1="205.9" y1="168" x2="205.9" y2="173"/>
-<text class="tick" x="205.9" y="188" text-anchor="middle">30</text>
-<line class="axis" x1="300.0" y1="168" x2="300.0" y2="173"/>
-<text class="tick" x="300.0" y="188" text-anchor="middle">100</text>
-<text class="axt" x="210" y="210" text-anchor="middle">Generated assets per task</text>
+<line class="axis" x1="109.1" y1="168" x2="109.1" y2="173"/>
+<text class="tick" x="109.1" y="188" text-anchor="middle">20</text>
+<line class="axis" x1="182.7" y1="168" x2="182.7" y2="173"/>
+<text class="tick" x="182.7" y="188" text-anchor="middle">50</text>
+<line class="axis" x1="238.5" y1="168" x2="238.5" y2="173"/>
+<text class="tick" x="238.5" y="188" text-anchor="middle">100</text>
+<line class="axis" x1="294.2" y1="168" x2="294.2" y2="173"/>
+<text class="tick" x="294.2" y="188" text-anchor="middle">200</text>
+<text class="axt" x="198" y="210" text-anchor="middle">Qualified training assets</text>
 <text class="axt" transform="translate(12,91) rotate(-90)" text-anchor="middle">Success (%)</text>
 <line class="ref" x1="48" y1="28.5" x2="308" y2="28.5"/>
 <g class="pt ref" tabindex="0" data-x="308.0" data-y="28.5"><title>RoboCasa's own training fixtures (in-distribution reference)
 Success: 63.4% [59.0, 67.5]</title><circle class="ring" cx="308.0" cy="28.5" r="9"/><rect class="mk-fill" style="opacity:0" x="302.4" y="22.9" width="11.2" height="11.2" rx="1"/></g>
 <text class="lab lab-ref" x="52" y="22.5">RoboCasa fixtures 63.4%</text>
-<polyline class="line ours" points="120.0,133.2 205.9,109.7 300.0,68.1"/>
-<g class="pt ours" tabindex="0" data-x="120.0" data-y="133.2"><title>10 generated assets per task (23 qualify)
+<polyline class="line ours" points="120.3,133.2 207.5,109.7 288.4,68.1"/>
+<g class="pt ours" tabindex="0" data-x="120.3" data-y="133.2"><title>Ours: 10 generated assets per task (23 qualify)
 MimicGen demos on our assets only
 Training: 9,000 steps (scaled to the data), one run
-Success: 15.8% [12.9, 18.6] (95% CI over test fixtures)</title><line class="eb ours" x1="120.0" y1="139.6" x2="120.0" y2="127.1"/><line class="eb ours" x1="116.0" y1="139.6" x2="124.0" y2="139.6"/><line class="eb ours" x1="116.0" y1="127.1" x2="124.0" y2="127.1"/><circle class="ring" cx="120.0" cy="133.2" r="10"/><circle class="mk-ours" cx="120.0" cy="133.2" r="5.5"/></g>
-<text class="lab vl-v" x="111.0" y="126.2" text-anchor="end">15.8</text>
-<g class="pt ours" tabindex="0" data-x="205.9" data-y="109.7"><title>30 generated assets per task (68 qualify)
+Success: 15.8% [12.9, 18.6] (95% CI over test fixtures)</title><line class="eb ours" x1="120.3" y1="139.6" x2="120.3" y2="127.1"/><line class="eb ours" x1="116.3" y1="139.6" x2="124.3" y2="139.6"/><line class="eb ours" x1="116.3" y1="127.1" x2="124.3" y2="127.1"/><circle class="ring" cx="120.3" cy="133.2" r="10"/><circle class="mk-ours" cx="120.3" cy="133.2" r="5.5"/></g>
+<text class="lab vl-v" x="111.3" y="126.2" text-anchor="end">15.8</text>
+<g class="pt ours" tabindex="0" data-x="207.5" data-y="109.7"><title>Ours: 30 generated assets per task (68 qualify)
 MimicGen demos on our assets only
 Training: 30,000 steps (scaled to the data), one run
-Success: 26.5% [21.6, 31.6] (95% CI over test fixtures)</title><line class="eb ours" x1="205.9" y1="120.5" x2="205.9" y2="98.5"/><line class="eb ours" x1="201.9" y1="120.5" x2="209.9" y2="120.5"/><line class="eb ours" x1="201.9" y1="98.5" x2="209.9" y2="98.5"/><circle class="ring" cx="205.9" cy="109.7" r="10"/><circle class="mk-ours" cx="205.9" cy="109.7" r="5.5"/></g>
-<text class="lab vl-v" x="196.9" y="102.7" text-anchor="end">26.5</text>
-<g class="pt ours" tabindex="0" data-x="300.0" data-y="68.1"><title>100 generated assets per task (186 qualify)
+Success: 26.5% [21.6, 31.6] (95% CI over test fixtures)</title><line class="eb ours" x1="207.5" y1="120.5" x2="207.5" y2="98.5"/><line class="eb ours" x1="203.5" y1="120.5" x2="211.5" y2="120.5"/><line class="eb ours" x1="203.5" y1="98.5" x2="211.5" y2="98.5"/><circle class="ring" cx="207.5" cy="109.7" r="10"/><circle class="mk-ours" cx="207.5" cy="109.7" r="5.5"/></g>
+<text class="lab vl-v" x="198.5" y="102.7" text-anchor="end">26.5</text>
+<g class="pt ours" tabindex="0" data-x="288.4" data-y="68.1"><title>Ours: 100 generated assets per task (186 qualify)
 MimicGen demos on our assets only
 Training: 71,000 steps (scaled to the data), one run
-Success: 45.4% [40.9, 50.2] (95% CI over test fixtures)</title><line class="eb ours" x1="300.0" y1="78.0" x2="300.0" y2="57.6"/><line class="eb ours" x1="296.0" y1="78.0" x2="304.0" y2="78.0"/><line class="eb ours" x1="296.0" y1="57.6" x2="304.0" y2="57.6"/><circle class="ring" cx="300.0" cy="68.1" r="10"/><circle class="mk-ours" cx="300.0" cy="68.1" r="5.5"/></g>
-<text class="lab vl-v" x="291.0" y="61.1" text-anchor="end">45.4</text>
+Success: 45.4% [40.9, 50.2] (95% CI over test fixtures)</title><line class="eb ours" x1="288.4" y1="78.0" x2="288.4" y2="57.6"/><line class="eb ours" x1="284.4" y1="78.0" x2="292.4" y2="78.0"/><line class="eb ours" x1="284.4" y1="57.6" x2="292.4" y2="57.6"/><circle class="ring" cx="288.4" cy="68.1" r="10"/><circle class="mk-ours" cx="288.4" cy="68.1" r="5.5"/></g>
+<text class="lab vl-v" x="279.4" y="61.1" text-anchor="end">45.4</text>
+<text class="lab" x="288.4" y="94.0" text-anchor="middle">Ours</text>
+<g class="pt art" tabindex="0" data-x="164.8" data-y="143.1"><title>Articraft (existing library): up to 10 qualified assets per task
+40 qualified assets, on 5 of 8 tasks
+MimicGen demos on Articraft assets
+Training: 18,000 steps (scaled to the data), one run
+Success: 11.3% [9.4, 13.1] (95% CI over test fixtures)
+Ours (10 per task) minus Articraft: +4.6 points [+2.1, +7.2], paired</title><line class="eb art" x1="164.8" y1="147.3" x2="164.8" y2="139.2"/><line class="eb art" x1="160.8" y1="147.3" x2="168.8" y2="147.3"/><line class="eb art" x1="160.8" y1="139.2" x2="168.8" y2="139.2"/><circle class="ring" cx="164.8" cy="143.1" r="10"/><rect class="mk-fill" x="159.2" y="137.5" width="11.2" height="11.2" rx="1"/></g>
+<text class="lab vl-v" x="173.8" y="147.6" text-anchor="start">11.3</text>
+<text class="lab" x="173.8" y="162.1" text-anchor="start">Articraft</text>
 <g class="pt z" tabindex="0" data-x="58.0" data-y="167.3"><title>pi0.5 without fine-tuning
 Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="58.0" cy="167.3" r="9"/><rect class="mk-fill" x="52.4" y="161.7" width="11.2" height="11.2" rx="1"/></g>
 <text class="lab vl-v" x="58.0" y="156.3" text-anchor="middle">0.3</text>
