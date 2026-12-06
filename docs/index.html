@@ -433,6 +433,12 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 @media (max-width: 1000px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Franka detail panels: beside the clip on wide screens (never over it), over the clip's lower part on narrow ones */
 .fitem { position: relative; min-width: 0; }
+/* 2:1 side-by-side comparison clips (10 vs 100 assets per task) */
+.fgrid .fitem.wide { grid-column: span 2; }
+.fgrid .fitem.wide .vcard video { aspect-ratio: 2 / 1; }
+@media (max-width: 1000px) { .fgrid .fitem.wide .fpanel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: calc(100% - 16px); overflow: auto; } }
+@media (max-width: 600px) { .fgrid .fitem.wide .chip.bl { display: none; } }
+@media (max-width: 480px) { .fgrid .fitem.wide { grid-column: auto; } }
 /* VLA result card in a grid cell of its own (.fres, not .fitem: no detail panel) */
 .fres { position: relative; min-width: 0; }
 .fres > .vres { height: 100%; box-sizing: border-box; margin: 0; padding: 8px 12px 7px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: 4px; font-family: var(--font-display); color: var(--ink); }
@@ -1583,6 +1589,10 @@ Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="58.0" cy="167.3" r="9"/
       <div class="fitem">
         <figure class="vcard" tabindex="0" aria-describedby="fp-franka_c_oven037"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" aria-label="A Franka arm controlled by pi0.5, fine-tuned on MimicGen demos on generated assets, reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in." data-px="256"><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="chip tl">&pi;0.5 trained on MimicGen demos<b class="spd-in" title="Played at 1.5x speed">&times;1.5</b></span><span class="chip bl">Slides the rack into a held-out RoboCasa oven</span><span class="info" aria-hidden="true">i</span></figure>
         <div class="fpanel" id="fp-franka_c_oven037" role="tooltip"><ul><li><b>Task</b> Fully slide the bottom oven rack in.</li><li><b>Object</b> A RoboCasa oven made by artists, held out from training.</li><li><b>Motion</b> The &pi;0.5 policy, fine-tuned only on our generated assets with demos that MimicGen collected on them.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li><li><b>Done when</b> the task's success check finds the rack fully in.</li></ul></div>
+      </div>
+      <div class="fitem wide">
+        <figure class="vcard" tabindex="0" aria-describedby="fp-pi05_cmp_toaster_door"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_cmp_toaster_door.jpg" aria-label="Two rollouts side by side from the same kitchen and start state. Left: a Franka arm run by pi0.5 fine-tuned with 10 generated assets per task reaches toward a held-out toaster oven but does not open its door. Right: fine-tuned with 100 generated assets per task, it pulls the door open." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_cmp_toaster_door.mp4" type="video/mp4"></video><span class="chip tl">&pi;0.5, same start state<b class="spd-in" title="Played at 1.5x speed">&times;1.5</b></span><span class="chip bl">Held-out toaster oven</span><span class="info" aria-hidden="true">i</span></figure>
+        <div class="fpanel" id="fp-pi05_cmp_toaster_door" role="tooltip"><ul><li><b>Task</b> Open the toaster oven door.</li><li><b>Object</b> A RoboCasa toaster oven made by artists, held out from training.</li><li><b>Motion</b> &pi;0.5 fine-tuned only on MimicGen demos on our generated assets: 10 assets per task on the left, 100 per task on the right.</li><li><b>Result</b> Right: door open after 5.8 s. Left: no success within the 22.5 s limit; the clip stops 4 s after the right side succeeds.</li><li><b>Setup</b> The first of 50 test episodes on this fixture, identical start for both. RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
       </div>
     </div>
   </div>
