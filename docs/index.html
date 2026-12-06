@@ -356,9 +356,9 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 @media (prefers-reduced-motion: reduce) { .gbar .seg { transition: none; } }
 .tile .ghost { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; }
 /* wordmark: Robo in a solid teal (fallback of the green -> teal gradient set below), Code in the ink colour, Verse keeps the gradient */
-:root { --wm-robo: #0f766e; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo: #2dd4bf; } }
-:root[data-theme="dark"] { --wm-robo: #2dd4bf; }
+:root { --wm-robo: #4a4fe0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo: #8d91fa; } }
+:root[data-theme="dark"] { --wm-robo: #8d91fa; }
 .wm-robo { color: var(--wm-robo); } .wm-code { color: var(--ink); }
 .brand b { font-weight: inherit; } .brand .wm-robo, .brand .wm-code { background: none; -webkit-text-fill-color: currentColor; }
 .mosaic.swap .tile { animation: tilein 0.42s ease both; animation-delay: calc(var(--i, 0) * 35ms); }
@@ -705,9 +705,9 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 /* wordmark colours: Robo in a green -> teal gradient, Code stays ink, Verse keeps --grad.
    Every stop >= 3:1 on --bg (large text): light #15803d 4.61, #0d9488 3.44; dark #4ade80 11.18, #2dd4bf 10.47.
    Forced colours and print fall back to the solid colour. */
-:root { --wm-robo-g: linear-gradient(90deg, #15803d 0%, #0d9488 100%); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo-g: linear-gradient(90deg, #4ade80 0%, #2dd4bf 100%); } }
-:root[data-theme="dark"] { --wm-robo-g: linear-gradient(90deg, #4ade80 0%, #2dd4bf 100%); }
+:root { --wm-robo-g: linear-gradient(90deg, #4a4fe0 0%, #4a4fe0 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wm-robo-g: linear-gradient(90deg, #8d91fa 0%, #8d91fa 100%); } }
+:root[data-theme="dark"] { --wm-robo-g: linear-gradient(90deg, #8d91fa 0%, #8d91fa 100%); }
 .wm-robo, .brand .wm-robo { background: var(--wm-robo-g); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-right: 0.04em; margin-right: -0.04em; }
 @media (forced-colors: active) { .wm-robo, .brand .wm-robo, .grad-text, .brand span { background: none; color: CanvasText; -webkit-text-fill-color: currentColor; } }
 @media print { .wm-robo, .brand .wm-robo { background: none; color: var(--wm-robo); -webkit-text-fill-color: currentColor; } }
