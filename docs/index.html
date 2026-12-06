@@ -1350,7 +1350,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
     </div>
     <div class="m2" id="m2" role="group" aria-label="The asset generation loop: a description and a plan go to a coding LLM; MuJoCo tests every round and sends structured feedback back to the coding LLM; a round that passes becomes a sim-ready asset, which trains a point-cloud policy and a VLA policy.">
       <div class="m2-band">
-        <div class="m2-bar"><button type="button" class="m2-play" aria-pressed="false"><i aria-hidden="true"></i><span>Pause</span></button><button type="button" class="m2-again"><span aria-hidden="true">&#8634;</span> Replay</button></div>
+        <div class="m2-bar"><button type="button" class="m2-play" aria-pressed="false"><i aria-hidden="true"></i><span>Pause</span></button><button type="button" class="m2-all"><span aria-hidden="true">&#9638;</span> Show all</button><button type="button" class="m2-again"><span aria-hidden="true">&#8634;</span> Replay</button></div>
 
         <div class="m2-n m2-desc" data-k="1">
           <div class="m2-v m2-v-desc"><blockquote class="m2-quote" aria-label="Description: A standard 30-inch stainless steel freestanding gas range with four front control knobs, a drop-down oven door, and a bottom storage drawer."><span>&ldquo;A standard 30-inch stainless steel freestanding gas range with four front control knobs, a drop-down oven door, and a bottom storage drawer.&rdquo;</span></blockquote></div>
@@ -2928,7 +2928,7 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
   const CUR = [null, ".m2-desc", ".m2-plan", ".m2-code", ".m2-tests", ".m2-fb", ".m2-code", ".m2-tests", ".m2-asset", null];
   const ANC = [null, ".m2-desc", ".m2-plan", ".m2-code", ".m2-tests", ".m2-fb", ".m2-code", ".m2-tests", ".m2-asset", ".m2-use"].map(s => s && q(s));
   const DUR = [300, 1300, 1100, 1300, 2400, 1500, 1400, 1300, 1200, 0];   // time on each step (0: before step 1); 12-06 Ziyao: ~2x faster (was 23.5 s, now 11.8 s)
-  const play = q(".m2-play"), again = q(".m2-again");
+  const play = q(".m2-play"), again = q(".m2-again"), all = q(".m2-all");
   const quote = q(".m2-quote"), qs = quote && quote.querySelector("span"), full = qs ? qs.textContent : "";
   let k = 0, paused = false, vis = false, timer = 0, typer = 0;
   root.classList.add("live");
@@ -2953,6 +2953,7 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
     root.classList.toggle("scan", k === 7);
     root.classList.toggle("passed", k >= 7);
     play.hidden = k >= END && !timer;
+    if (all) all.hidden = k >= END;
   }
   function ready(i) {                                          // step i's part is on screen far enough to be watched
     const el = ANC[i]; if (!el) return true;
@@ -2970,6 +2971,10 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
   }
   function setPaused(p) { paused = p; play.setAttribute("aria-pressed", String(p)); play.querySelector("span").textContent = p ? "Play" : "Pause"; if (!p) tick(); else { clearTimeout(timer); timer = 0; } }
   play.addEventListener("click", () => setPaused(!paused));
+  if (all) all.addEventListener("click", () => {            // 12-06 Ziyao: one tag that shows the whole pipeline at once
+    clearTimeout(timer); timer = 0; paused = false; play.setAttribute("aria-pressed", "false"); play.querySelector("span").textContent = "Pause";
+    root.classList.remove("freeze"); apply(END);
+  });
   again.addEventListener("click", () => { root.classList.remove("still", "freeze"); apply(0); play.hidden = false; setPaused(false); });
   qa("[data-k]").forEach(el => el.addEventListener("click", e => {    // a click on a part jumps to it
     if (e.target.closest("details, button, a, video[controls]")) return;
