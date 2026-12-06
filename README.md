@@ -1,4 +1,4 @@
-# RoboCodeVerse: Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects
+# RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation
 
 **Project page:** https://adonis-galaxy.github.io/RoboCodeVerse/
 
