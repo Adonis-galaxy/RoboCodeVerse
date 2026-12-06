@@ -789,7 +789,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .m2-codep .o0 { display: none; }
 .m2.live:not(.r1) .m2-codep .o0 { display: block; }
 .m2.live:not(.r1) .m2-codep .o1 { display: none; }
-.m2.r1 .m2-codep .add { animation: m2-flash 1.2s ease 2; }
+.m2.r1 .m2-codep .add { animation: m2-flash 0.7s ease 2; }
 @keyframes m2-flash { 50% { background: rgba(62, 208, 138, 0.38); } }
 /* chips on the visuals */
 .m2-rnd, .m2-chip, .m2-spd { position: absolute; top: 7px; font: 650 11.5px/1.2 var(--font-display); color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
@@ -821,7 +821,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
   background: color-mix(in srgb, var(--c) 35%, #fff); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent), 0 0 14px 3px var(--c);
   left: calc(var(--h) * var(--q) * 100% + (1 - var(--h)) * 50%); top: calc((1 - var(--h)) * var(--q) * 100% + var(--h) * 50%); }
 .m2-fork .m2-ar .tk { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 4px; background: var(--grad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 30%, transparent), 0 0 14px 2px var(--acc); }
-.m2-ar.go .tk { animation: m2-tk var(--t, 0.9s) cubic-bezier(.45, 0, .35, 1) var(--dl, 0s) both; }
+.m2-ar.go .tk { animation: m2-tk var(--t, 0.6s) cubic-bezier(.45, 0, .35, 1) var(--dl, 0s) both; }
 @keyframes m2-tk { 0% { --m2p: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { --m2p: 1; opacity: 0; } }
 /* row-1 arrows point at the middle of the visuals */
 .m2-a-dp, .m2-a-pc, .m2-a-fc { align-self: start; height: calc(var(--m2-vh) + 2 * var(--m2-np) + 2px); }
@@ -863,7 +863,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .m2-scan { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
 .m2-scan::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 22%; opacity: 0;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--m2-grn) 26%, transparent) 70%, color-mix(in srgb, var(--m2-grn) 55%, transparent) 96%, transparent); }
-.m2.scan .m2-scan::before { animation: m2-scan 1.5s cubic-bezier(.4, 0, .3, 1) 0.45s both; }
+.m2.scan .m2-scan::before { animation: m2-scan 0.9s cubic-bezier(.4, 0, .3, 1) 0.2s both; }
 @keyframes m2-scan { 0% { transform: translateX(-100%); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(460%); opacity: 0; } }
 /* pass + guard */
 .m2-a-pass { align-self: center; height: 44px; translate: 0 -13px; --a: 4px; --b: 12px; }
@@ -888,11 +888,11 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .m2-fork .m2-ar { position: absolute; --a: 0px; --b: 0px; }
 .m2-fork .m2-ar .hd { display: none; }
 .m2-f-stem { --h: 0; left: calc(var(--xs) - 6px); width: 12px; top: 0; height: calc(var(--by) + 1px); --t: 0.45s; }
-.m2-f-bl { --rev: 1; left: calc(var(--xl) - 1px); width: calc(var(--xs) - var(--xl) + 2px); top: calc(var(--by) - 6px); height: 12px; --dl: 0.4s; --t: 0.75s; }
-.m2-f-br { --rev: 1; left: calc(var(--xr) - 1px); width: calc(var(--xs) - var(--xr) + 2px); top: calc(var(--by) - 6px); height: 12px; --dl: 0.4s; --t: 0.3s; }
+.m2-f-bl { --rev: 1; left: calc(var(--xl) - 1px); width: calc(var(--xs) - var(--xl) + 2px); top: calc(var(--by) - 6px); height: 12px; --dl: 0.3s; --t: 0.55s; }
+.m2-f-br { --rev: 1; left: calc(var(--xr) - 1px); width: calc(var(--xs) - var(--xr) + 2px); top: calc(var(--by) - 6px); height: 12px; --dl: 0.3s; --t: 0.25s; }
 .m2-f-dl, .m2-f-dr { --h: 0; --b: 11px; top: var(--by); bottom: 0; width: 12px; --t: 0.4s; }
-.m2-f-dl { left: calc(var(--xl) - 6px); --dl: 1.1s; }
-.m2-f-dr { left: calc(var(--xr) - 6px); --dl: 0.65s; }
+.m2-f-dl { left: calc(var(--xl) - 6px); --dl: 0.8s; }
+.m2-f-dr { left: calc(var(--xr) - 6px); --dl: 0.5s; }
 .m2-fork .m2-f-dl .hd, .m2-fork .m2-f-dr .hd { display: block; }
 .m2-usek { position: absolute; left: 50%; top: var(--by); transform: translate(-50%, -50%); margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--rule)); font: 500 11.5px/1.5 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); white-space: nowrap; }
 /* the two uses */
@@ -943,13 +943,13 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .m2.live :is(.m2-code, .m2-fb):not(.on) .m2-pre .l { opacity: 0; }
 .m2.live :is(.m2-code, .m2-fb).on .m2-pre .l { transition-delay: calc(var(--n, 0) * 0.16s); }
 /* the tests pop in one by one, then their marks */
-.m2.live .m2-t { transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease; transition-delay: calc(0.35s + var(--i) * 0.7s); }
+.m2.live .m2-t { transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease; transition-delay: calc(0.2s + var(--i) * 0.34s); }
 .m2.live:not(.t-on) .m2-t { opacity: 0; transform: translateY(10px); }
-.m2.live .m2-mk { transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(0.8s + var(--i) * 0.7s); }
+.m2.live .m2-mk { transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(0.45s + var(--i) * 0.34s); }
 .m2.live:not(.t-on) .m2-mk { transform: scale(0); }
-.m2.scan .m2-tv { animation: m2-ok 0.5s ease both; animation-delay: calc(0.6s + var(--i) * 0.25s); }
-.m2.scan .m2-t:nth-child(2) .m2-tv { animation-delay: 0.85s; } .m2.scan .m2-t:nth-child(3) .m2-tv { animation-delay: 1.1s; }
-.m2.scan .m2-t:nth-child(4) .m2-tv { animation-delay: 1.35s; } .m2.scan .m2-t:nth-child(5) .m2-tv { animation-delay: 1.6s; }
+.m2.scan .m2-tv { animation: m2-ok 0.5s ease both; animation-delay: calc(0.3s + var(--i) * 0.15s); }
+.m2.scan .m2-t:nth-child(2) .m2-tv { animation-delay: 0.45s; } .m2.scan .m2-t:nth-child(3) .m2-tv { animation-delay: 0.6s; }
+.m2.scan .m2-t:nth-child(4) .m2-tv { animation-delay: 0.75s; } .m2.scan .m2-t:nth-child(5) .m2-tv { animation-delay: 0.9s; }
 @keyframes m2-ok { 50% { box-shadow: inset 0 0 0 3px var(--m2-grn), 0 0 0 3px color-mix(in srgb, var(--m2-grn) 30%, transparent); } }
 /* screenshots: m2Seek(n) settles every part at once (.still); m2Seek(n, s) also stops the tokens s seconds into the step (.freeze) */
 .m2.still *, .m2.still *::before, .m2.still *::after { transition: none !important; }
@@ -988,7 +988,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
   .m2-f-stem { --t: 0.5s; }
   .m2-f-bl, .m2-f-br { --t: 0.5s; }
   .m2-f-br { --rev: 0; left: calc(var(--xs) - 1px); width: calc(var(--xr) - var(--xs) + 2px); }
-  .m2-f-dl, .m2-f-dr { --dl: 0.9s; }
+  .m2-f-dl, .m2-f-dr { --dl: 0.7s; }
   .m2-usek { top: 24px; }
   .m2-u { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
   .m2-quote { font-size: 15px; line-height: 1.38; padding: 12px 16px; }
@@ -1178,6 +1178,24 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 @media (max-width: 900px) { .vla4 { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } .vla4 .v4chart { order: -1; max-width: 460px; justify-self: center; width: 100%; } }
 @media (max-width: 480px) { .v4b { font-size: 13px; padding: 4px 9px; left: 7px; bottom: 7px; } .v4cap b { font-size: 14px; } .v4cap span { font-size: 12.5px; } }
 @media (forced-colors: active) { .v4b { forced-color-adjust: none; border: 1px solid CanvasText; } }
+/* page7 */
+.picker.top { margin: -4px 0 14px; }
+.picker.top .hint2 a { color: var(--acc); text-decoration: none; font-weight: 600; }
+.picker.top .hint2 a:hover { text-decoration: underline; }
+.cod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: 48px; row-gap: 10px; align-items: center; margin-top: 44px; }
+.cod > h3 { grid-column: 1 / -1; margin: 0 0 4px; font-size: 22px; }
+.cod-stat { display: grid; gap: 6px; }
+.cod-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 4.2vw, 48px); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cod-big small { font-size: 0.55em; margin-left: 0.04em; } .cod-big i { font-style: normal; color: var(--muted); font-weight: 500; padding: 0 0.12em; }
+.cod-big b { font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cod-k { font-family: var(--font-display); font-size: 15px; color: var(--muted); line-height: 1.4; max-width: 34ch; }
+.cod-fig { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 12px 14px 8px; box-shadow: var(--shadow); position: relative; }
+.cod-h { font-family: var(--font-display); font-weight: 650; font-size: 15px; text-align: center; color: var(--ink); }
+.chart.cod .line.cod-f { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.chart.cod .tick, .chart.cod .axt { font-size: 12.5px; } .chart.cod .axt { fill: var(--muted); } .chart.cod .lab { font-size: 13px; }
+@media (max-width: 860px) { .cod { grid-template-columns: minmax(0, 1fr); } .cod-fig { max-width: 470px; width: 100%; justify-self: center; } }
+@media (max-width: 480px) { .picker.top .seg { flex-wrap: wrap; overflow: visible; border-radius: 18px; justify-content: flex-start; } .picker.top .seg button { flex: none; } }
+@media (forced-colors: active) { .cod-big b { background: none; color: CanvasText; } }
 </style>
 </head>
 <body>
@@ -1185,12 +1203,12 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
   <div class="wrap">
     <a class="brand" href="#top"><b class="wm-robo">Robo</b><b class="wm-code">Code</b><span>Verse</span></a>
     <ul>
-      <li><a href="#assets">Assets</a></li>
       <li><a href="#program">Program</a></li>
       <li><a href="#method">Method</a></li>
       <li><a href="#scaling">Scaling</a></li>
       <li><a href="#robot">VLA</a></li>
       <li><a href="#real">Real robot</a></li>
+      <li><a href="#assets">Gallery</a></li>
       <li><a href="#bibtex">BibTeX</a></li>
     </ul>
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme" title="Theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
@@ -1302,19 +1320,6 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
 <!-- /gen:stats -->
 </div>
 
-<section class="block" id="assets">
-  <div class="wrap">
-    <div class="shead">
-      <div class="sh-t"><h2>Generated assets</h2><details class="xi"><summary aria-label="About the generated assets"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Articulated objects written as code and tested in MuJoCo, in nine categories. Every clip opens and closes all joints of one asset; click one to turn it in 3D next to its program.</p></div></details></div>
-      <div class="rule"></div>
-    </div>
-    <div class="demo gallery rv" id="demo" aria-label="Generated articulated objects opening and closing in simulation, grouped by category">
-      <div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
-      <div class="mosaic" id="mosaic"></div>
-      <div class="hint"><span><i class="dot"></i>written as code &middot; verified in <b>MuJoCo</b></span><span>click a cell: 3D view and program</span></div>
-    </div>
-  </div>
-</section>
 
 <section class="block" id="program">
   <div class="wrap">
@@ -1322,6 +1327,10 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
       <h2>Every asset is a program</h2>
       <p class="lede">A coding model writes each asset from one sentence: Blender code for the parts, a URDF for the joints.</p>
       <div class="rule"></div>
+    </div>
+    <div class="picker top">
+      <div class="seg" id="pseg" role="group" aria-label="Asset"></div>
+      <span class="hint2"><a href="#assets">more in the gallery &darr;</a></span>
     </div>
     <div class="ide rv">
       <div class="stage">
@@ -1341,10 +1350,6 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
         <div class="fbar"><span>robot.urdf</span><span class="what" id="pwhat2">links and joints</span></div>
         <div class="pane" id="purdf" tabindex="0" aria-label="robot.urdf"></div>
       </div>
-    </div>
-    <div class="picker">
-      <div class="seg" id="pseg" role="group" aria-label="Asset"></div>
-      <span class="hint2">or click any asset above</span>
     </div>
   </div>
 </section>
@@ -1831,6 +1836,65 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
       <p class="cap">Trained on 10,000 generated assets; percentages are the share of the joint range opened.</p>
     </div>
   </div>
+    <div class="cod rv">
+      <h3>Better coding models, better assets</h3>
+<!-- gen:coders -->
+      <div class="cod-stat"><span class="cod-big">35.2<small>%</small><i>&rarr;</i><b>56.8<small>%</small></b></span><span class="cod-k">verified assets from the same 1,000 descriptions, Gemini 3.8 Flash &rarr; Gemini 4 Argon</span></div>
+      <figure class="cod-fig" aria-label="Point-cloud policy success on the kitchen test: assets written by Gemini 4 Argon give 33.6% at 10 assets and 59.1% at 10,000; assets written by Gemini 3.8 Flash give 18.3% and 54.8%.">
+        <div class="cod-h">Robot policy trained on each model&rsquo;s assets</div>
+<svg class="chart cod" viewBox="0 0 330 214" role="img" aria-labelledby="cd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="cd-t">Kitchen-test success of the point-cloud policy trained on assets written by Gemini 4 Argon or by Gemini 3.8 Flash</title>
+<line class="grid" x1="44" y1="176.0" x2="238" y2="176.0"/>
+<text class="tick" x="37" y="180.5" text-anchor="end">0</text>
+<line class="grid" x1="44" y1="122.0" x2="238" y2="122.0"/>
+<text class="tick" x="37" y="126.5" text-anchor="end">20</text>
+<line class="grid" x1="44" y1="68.0" x2="238" y2="68.0"/>
+<text class="tick" x="37" y="72.5" text-anchor="end">40</text>
+<line class="grid" x1="44" y1="14.0" x2="238" y2="14.0"/>
+<text class="tick" x="37" y="18.5" text-anchor="end">60</text>
+<line class="axis" x1="44" y1="176" x2="238" y2="176"/>
+<line class="axis" x1="44.0" y1="176" x2="44.0" y2="181"/>
+<text class="tick" x="44.0" y="196" text-anchor="middle">10</text>
+<line class="axis" x1="108.7" y1="176" x2="108.7" y2="181"/>
+<text class="tick" x="108.7" y="196" text-anchor="middle">100</text>
+<line class="axis" x1="173.3" y1="176" x2="173.3" y2="181"/>
+<text class="tick" x="173.3" y="196" text-anchor="middle">1k</text>
+<line class="axis" x1="238.0" y1="176" x2="238.0" y2="181"/>
+<text class="tick" x="238.0" y="196" text-anchor="middle">10k</text>
+<text class="axt" x="141" y="212" text-anchor="middle">Generated training assets</text>
+<text class="axt" transform="translate(11,95) rotate(-90)" text-anchor="middle">Success (%)</text>
+<polyline class="line cod-f" points="44.0,126.6 108.7,74.5 173.3,35.6 238.0,28.0"/>
+<g class="pt z" tabindex="0" data-x="44.0" data-y="126.6"><title>Coding model: Gemini 3.8 Flash
+10 generated assets, written by this model only
+Kitchen test (279 tasks): 18.3% ± 1.9 (s.d. over 3 seeds)</title><circle class="ring" cx="44.0" cy="126.6" r="9"/><rect class="mk-fill" x="38.4" y="121.0" width="11.2" height="11.2" rx="1"/></g>
+<g class="pt z" tabindex="0" data-x="108.7" data-y="74.5"><title>Coding model: Gemini 3.8 Flash
+100 generated assets, written by this model only
+Kitchen test (279 tasks): 37.6% ± 0.7 (s.d. over 3 seeds)</title><circle class="ring" cx="108.7" cy="74.5" r="9"/><rect class="mk-fill" x="103.1" y="68.9" width="11.2" height="11.2" rx="1"/></g>
+<g class="pt z" tabindex="0" data-x="173.3" data-y="35.6"><title>Coding model: Gemini 3.8 Flash
+1,000 generated assets, written by this model only
+Kitchen test (279 tasks): 52.0% (one seed)</title><circle class="ring" cx="173.3" cy="35.6" r="9"/><rect class="mk-fill" x="167.7" y="30.0" width="11.2" height="11.2" rx="1"/></g>
+<g class="pt z" tabindex="0" data-x="238.0" data-y="28.0"><title>Coding model: Gemini 3.8 Flash
+10,000 generated assets, written by this model only
+Kitchen test (279 tasks): 54.8% (one seed)</title><circle class="ring" cx="238.0" cy="28.0" r="9"/><rect class="mk-fill" x="232.4" y="22.4" width="11.2" height="11.2" rx="1"/></g>
+<text class="lab" x="247.0" y="40.0">3.8 Flash</text>
+<polyline class="line ours" points="44.0,85.3 108.7,55.0 173.3,21.3 238.0,16.4"/>
+<g class="pt ours" tabindex="0" data-x="44.0" data-y="85.3"><title>Coding model: Gemini 4 Argon
+10 generated assets, written by this model only
+Kitchen test (279 tasks): 33.6% ± 0.2 (s.d. over 3 seeds)</title><circle class="ring" cx="44.0" cy="85.3" r="9"/><circle class="mk-ours" cx="44.0" cy="85.3" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="108.7" data-y="55.0"><title>Coding model: Gemini 4 Argon
+100 generated assets, written by this model only
+Kitchen test (279 tasks): 44.8% ± 0.7 (s.d. over 3 seeds)</title><circle class="ring" cx="108.7" cy="55.0" r="9"/><circle class="mk-ours" cx="108.7" cy="55.0" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="173.3" data-y="21.3"><title>Coding model: Gemini 4 Argon
+1,000 generated assets, written by this model only
+Kitchen test (279 tasks): 57.3% (one seed)</title><circle class="ring" cx="173.3" cy="21.3" r="9"/><circle class="mk-ours" cx="173.3" cy="21.3" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="238.0" data-y="16.4"><title>Coding model: Gemini 4 Argon
+10,000 generated assets, written by this model only
+Kitchen test (279 tasks): 59.1% (one seed)</title><circle class="ring" cx="238.0" cy="16.4" r="9"/><circle class="mk-ours" cx="238.0" cy="16.4" r="5.5"/></g>
+<text class="lab lab-b" x="247.0" y="12.4">4 Argon</text>
+</svg>
+      </figure>
+<!-- /gen:coders -->
+    </div>
   </div>
 </section>
 
@@ -1971,6 +2035,21 @@ Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="56.0" cy="249.0" r="9"/
   </div>
 </section>
 
+<section class="block" id="assets">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sh-t"><h2>Generated assets gallery</h2><details class="xi"><summary aria-label="About the generated assets"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Articulated objects written as code and tested in MuJoCo, in nine categories. Every clip opens and closes all joints of one asset; click one to turn it in 3D next to its program.</p></div></details></div>
+      <div class="rule"></div>
+    </div>
+    <div class="demo gallery rv" id="demo" aria-label="Generated articulated objects opening and closing in simulation, grouped by category">
+      <div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
+      <div class="mosaic" id="mosaic"></div>
+      <div class="hint"><span><i class="dot"></i>written as code &middot; verified in <b>MuJoCo</b></span><span>click a cell: 3D view and program</span></div>
+    </div>
+  </div>
+</section>
+
+
 <section class="block" id="bibtex">
   <div class="wrap">
     <div class="shead"><h2>BibTeX</h2><div class="rule"></div></div>
@@ -2000,7 +2079,8 @@ const V = "assets/video/", V2 = "assets/v2/video/";
 // hero scenes: generated assets that pass the simulator's tests and a self-interpenetration screen of the rendered motion
 const SCENES = {"Large appliances": [["k_wall_oven", "Double wall oven"], ["k_microwave", "Countertop microwave"], ["k_dishwasher", "Dishwasher"], ["k_freezer", "Upright freezer"], ["n_chest_freezer", "Chest freezer"], ["n_top_freezer_refrigerator", "Top-freezer refrigerator"], ["n_freestanding_range", "Freestanding range"], ["k_wine", "Wine cooler"], ["n_washing_machine", "Washing machine"]], "Countertop appliances": [["k_toaster_oven", "Toaster oven"], ["k_espresso", "Espresso machine"], ["k_air_fryer", "Air fryer"], ["k_waffle", "Waffle maker"], ["n_electric_kettle", "Electric kettle"], ["n_drip_coffee_maker", "Drip coffee maker"], ["n_slow_cooker", "Slow cooker"], ["n_bread_maker", "Bread maker"], ["n_panini_press", "Panini press"]], "Cabinets & storage": [["k_base_cabinet", "Base cabinet"], ["k_pantry", "Pantry cabinet"], ["k_trash", "Pull-out trash cabinet"], ["n_wall_cabinet", "Wall cabinet"], ["n_sideboard", "Sideboard"], ["n_china_hutch", "China hutch"], ["n_kitchen_cart", "Kitchen cart"], ["n_kitchen_island", "Kitchen island"], ["n_sink_base_cabinet", "Sink base cabinet"]], "Fixtures": [["n_gas_cooktop", "Gas cooktop"], ["n_range_hood", "Range hood"], ["n_kitchen_faucet", "Kitchen faucet"], ["n_pull_down_faucet", "Pull-down faucet"], ["n_pot_filler_faucet", "Pot filler faucet"], ["n_island_sink", "Island sink"], ["n_dish_rack", "Dish rack"], ["n_toilet", "Toilet"], ["n_island_sink2", "Island sink"]], "Furniture": [["b_nightstand", "Nightstand"], ["b_dresser6", "Dresser"], ["b_chest5", "Chest of drawers"], ["o_exec", "Executive desk"], ["o_writing", "Writing desk"], ["o_study", "Desk with hutch"], ["b_vanity", "Vanity desk"], ["l_drum", "Drum table"], ["l_hex", "Side table"]], "Doors": [["d_heritage", "Door with transom"], ["d_barn", "Barn door"], ["n_front_door", "Front door"], ["n_french_doors", "French doors"], ["d_pocket", "Pocket doors"], ["n_bifold_doors", "Bifold doors"], ["n_pivot_door", "Pivot door"], ["d_terrace", "Patio door"], ["n_automatic_sliding_doors", "Automatic sliding doors"]], "Windows": [["w_twin", "Single-hung window"], ["w_casement", "Casement window"], ["n_bay_window", "Bay window"], ["w_slide", "Sash window"], ["n_transom_window", "Transom window"], ["n_awning_window", "Awning window"], ["n_french_window", "French window"], ["n_steel_frame_window", "Steel-frame window"], ["n_picture_window", "Picture window"]], "Electronics": [["o_printer2", "Laser printer"], ["n_all_in_one_printer", "All-in-one printer"], ["o_laptop", "Laptop"], ["s_phone", "Flip phone"], ["s_usb", "USB drive"], ["n_office_printer", "Office printer"], ["n_laptop", "Laptop"], ["n_swivel_usb_drive", "Swivel USB drive"], ["s_usb1", "USB drive"]], "Cases & containers": [["s_toolchest", "Tool chest"], ["s_jewelry", "Jewelry box"], ["s_watch", "Watch box"], ["b_blanket", "Blanket chest"], ["s_toy", "Toy chest"], ["o_safe", "Safe"], ["n_briefcase", "Briefcase"], ["s_bottle", "Water bottle"], ["n_pump_bottle", "Pump bottle"]]};
 const SLUG = {"Large appliances": "large_appliances", "Countertop appliances": "countertop_appliances", "Cabinets & storage": "cabinets_storage", "Fixtures": "fixtures", "Furniture": "furniture", "Doors": "doors", "Windows": "windows", "Electronics": "electronics", "Cases & containers": "cases_containers"};
-const FEATURED = [["k_microwave", "Microwave", "Large appliances"], ["s_toolchest", "Tool chest", "Cases & containers"], ["o_printer2", "Printer", "Electronics"], ["b_nightstand", "Nightstand", "Furniture"]];
+const CODE5 = new Set(["k_microwave", "s_toolchest", "o_printer2", "b_nightstand"]);
+const FEATURED = [["k_wall_oven", "Double wall oven", "Large appliances"], ["k_microwave", "Microwave", "Large appliances"], ["k_espresso", "Espresso machine", "Countertop appliances"], ["s_toolchest", "Tool chest", "Cases & containers"], ["o_printer2", "Laser printer", "Electronics"], ["n_bay_window", "Bay window", "Windows"]];
 const FTL = {"k_microwave": [["door_hinge", "door", "hinge", 0.417, 1.375], ["upper_dial_joint", "upper_dial", "hinge", 1.75, 2.708], ["lower_dial_joint", "lower_dial", "hinge", 3.083, 4.042], ["turntable_joint", "turntable", "hinge", 4.417, 5.375]], "s_toolchest": [["carcass_to_lid", "lid", "hinge", 0.417, 1.375], ["carcass_to_drawer_top", "drawer_top", "slide", 1.75, 2.708], ["carcass_to_drawer_mid", "drawer_mid", "slide", 3.083, 4.042], ["carcass_to_drawer_bot", "drawer_bot", "slide", 4.417, 5.375]], "o_printer2": [["cassette_slide", "paper_cassette", "slide", 0.417, 1.375], ["toner_door_hinge", "front_toner_door", "hinge", 1.75, 2.708], ["paper_stop_hinge", "paper_stop_flap", "hinge", 3.083, 4.042]], "b_nightstand": [["upper_drawer_slide", "upper_drawer", "slide", 0.417, 1.375], ["lower_drawer_slide", "lower_drawer", "slide", 1.75, 2.708]]};
 const ROLL = [
   ["microwave", "Microwave", true, "opened 92%"], ["fridge", "Refrigerator", true, "opened 91%"],
@@ -2379,7 +2459,7 @@ async function loadProgram(key, scene, featured) {
   const label = (SCENES[scene].find(r => r[0] === key) || [key, key])[1];
   document.getElementById("pname").textContent = label;
   P.py.innerHTML = P.urdf.innerHTML = '<div class="msg">loading the program&hellip;</div>';
-  const clip = featured ? V2 + "code5/" + key : V2 + "hero5/" + key;
+  const clip = featured && CODE5.has(key) ? V2 + "code5/" + key : V2 + "hero5/" + key;   // code5: sequential program clips (4 assets)
   partsFor(null);
   const chip = document.getElementById("pjoint");             // nothing of the previous program stays on screen while this one loads
   chip.textContent = "at rest"; chip.classList.remove("on"); P.active = -2; P.part = null;
@@ -2831,7 +2911,7 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
   const GO = { 2: ".m2-a-dp", 3: ".m2-a-pc", 4: ".m2-a-build", 5: ".m2-a-up", 6: ".m2-a-fc", 7: ".m2-a-build", 8: ".m2-a-pass", 9: ".m2-fork .m2-ar" };
   const CUR = [null, ".m2-desc", ".m2-plan", ".m2-code", ".m2-tests", ".m2-fb", ".m2-code", ".m2-tests", ".m2-asset", null];
   const ANC = [null, ".m2-desc", ".m2-plan", ".m2-code", ".m2-tests", ".m2-fb", ".m2-code", ".m2-tests", ".m2-asset", ".m2-use"].map(s => s && q(s));
-  const DUR = [700, 2500, 2300, 2700, 4800, 3000, 2800, 2400, 2300, 0];   // time on each step (0: before step 1)
+  const DUR = [300, 1300, 1100, 1300, 2400, 1500, 1400, 1300, 1200, 0];   // time on each step (0: before step 1); 12-06 Ziyao: ~2x faster (was 23.5 s, now 11.8 s)
   const play = q(".m2-play"), again = q(".m2-again");
   const quote = q(".m2-quote"), qs = quote && quote.querySelector("span"), full = qs ? qs.textContent : "";
   let k = 0, paused = false, vis = false, timer = 0, typer = 0;
@@ -2841,7 +2921,7 @@ document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button"
     clearInterval(typer); if (!qs) return;
     if (!on) { qs.textContent = full; quote.classList.remove("typing"); return; }
     let n = 0; qs.textContent = ""; quote.classList.add("typing");
-    typer = setInterval(() => { n += 2; qs.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typer); quote.classList.remove("typing"); } }, 30);
+    typer = setInterval(() => { n += 4; qs.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typer); quote.classList.remove("typing"); } }, 25);
   }
   function apply(nk, fly) {
     const was = k; k = nk;
