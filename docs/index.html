@@ -880,11 +880,11 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
     <div class="h-title">
       <h1><span class="wm-robo">Robo</span><span class="wm-code">Code</span><span class="grad-text">Verse</span></h1>
       <p class="sub">Scaling 3D Coding to Robot Manipulation with Simulation-Verified Articulated Objects</p>
-      <p class="hlede">3D coding generates simulation-verified articulated assets that can scale up robot manipulation learning.</p>
+      <p class="hlede"><b>TL;DR:</b> 3D coding generates simulation-verified articulated assets that can scale up robot manipulation learning.</p>
     </div>
 <!-- gen:herochart -->
     <figure class="herochart" aria-label="Scaling result">
-      <figcaption class="hc-head"><b>More generated assets, better policy</b><span>Success rate on all 399 held-out tasks of both tests</span></figcaption>
+      <figcaption class="hc-head"><b>More generated assets, better robot policy</b><span>Success rate on all 399 held-out tasks of both tests</span></figcaption>
 <svg class="chart hero" viewBox="0 0 440 322" role="img" aria-labelledby="hc-t" xmlns="http://www.w3.org/2000/svg">
 <title id="hc-t">Success rate on all 399 held-out tasks of both tests versus number of generated training assets</title>
 <defs><linearGradient id="hc-ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient><linearGradient id="hc-ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a0"/><stop offset="1" class="a1"/></linearGradient></defs>
@@ -907,10 +907,10 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 <line class="axis" x1="296.7" y1="262" x2="296.7" y2="267"/>
 <text class="tick" x="296.7" y="284" text-anchor="middle">1k</text>
 <line class="axis" x1="420.0" y1="262" x2="420.0" y2="267"/>
-<text class="tick" x="420.0" y="284" text-anchor="middle">10k*</text>
+<text class="tick" x="420.0" y="284" text-anchor="middle">10k</text>
 <text class="axt" x="235" y="314" text-anchor="middle">Generated training assets (log scale)</text>
 <text class="axt" transform="translate(14,138) rotate(-90)" text-anchor="middle">Success rate (%)</text>
-<polygon class="area" points="50.0,198.8 173.3,100.4 296.7,47.5 420.0,28.1 420.0,262.0 50.0,262.0"/>
+<polygon class="area" points="50.0,198.8 173.3,100.4 296.7,47.5 420.0,31.4 420.0,262.0 50.0,262.0"/>
 <g class="pt art" tabindex="0" data-x="232.2" data-y="92.9"><title>Articraft (library): 300 assets per test
 Kitchen test: its kitchen categories; other test: the test's product types
 Same policy and training budget
@@ -921,7 +921,7 @@ Kitchen test: its kitchen categories; other test: disjoint from the test objects
 Same policy and training budget
 All 399 held-out tasks, both tests pooled: 30.6%</title><circle class="ring" cx="232.2" cy="135.5" r="11"/><path class="mk-hollow" d="M232.2,128.5 L237.8,135.5 L232.2,142.5 L226.6,135.5 Z"/></g>
 <text class="lab" x="244.2" y="140.5">PartNet-Mobility</text>
-<polyline class="line ours" pathLength="1" points="50.0,198.8 173.3,100.4 296.7,47.5 420.0,28.1"/>
+<polyline class="line ours" pathLength="1" points="50.0,198.8 173.3,100.4 296.7,47.5 420.0,31.4"/>
 <g class="pt ours" style="--i:0" tabindex="0" data-x="50.0" data-y="198.8"><title>Ours: 10 generated assets
 All 399 held-out tasks, both tests pooled: 15.3%
 Seeds: 3 kitchen, 3 other categories
@@ -937,14 +937,10 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="296.7" cy
 <g class="pt ours" style="--i:3" tabindex="0" data-x="420.0" data-y="31.4"><title>Ours: 10,000 generated assets
 All 399 held-out tasks, both tests pooled: 55.8%
 Seeds: 3 kitchen, 2 other categories
-Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy="31.4" r="11"/><circle class="mk-ours-hollow" cx="420.0" cy="31.4" r="5"/></g>
-<g class="pt ours" style="--i:4" tabindex="0" data-x="420.0" data-y="28.1"><title>Ours: 10,000 generated assets*
-All 399 held-out tasks, both tests pooled: 56.6%
-Four times the training steps (one seed)
-Training: 625,200 steps</title><circle class="ring" cx="420.0" cy="28.1" r="11"/><circle class="mk-ours" cx="420.0" cy="28.1" r="5.5"/></g>
+Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy="31.4" r="11"/><circle class="mk-ours" cx="420.0" cy="31.4" r="5.5"/></g>
 <text class="lab lab-b" x="418.0" y="56.4" text-anchor="end">Ours</text>
 </svg>
-      <p class="hc-cap"><span>Same policy and training budget at every size. 10k*: four times the training steps (one seed).</span><a class="more" href="#scaling">all tests &rarr;</a></p>
+      <p class="hc-cap"><span></span><a class="more" href="#scaling">all tests &rarr;</a></p>
     </figure>
 <!-- /gen:herochart -->
     <div class="h-meta">
@@ -1255,7 +1251,7 @@ Training: 625,200 steps</title><circle class="ring" cx="420.0" cy="28.1" r="11"/
   <div class="wrap">
     <div class="shead">
       <span class="eyebrow">1 &middot; Point-cloud policy</span>
-      <h2>More generated assets, better policy</h2>
+      <h2>More generated assets, better robot policy</h2>
       <p class="lede">The same policy, trained only on 10 to 10,000 generated assets, keeps improving on held-out objects.</p>
       <div class="rule"></div>
     </div>
