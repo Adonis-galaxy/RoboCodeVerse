@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b4ee6'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation">
-<meta property="og:image" content="assets/v2/video/hero5/k_wall_oven.jpg">
+<meta property="og:image" content="assets/v2/og/k_wall_oven.jpg">
 <meta name="rcv-page" content="v2">
 <style>
 /* RoboCodeVerse project page. Layout family of the authors' Ego2Wrist page (sticky blurred nav, display
@@ -1111,6 +1111,16 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 @media (hover: none), (max-width: 560px) { .v3hint { display: none; } }
 .v3s { position: absolute; top: 9px; right: 9px; z-index: 3; font: 600 11.5px/1.2 var(--font-display); color: #eef0fa; background: rgba(10, 12, 24, 0.72); padding: 4px 9px; border-radius: 7px; cursor: help; }
 .v3s[hidden], .stage .screen.three .v3s { display: none; }
+/* 12-07 dark media: every clip and poster in hero5/, hero5x/ and code5/ is the white render and the dark render side by side
+   (a 16 px gutter between them), every part sprite in parts5/ the white sprite over the dark one.  The box shows one frame
+   (aspect-ratio 1, object-fit: cover), so object-position picks the half: left in the light theme, right in the dark one; a
+   single-frame file fills the box either way.  Sprite tiles: JS sets --ppx and the light / dark y (--ppl, --ppd). */
+.tile video, .stage video { object-position: left center; }
+:root[data-theme="dark"] .tile video, :root[data-theme="dark"] .stage video { object-position: right center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile video, :root:not([data-theme="light"]) .stage video { object-position: right center; } }
+.stage .part { background-position: var(--ppx, 0%) var(--ppl, 0%); }
+:root[data-theme="dark"] .stage .part { background-position: var(--ppx, 0%) var(--ppd, 0%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stage .part { background-position: var(--ppx, 0%) var(--ppd, 0%); } }
 /* textpass: (i) panels */
 /* Details behind an (i): a native <details class="xi">.  The (i) is the pipeline's (i) (.pi summary), the panel is the pipeline's
    floated (i) text.  The script opens one on hover (mouse), keyboard focus or tap, keeps it inside the viewport, and closes it on
@@ -2016,6 +2026,8 @@ document.documentElement.classList.add("js");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const STATIC = reduce || /[?&]static\b/.test(location.search);   // ?static: everything shown at once (screenshots, print)
 const V = "assets/video/", V2 = "assets/v2/video/";
+const PACK_GAP = 16;                                          // 12-07: px between the white and the dark half of a packed clip or poster
+function darkNow() { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
 
 // ------------------------------------------------------------ data
 // hero scenes: generated assets that pass the simulator's tests and a self-interpenetration screen of the rendered motion
@@ -2096,12 +2108,14 @@ function fill(t, i, k, label, fade) {
   const v = t.querySelector("video"), g = t.querySelector(".ghost"), b = t.querySelector(".codebtn");
   if (fade) {
     try {
-      const w = v.videoWidth || 432, h = v.videoHeight || 432, ctx = g.getContext("2d");
-      g.width = w; g.height = h;
       const im = posters[t.dataset.k];
-      if (v.readyState >= 2 && v.videoWidth) ctx.drawImage(v, 0, 0, w, h);
-      else if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, w, h);
-      else fade = false;
+      const src = v.readyState >= 2 && v.videoWidth ? v : im && im.complete && im.naturalWidth ? im : null;
+      if (src) {
+        const W = src.videoWidth || src.naturalWidth, H = src.videoHeight || src.naturalHeight;
+        const packed = W > 1.5 * H, fw = packed ? (W - PACK_GAP) / 2 : W;   // packed: white | gutter | dark, draw the half on screen
+        g.width = fw; g.height = H;
+        g.getContext("2d").drawImage(src, packed && darkNow() ? W - fw : 0, 0, fw, H, 0, 0, fw, H);
+      } else fade = false;
     } catch (_) { fade = false; }
     if (fade) { g.style.transition = "none"; g.style.opacity = "1"; }
   }
@@ -2262,9 +2276,11 @@ const PA = [document.getElementById("ppa"), document.getElementById("ppb")];
 let paI = 0, paTok = 0;
 function tileOn(el, sp, i) {                                 // show tile i of the asset's sprite (square tiles, cols x rows)
   const c = sp.cols, r = sp.rows, col = i % c, row = Math.floor(i / c);
+  const R = sp.packed ? 2 * r : r, y = k => `${R > 1 ? k / (R - 1) * 100 : 0}%`;   // packed: the white sprite over the dark one
   el.style.backgroundImage = `url("${sp.src}")`;
-  el.style.backgroundSize = `${c * 100}% ${r * 100}%`;
-  el.style.backgroundPosition = `${c > 1 ? col / (c - 1) * 100 : 0}% ${r > 1 ? row / (r - 1) * 100 : 0}%`;
+  el.style.backgroundSize = `${c * 100}% ${R * 100}%`;
+  el.style.setProperty("--ppx", `${c > 1 ? col / (c - 1) * 100 : 0}%`);
+  el.style.setProperty("--ppl", y(row)); el.style.setProperty("--ppd", y(sp.packed ? row + r : row));   // light / dark row (CSS picks)
 }
 function partImg(i) {                                        // crossfade between two tiles; null = back to the clip itself
   if (P.threeOn) { P.three.highlight(i === null || i === undefined ? null : (P.part || null)); return; }   // 3D: tint the part
@@ -2343,7 +2359,7 @@ function partsFor(key) {                                     // key null: no map
   P.pyOwn = owners(P.parts, "py"); P.urOwn = owners(P.parts, "urdf");
   const sp = P.sprite = { src: V2 + "parts5/" + key + ".jpg", cols: P.parts.cols, rows: P.parts.rows, ok: false, wait: [] };
   const im = new Image(); im.decoding = "async";
-  im.onload = () => { sp.ok = true; sp.wait.splice(0).forEach(f => f()); };
+  im.onload = () => { sp.packed = im.naturalHeight > 1.5 * im.naturalWidth / sp.cols * sp.rows; sp.ok = true; sp.wait.splice(0).forEach(f => f()); };
   im.src = sp.src;
   if (!P.v.paused) P.v.pause();                              // the walk starts from the rest frame
   try { P.v.currentTime = 0; } catch (_) {}
@@ -2469,7 +2485,7 @@ function engage3D(kind) {                                     // the reader pres
   const base = P.holdUntil === Infinity ? (P.holdPrev || 0) : P.holdUntil;
   P.holdUntil = Math.max(base, performance.now() + IDLE_MS);
 }
-const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const isDark = darkNow;
 const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
                pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>' };
 function setPlayIcon() {
