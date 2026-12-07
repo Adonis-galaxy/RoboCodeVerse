@@ -12,13 +12,59 @@ Fengyu Yang<sup>1</sup>, Renrui Zhang<sup>7</sup>, Yunhao Ge<sup>2</sup>, Heathe
 
 <sup>\*</sup>Equal contribution &nbsp; <sup>†</sup>Project lead
 
-The project page source is in [`docs/`](docs/).
+<p align="center">
+  <img src="media/teaser.jpg" width="100%" alt="RoboCodeVerse: (a) generated assets manipulated in simulation, (b) simulator feedback turns a blocked oven door into a verified asset, (c) policy success grows with more generated assets">
+</p>
+
+## News
+
+- **2026-12-07**: Code, the 19,849 generated assets and the policy checkpoints are released.
+- **Coming soon**: the paper on arXiv.
+
+## Demo
+
+<p align="center">
+  <a href="media/RoboCodeVerse_demo.mp4"><img src="media/demo_preview.gif" width="100%" alt="RoboCodeVerse demo: program, simulator tests, generated assets, policies in simulation, real robot"></a>
+</p>
+
+[Full demo video (54 s)](media/RoboCodeVerse_demo.mp4). More videos and an interactive viewer of the assets are on the
+[project page](https://adonis-galaxy.github.io/RoboCodeVerse/).
+
+## Pipeline
+
+<p align="center">
+  <img src="media/pipeline.jpg" width="100%" alt="RoboCodeVerse pipeline">
+</p>
 
 A planner LLM turns a short product description into a typed plan, a coding LLM writes a Python program that builds an
 articulated asset (Blender geometry + URDF kinematics + declared physics), MuJoCo executes it after every revision and
 returns structured, quantitative failure reports, and the loop repeats. An independent evaluator then decides which
 delivered assets are *verified*. A point-cloud policy trained on the generated assets is evaluated on held-out
-RoboCasa and PartNet-Mobility objects.
+RoboCasa and PartNet-Mobility objects, and MimicGen adapts RoboCasa's human demonstrations to the generated assets to
+fine-tune the vision-language-action model π<sub>0.5</sub>.
+
+## Results
+
+<p align="center">
+  <img src="media/scaling.png" width="85%" alt="Policy success versus the number of generated training assets">
+</p>
+
+Success of the policy trained only on generated assets versus their number (log x-axis), on 279 held-out RoboCasa
+kitchen tasks (a) and 120 held-out PartNet-Mobility tasks (b); the line connects policies trained for the same 156,300
+steps at every size. Articraft and PartNet-Mobility: 300 assets each (in (b) also all usable Articraft records); dotted
+line in (a): trained on RoboCasa's own fixtures outside the test. 10k\*: the same 10,000 assets trained for four times
+as many steps (one seed). Large markers: mean over seeds; small: each seed.
+
+<p align="center">
+  <img src="media/vla.png" width="60%" alt="pi0.5 success versus the number of generated training assets">
+</p>
+
+π<sub>0.5</sub> fine-tuned on demonstrations on generated assets: success on 56 held-out RoboCasa fixtures, averaged over
+8 tasks, versus the number of training assets.
+
+## Repository layout
+
+The project page source is in [`docs/`](docs/).
 
 | folder | what |
 |---|---|
