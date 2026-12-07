@@ -1,0 +1,1548 @@
+name: simready_kitchen_big_b1_37
+track: articulated_object
+language: urdf_blender
+description: 'kitchen log-scale batch 1: prompts 1-600 of 9600 (80 product types, round-robin), written by gemini:gemini-4-argon
+  from type names only; nested after simready_kitchen_v1. Coder share 37 (sha1(id) mod 4).'
+prompts:
+- id: kb_french_door_refrigerator_with_bottom_fre_1
+  tier: medium
+  category: kitchen_large
+  product: french door refrigerator with bottom freezer drawer
+  prompt: A retro pastel turquoise French door refrigerator with rounded corners and a bottom pull-out freezer drawer.
+  must_have:
+  - 0.84m W x 0.78m D x 1.75m H retro rounded refrigerator body
+  - '2 upper French doors: left hinges left 115 degrees, right hinges right 115 degrees'
+  - 1 bottom freezer drawer with curved front that slides forward 0.48m
+  - 1 internal upper freezer wire basket that slides forward 0.35m independently
+  - 2 interior crisper drawers that slide forward 0.30m when both upper doors are open at least 90 degrees
+- id: kb_upright_freezer_with_pull_out_drawers_1
+  tier: medium
+  category: kitchen_large
+  product: upright freezer with pull-out drawers
+  prompt: A countertop mini upright freezer with a left-hinged glass door and two slide-out wire baskets inside.
+  must_have:
+  - Countertop cabinet corpus, 0.48m x 0.45m x 0.52m.
+  - 1 front glass door, left-hinged, opens 105 degrees.
+  - 2 internal wire baskets, each slides forward 0.28m.
+  - Baskets clear the door frame when the door is open at least 90 degrees.
+- id: kb_dishwasher_drawer_1
+  tier: medium
+  category: kitchen_large
+  product: dishwasher drawer
+  prompt: Countertop mini single dishwasher drawer in glossy red with a top-hinged water tank filler lid and a pull-out
+    wash tub.
+  must_have:
+  - 'Overall size: 0.55m W x 0.50m D x 0.45m H.'
+  - Main wash tub slides forward 0.40m.
+  - Top water tank filler lid hinges upward at the rear up to 90 degrees.
+  - Filler lid must close flush so it does not collide with overhead cabinets.
+- id: kb_microwave_drawer_1
+  tier: medium
+  category: kitchen_large
+  product: microwave drawer
+  prompt: A 24-inch built-in stainless steel microwave drawer with a top-mounted control panel that tilts out.
+  must_have:
+  - 'Overall size: 0.61m W x 0.60m D x 0.40m H'
+  - Main cavity drawer slides forward 0.38m
+  - Top control panel hinges along its bottom edge to tilt forward 45 degrees
+  - Tilted control panel clears the top edge of the sliding drawer
+- id: kb_chest_freezer_with_lid_1
+  tier: medium
+  category: kitchen_large
+  product: chest freezer with lid
+  prompt: A compact white domestic chest freezer with a single counterbalanced top lid and one removable hanging
+    wire basket.
+  must_have:
+  - Overall dimensions 0.75m W x 0.56m D x 0.85m H with hollow interior tub
+  - Top insulated lid rear-hinged, opens upward to 75 degrees with front recessed grip
+  - 1 upper wire basket sliding horizontally along inner rim rails by 0.45m
+  - Lid opens clear of the inner hanging basket without collision
+- id: kb_countertop_dishwasher_1
+  tier: medium
+  category: kitchen_large
+  product: countertop dishwasher
+  prompt: Generate a compact white countertop dishwasher with a drop-down front window door, a top water fill cap,
+    and one pull-out dish rack inside.
+  must_have:
+  - countertop dishwasher housing 0.42m wide, 0.44m deep, 0.46m high
+  - bottom-hinged front door with transparent window, opens forward 90 degrees
+  - top-mounted water tank cap hinged at rear, opens upward 90 degrees
+  - interior wire dish rack slides forward 0.32m on rails
+  - dish rack clears the open front door and deploys without collision
+- id: kb_pop_up_toaster_with_lever_1
+  tier: medium
+  category: kitchen_countertop
+  product: pop-up toaster with lever
+  prompt: Create a pass-through two-slice toaster with a side carriage lever and a bottom slide-out toast collection
+    drawer where finished bread drops down.
+  must_have:
+  - Toaster housing 0.28m wide x 0.18m deep x 0.25m high with two top loading slots.
+  - Right-side carriage lever slides vertically down 0.10m inside its vertical track.
+  - Bottom front toast collection drawer slides out horizontally 0.16m along the forward axis.
+  - Front rotary browning dial rotates 270 degrees around its horizontal spindle.
+  - Bottom toast drawer clears the internal carriage mechanism at full downward lever travel.
+- id: kb_toaster_oven_with_wire_rack_and_crumb_tr_1
+  tier: medium
+  category: kitchen_countertop
+  product: toaster oven with wire rack and crumb tray
+  prompt: Right-hinged digital countertop toaster oven in dark grey with two slide-out wire racks and a front-access
+    crumb tray.
+  must_have:
+  - 0.46m wide x 0.38m deep x 0.30m high
+  - Front glass door hinged on the right side, opens 105 degrees
+  - Two interior wire racks slide forward 0.24m along side rails
+  - Bottom crumb tray slides forward 0.28m from the lower slot
+  - Wire racks and interior crumb tray require the door to be open at least 90 degrees to slide out without collision
+- id: kb_air_fryer_with_pullout_basket_1
+  tier: medium
+  category: kitchen_countertop
+  product: air fryer with pullout basket
+  prompt: A mini cylindrical single-serving air fryer in pastel mint green with a single mechanical timer dial on
+    the front and a small pullout crisper drawer.
+  must_have:
+  - Compact cylindrical body 0.22m wide, 0.24m deep, 0.29m tall.
+  - Bottom pullout basket slides forward 0.18m.
+  - Front timer dial rotates 300 degrees around its front-facing axis.
+  - Removable perforated crisper plate inside basket lifts up 0.10m once drawer is fully extended.
+- id: kb_sandwich_maker_1
+  tier: medium
+  category: kitchen_countertop
+  product: sandwich maker
+  prompt: A compact two-slice clamshell sandwich maker with a front latch and triangular pocket plates.
+  must_have:
+  - Overall size approximately 0.24m wide x 0.23m deep x 0.09m high when closed.
+  - Upper heated lid hinged at the rear opening 95 degrees.
+  - Front locking clip hinged on the lower body pivoting 45 degrees to latch the upper lid.
+  - Upper lid clears the front clip when the clip is rotated fully downward.
+- id: kb_ice_cream_maker_with_lid_1
+  tier: medium
+  category: kitchen_countertop
+  product: ice cream maker with lid
+  prompt: A compact countertop ice cream maker in pastel blue with a clear top lid that flips up and an internal
+    mixing paddle.
+  must_have:
+  - cylindrical base housing about 0.24m diameter x 0.30m tall
+  - clear top lid rear-hinged opening upwards 95 degrees
+  - removable freezer bowl inside the base
+  - internal dasher paddle that rotates 360 degrees continuously around vertical axis
+  - paddle sits below the closed lid without interfering with lid swing
+- id: kb_egg_cooker_with_lid_1
+  tier: medium
+  category: kitchen_countertop
+  product: egg cooker with lid
+  prompt: A compact round 6-egg electric steamer with a clear dome lid and a front power switch.
+  must_have:
+  - Cylindrical base with clear dome lid, 0.16m x 0.16m x 0.15m overall.
+  - Removable dome lid lifts vertically up to 0.15m off the base.
+  - Removable 6-egg tray inside lifts vertically up to 0.12m.
+  - Front rocker switch pivots 20 degrees.
+  - Egg tray nests inside the heating plate rim without colliding with the closed lid.
+- id: kb_dish_drying_rack_with_cutlery_drawer_1
+  tier: medium
+  category: kitchen_fixture
+  product: dish drying rack with cutlery drawer
+  prompt: A compact stainless steel dish drying rack with a pull-out cutlery drawer underneath and a slide-out drip
+    tray.
+  must_have:
+  - overall size 0.42 m W x 0.30 m D x 0.18 m H
+  - wire rack body with plate slots above a lower drawer compartment
+  - cutlery drawer slides forward 0.22 m with internal dividers
+  - bottom drip tray slides forward 0.25 m beneath the drawer
+  - cutlery drawer clears the drip tray below by 0.01 m
+- id: kb_roll_top_bread_box_1
+  tier: hard
+  category: kitchen_cabinet
+  product: roll-top bread box
+  prompt: A tall vertical two-tier wooden bread box with two stacked roll-top tambour doors.
+  must_have:
+  - Overall dimensions 0.35m wide x 0.28m deep x 0.42m high
+  - Upper curved tambour door slides upward and back along side tracks by 0.18m
+  - Lower curved tambour door slides upward and back along side tracks by 0.18m
+  - Upper and lower doors retract into separate internal upper cavities without colliding
+- id: kb_pull_out_spice_rack_cabinet_1
+  tier: medium
+  category: kitchen_cabinet
+  product: pull-out spice rack cabinet
+  prompt: A narrow white pull-out spice rack base cabinet with three wooden shelves and chrome side rails.
+  must_have:
+  - 0.15m W x 0.60m D x 0.87m H
+  - 1 front-attached three-tier pull-out rack sliding forward 0.50m
+  - chrome retaining bars on both left and right sides of each shelf
+  - rack shelves clear the front cabinet frame opening with 0.01m side clearance
+- id: kb_kitchen_cart_with_drawers_and_a_door_1
+  tier: medium
+  category: kitchen_cabinet
+  product: kitchen cart with drawers and a door
+  prompt: Compact white rolling kitchen cart with a butcher block top, one wide top drawer, and a single cabinet
+    door below on the left next to open shelving.
+  must_have:
+  - 0.75m W x 0.48m D x 0.88m H with four base casters and a right-side open shelf
+  - 1 top drawer sliding forward 0.35m on rails
+  - 1 lower-left cabinet door hinged on the left edge opening 105 degrees
+  - front handles on drawer and door
+  - drawer and door clear each other throughout full travel
+- id: kb_buffet_sideboard_with_doors_and_drawers_1
+  tier: medium
+  category: kitchen_cabinet
+  product: buffet sideboard with doors and drawers
+  prompt: A mid-century walnut sideboard with three center drawers flanked by two cabinet doors.
+  must_have:
+  - 'Overall dimensions: 1.60m wide, 0.45m deep, 0.78m high.'
+  - Left cabinet door hinges on the left edge, opening outward 110 degrees.
+  - Right cabinet door hinges on the right edge, opening outward 110 degrees.
+  - Three center drawers slide forward horizontally 0.35m.
+  - Drawers and doors operate in separate vertical columns with 0.01m clearance so they never collide.
+- id: kb_deep_pot_drawer_base_cabinet_1
+  tier: medium
+  category: kitchen_cabinet
+  product: deep pot drawer base cabinet
+  prompt: A wide 90cm modern kitchen base cabinet with two deep stacked pot drawers in matte charcoal.
+  must_have:
+  - overall size 0.90m wide x 0.60m deep x 0.88m high with toe kick and countertop
+  - upper pot drawer slides forward 0.50m
+  - lower pot drawer slides forward 0.50m
+  - 3mm vertical gap between drawer fronts so they slide independently without scraping
+- id: kb_dishwasher_drawer_2
+  tier: medium
+  category: kitchen_large
+  product: dishwasher drawer
+  prompt: Triple-tier tall integrated dishwasher drawer column in brushed bronze with three equal pull-out wash
+    drawers.
+  must_have:
+  - 'Overall size: 0.60m W x 0.60m D x 1.25m H.'
+  - Top, middle, and bottom wash drawers each slide forward 0.50m independently.
+  - Maintain 0.01m vertical clearance between drawer fronts to prevent scraping during slide motion.
+- id: kb_chest_freezer_with_lid_2
+  tier: medium
+  category: kitchen_large
+  product: chest freezer with lid
+  prompt: A commercial supermarket ice cream chest freezer with dual curved sliding glass top lids.
+  must_have:
+  - Overall dimensions 1.50m W x 0.65m D x 0.88m H with angled top frame
+  - Left glass lid slides right 0.68m in the lower track with top grip bar
+  - Right glass lid slides left 0.68m in the upper track with top grip bar
+  - Dual tracks offset vertically by 0.02m so lids bypass each other without interference
+- id: kb_range_with_bottom_storage_drawer_2
+  tier: medium
+  category: kitchen_large
+  product: range with bottom storage drawer
+  prompt: A compact 24-inch white apartment gas stove with a left-hinged swing oven door, one interior rack, and
+    a pull-out storage drawer at the base.
+  must_have:
+  - 0.61m W x 0.64m D x 0.91m H
+  - Oven door left-hinged swinging open 110 degrees
+  - Bottom storage drawer slides forward 0.42m
+  - 1 interior oven rack slides forward 0.38m
+  - Oven door swings clear of the bottom drawer and front control panel
+- id: kb_built_in_refrigerator_column_2
+  tier: hard
+  category: kitchen_large
+  product: built-in refrigerator column
+  prompt: A slim 18-inch panel-ready built-in freezer column with a left-hinged door and four internal pull-out
+    baskets.
+  must_have:
+  - 0.45 m wide x 0.63 m deep x 2.13 m tall
+  - single front door, left-hinged, opens 115 degrees
+  - 4 interior wire baskets, slide forward 0.40 m
+  - baskets slide out without hitting the open door at 90 degrees
+- id: kb_air_fryer_with_pullout_basket_2
+  tier: medium
+  category: kitchen_countertop
+  product: air fryer with pullout basket
+  prompt: A dual-basket air fryer with an asymmetric layout featuring one wide main pullout drawer on the left and
+    a narrow side-dish pullout drawer on the right.
+  must_have:
+  - Rectangular housing 0.42m wide, 0.36m deep, 0.32m tall.
+  - Left wide basket slides forward 0.26m.
+  - Right narrow basket slides forward 0.26m independently.
+  - 0.01m lateral clearance between the two parallel drawers to prevent rubbing.
+- id: kb_pod_coffee_machine_with_lever_lid_2
+  tier: medium
+  category: kitchen_countertop
+  product: pod coffee machine with lever lid
+  prompt: A wide hospitality pod coffee brewer with a top-loading lever lid, a pull-out side condiment organizer
+    drawer, and a removable drip tray.
+  must_have:
+  - 'Overall dimensions: 0.34m W x 0.32m D x 0.29m H'
+  - Top-loading pod lever lid hinged at the rear, lifts up 75 degrees
+  - Right-side condiment organizer drawer slides out to the right 0.18m
+  - Front lower drip tray slides forward 0.14m
+  - Side drawer slides perpendicular to the front drip tray with no path overlap
+- id: kb_tilt_head_stand_mixer_2
+  tier: medium
+  category: kitchen_countertop
+  product: tilt-head stand mixer
+  prompt: Sleek rose gold stand mixer with a tilting head, a pull-out cord storage drawer in the pedestal base,
+    and a side dial.
+  must_have:
+  - 0.22m wide x 0.35m deep x 0.35m tall overall
+  - motor head hinged at rear neck, tilts back 45 degrees
+  - side speed dial on right side rotates 270 degrees
+  - small cord drawer at lower rear base slides out 0.10m rearward
+  - dough hook clears the bowl rim when head is tilted up 45 degrees
+- id: kb_countertop_blender_with_lid_2
+  tier: hard
+  category: kitchen_countertop
+  product: countertop blender with lid
+  prompt: Generate a commercial smoothie blender featuring a telescoping two-piece sliding sound shield over a lidded
+    jar and a rotary timer dial.
+  must_have:
+  - Overall size around 0.24 m wide x 0.27 m deep x 0.46 m tall.
+  - Front half of the clear enclosure slides vertically upward 0.18 m along side tracks.
+  - Pitcher lifts upward 0.10 m off the drive socket and its lid lifts upward 0.04 m.
+  - Rotary timer dial on the front panel rotates 270 degrees.
+  - Enclosure shield must slide up 0.18 m before the pitcher or lid can be lifted out.
+- id: kb_food_processor_with_locking_lid_2
+  tier: hard
+  category: kitchen_countertop
+  product: food processor with locking lid
+  prompt: A commercial tilting-bowl cutter mixer food processor with a top-clamped locking lid, a side tilt-lock
+    lever, a lid wiper handle, and a rotary power switch.
+  must_have:
+  - Overall size 0.38 m wide x 0.32 m deep x 0.52 m high.
+  - Bowl assembly tilts forward 90 degrees on a horizontal pivot; side locking lever rotates 60 degrees to release
+    the tilt.
+  - Top locking clamp arm swings 110 degrees upward on a rear hinge; top lid wiper handle rotates 360 degrees; side
+    power switch rotates 90 degrees.
+  - Top locking clamp arm clears the bowl rim before the bowl tilts forward.
+- id: kb_waffle_maker_2
+  tier: medium
+  category: kitchen_countertop
+  product: waffle maker
+  prompt: Heart-shaped Scandinavian waffle iron with five floral segments and a front rotary browning dial.
+  must_have:
+  - 0.21m W x 0.26m D x 0.10m H overall
+  - five-heart griddle plates inside
+  - top lid hinged at the rear opening 100 deg
+  - front browning dial rotating 270 deg
+- id: kb_slow_cooker_with_lid_2
+  tier: hard
+  category: kitchen_countertop
+  product: slow cooker with lid
+  prompt: An 8-quart extra-large digital slow cooker with a lift-off glass lid, removable stoneware pot, and a pull-out
+    probe storage drawer in the base.
+  must_have:
+  - 0.44m wide x 0.32m deep x 0.28m high overall
+  - Glass lid lifts vertically 0.15m and stoneware pot lifts vertically 0.22m
+  - Front base storage drawer slides forward 0.10m
+  - Stoneware pot clears outer housing walls without collision when lid is removed
+- id: kb_deep_fryer_with_lid_and_basket_2
+  tier: medium
+  category: kitchen_countertop
+  product: deep fryer with lid and basket
+  prompt: A wide family-sized double-basket countertop deep fryer with two side-by-side frying wells and a single
+    hinged lid.
+  must_have:
+  - 0.46 m wide x 0.38 m deep x 0.28 m high
+  - full-width top lid hinged at the back, opens 95 degrees
+  - left and right wire fry baskets each slide vertically 0.20 m independently
+  - two top-mounted rotary control dials each rotate 270 degrees
+  - baskets sit side by side with 0.02 m clearance and require open lid to lift out
+- id: kb_pressure_cooker_with_locking_lid_2
+  tier: medium
+  category: kitchen_countertop
+  product: pressure cooker with locking lid
+  prompt: A digital electric multi-cooker pressure pot with a detachable locking lid and front control panel.
+  must_have:
+  - 'Overall size: 0.34m x 0.31m x 0.32m (width x depth x height)'
+  - Top lid rotates 25 degrees counter-clockwise to unlock and lifts vertically up to 0.30m
+  - Steam release valve lever on top of the lid rotates 45 degrees horizontally between sealing and venting
+  - Removable inner cooking pot lifts straight up 0.25m out of the outer housing
+  - Inner pot rim clears the outer housing collar when the lid is removed
+- id: kb_food_dehydrator_with_pull_out_trays_2
+  tier: hard
+  category: kitchen_countertop
+  product: food dehydrator with pull-out trays
+  prompt: Create a stainless steel 6-tray food dehydrator with a drop-down front door and a pull-out crumb tray.
+  must_have:
+  - stainless box body 0.35m W x 0.45m D x 0.32m H
+  - front door bottom-hinged, folds down 90 deg
+  - 6 perforated metal racks on internal ledges, each slides forward 0.36m
+  - 1 bottom drip tray below racks, slides forward 0.36m
+  - racks and drip tray clear the open door
+- id: kb_juicer_with_hinged_lid_2
+  tier: hard
+  category: kitchen_countertop
+  product: juicer with hinged lid
+  prompt: A wide-chute centrifugal juicer with a hinged apple-flipper feed lid, a vertical food pusher, and a side-locking
+    safety bail.
+  must_have:
+  - Overall size approximately 0.32m wide x 0.22m deep x 0.42m high.
+  - Hinged feed chute lid flips forward 180 degrees to drop whole fruit into the throat.
+  - Cylindrical food pusher slides vertically down 0.16m inside the top chute.
+  - U-shaped metal locking bail hinged on the sides, swings down 75 degrees to release the upper cover.
+  - Pusher must be raised fully before the flip lid can rotate through the chute opening.
+- id: kb_pot_filler_faucet_on_swing_arm_2
+  tier: hard
+  category: kitchen_fixture
+  product: pot filler faucet on swing arm
+  prompt: A deck-mounted commercial kettle filler faucet with a low base, a dual-hinged vertical folding arm, and
+    a swivel aerator nozzle.
+  must_have:
+  - Overall size 0.12m wide x 0.48m deep x 0.65m high when raised.
+  - Base turret rotates 360 degrees around the vertical deck axis.
+  - Lower riser arm hinges vertically 90 degrees and upper spout hinges vertically 180 degrees.
+  - Base control valve rotates 90 degrees and tip nozzle swivels 60 degrees.
+  - Upper spout folds down parallel to the lower riser without hitting the base valve.
+- id: kb_dish_drying_rack_with_cutlery_drawer_2
+  tier: medium
+  category: kitchen_fixture
+  product: dish drying rack with cutlery drawer
+  prompt: An enclosed countertop dish drying cabinet with a flip-up clear acrylic cover and a lower sliding cutlery
+    drawer.
+  must_have:
+  - overall size 0.45 m W x 0.35 m D x 0.38 m H
+  - enclosed plastic housing with internal plate rack
+  - clear acrylic hood hinged at top rear, opens upward 95 degrees
+  - lower cutlery drawer slides forward 0.24 m
+  - hood swings up without contacting the lower drawer front
+- id: kb_kitchen_base_cabinet_with_drawers_2
+  tier: hard
+  category: kitchen_cabinet
+  product: kitchen base cabinet with drawers
+  prompt: Wide 120cm rustic pine kitchen base cabinet with three side-by-side top drawers and three lower doors.
+  must_have:
+  - Cabinet body 1.20m W x 0.60m D x 0.90m H.
+  - Three top drawers (left, middle, right) each slide forward 0.45m.
+  - Left and middle lower doors hinge on their left edges to open 105 degrees; right door hinges on its right edge
+    to open 105 degrees.
+  - 3mm clearance between adjacent doors and drawers to prevent collision during operation.
+- id: kb_kitchen_island_with_drawers_and_doors_2
+  tier: medium
+  category: kitchen_cabinet
+  product: kitchen island with drawers and doors
+  prompt: A sleek minimalist kitchen island featuring two wide push-to-open drawers under a double-door upper cabinet
+    section.
+  must_have:
+  - 1.40m wide x 0.80m deep x 0.92m high flush-front island body
+  - Upper left door hinged on left opening 105 degrees, upper right door hinged on right opening 105 degrees
+  - 2 full-width lower drawers sliding forward 0.50m
+  - Upper doors clear the lower drawer fronts when swinging open
+- id: kb_buffet_sideboard_with_doors_and_drawers_2
+  tier: medium
+  category: kitchen_cabinet
+  product: buffet sideboard with doors and drawers
+  prompt: Compact Scandinavian oak buffet featuring two top drawers above a pair of hinged lower doors.
+  must_have:
+  - 'Overall dimensions: 1.10m wide, 0.42m deep, 0.85m high.'
+  - Two side-by-side top drawers slide forward 0.32m.
+  - Lower left door hinges on the left and lower right door hinges on the right, each opening 105 degrees.
+  - Top drawers clear the top edges of the lower doors by 0.015m when pulled out.
+- id: kb_tray_divider_cabinet_with_door_2
+  tier: hard
+  category: kitchen_cabinet
+  product: tray divider cabinet with door
+  prompt: A light oak base cabinet with a top utensil drawer and a right-hinged lower door hiding a pull-out wooden
+    tray organizer.
+  must_have:
+  - 'Overall size: 0.45m wide, 0.60m deep, 0.87m high'
+  - Top drawer slides forward 0.45m with a centered horizontal handle
+  - Lower door hinged on the right edge, opens 105 degrees, handle on the left
+  - Internal wooden tray rack with 4 vertical slots slides forward 0.48m on bottom runners
+  - Lower door must open at least 95 degrees for the internal tray rack to slide out without hitting the door
+- id: kb_built_in_wall_oven_with_oven_rack_3
+  tier: hard
+  category: kitchen_large
+  product: built-in wall oven with oven rack
+  prompt: A 30-inch built-in single wall oven in copper finish with a bottom-hinged door, a lower pull-out baking
+    stone drawer, and two interior gliding racks.
+  must_have:
+  - Overall size 0.76m W x 0.61m D x 0.85m H
+  - Main oven door is bottom-hinged and opens downward 90 degrees
+  - Two interior racks slide forward 0.40m
+  - Bottom baking drawer slides forward 0.42m independently below the main door
+  - Main door and bottom drawer operate without vertical collision
+- id: kb_countertop_microwave_oven_3
+  tier: hard
+  category: kitchen_large
+  product: countertop microwave oven
+  prompt: A dual-door French-style countertop microwave oven with two center-opening doors and a slide-out wire
+    convection rack.
+  must_have:
+  - Rectangular stainless body, 0.54m W x 0.44m D x 0.33m H.
+  - Left door hinged on left and right door hinged on right, each opens 100 degrees outward.
+  - Internal metal wire rack slides forward 0.25m on side rails.
+  - Both doors must open past 90 degrees to allow the wire rack to slide out without collision.
+- id: kb_steam_wall_oven_3
+  tier: hard
+  category: kitchen_large
+  product: steam wall oven
+  prompt: A commercial-style French-door steam wall oven in brushed steel with two side-by-side doors and three
+    telescopic roasting racks inside.
+  must_have:
+  - overall size 0.76 m wide x 0.62 m deep x 0.74 m tall
+  - left door left-hinged and right door right-hinged opening 110 degrees
+  - three telescopic racks sliding forward 0.40 m
+  - racks slide out without hitting the open French doors
+- id: kb_beverage_center_with_glass_door_3
+  tier: hard
+  category: kitchen_large
+  product: beverage center with glass door
+  prompt: French-door undercounter beverage and wine center with dual glass doors and six pull-out wooden racks
+    on the left side.
+  must_have:
+  - 0.76 m wide x 0.60 m deep x 0.86 m high dual-zone cabinet
+  - Left-hinged and right-hinged glass doors each opening 110 degrees
+  - 6 left-compartment wooden wine racks sliding forward 0.35 m
+  - Left racks clear the left door gasket when the door is open at least 95 degrees
+- id: kb_range_with_bottom_storage_drawer_3
+  tier: hard
+  category: kitchen_large
+  product: range with bottom storage drawer
+  prompt: A 30-inch slide-in induction range in matte black featuring French-style double oven doors at the top
+    and a full-width bottom storage drawer.
+  must_have:
+  - 0.76m W x 0.70m D x 0.91m H
+  - Left and right upper oven doors outer-hinged opening 115 degrees
+  - 2 interior oven racks slide forward 0.42m
+  - Bottom storage drawer slides forward 0.48m
+  - French doors swing open without colliding with each other or the lower drawer
+- id: kb_countertop_dishwasher_3
+  tier: medium
+  category: kitchen_large
+  product: countertop dishwasher
+  prompt: Create a single-drawer style countertop dishwasher where the whole front pulls out like a deep drawer,
+    with a small flip-up rinse aid lid inside.
+  must_have:
+  - low-profile outer cabinet 0.55m wide, 0.52m deep, 0.42m high
+  - main wash tub drawer slides forward 0.40m
+  - internal rinse aid dispenser cap hinged on left, opens upward 90 degrees
+  - dispenser cap folds completely flat before drawer slides shut into the cabinet
+- id: kb_pop_up_toaster_with_lever_3
+  tier: medium
+  category: kitchen_countertop
+  product: pop-up toaster with lever
+  prompt: Design a two-slice hot dog and bun toaster with a vertical push lever, a removable slide-out hot dog cage,
+    and a pull-out crumb tray.
+  must_have:
+  - Appliance body 0.26m wide x 0.16m deep x 0.21m high with two bun slots and two circular center holes.
+  - Right-side carriage lever slides vertically down 0.09m.
+  - Top wire hot dog cage slides vertically up 0.18m out of the center heating slots.
+  - Bottom crumb tray slides out horizontally 0.14m from the left side.
+  - Wire cage clears the internal heating elements and bun carriage when lifted vertically.
+- id: kb_drip_coffee_maker_with_hinged_filter_lid_3
+  tier: medium
+  category: kitchen_countertop
+  product: drip coffee maker with hinged filter lid
+  prompt: A heavy-duty diner drip coffee brewer with a front-hinged flip-up water pour-in lid on top, a hinged front
+    filter access door, and a top warming plate.
+  must_have:
+  - Overall size approximately 0.23m wide x 0.42m deep x 0.48m high.
+  - Top water pour-in lid hinged at the front edge, opening upward 85 degrees toward the front.
+  - Front filter access door hinged on the left, swinging open 110 degrees.
+  - Two glass decanters (lower and upper warming plates), lower decanter sliding forward 0.20m.
+  - Front filter door swings clear of the lower decanter handle.
+- id: kb_pod_coffee_machine_with_lever_lid_3
+  tier: hard
+  category: kitchen_countertop
+  product: pod coffee machine with lever lid
+  prompt: A cube-shaped matte black capsule espresso machine with a recessed top lever lid and a side-hinged door
+    hiding the spent pod bin.
+  must_have:
+  - 'Overall dimensions: 0.22m W x 0.24m D x 0.25m H'
+  - Recessed top lever lid hinged near the center, swings upward 80 degrees
+  - Front-left enclosure door hinged on the left side, swings open 95 degrees
+  - Internal spent pod bin slides forward 0.15m once the front door is open
+  - Front door must open at least 85 degrees to clear the sliding path of the internal pod bin
+- id: kb_food_processor_with_locking_lid_3
+  tier: medium
+  category: kitchen_countertop
+  product: food processor with locking lid
+  prompt: A baby food steamer and processor combo with a dual-bowl countertop base, a hinged locking blender lid
+    on the right, a twist-lock steamer lid on the left, and a central control dial.
+  must_have:
+  - Overall size 0.30 m wide x 0.18 m deep x 0.26 m high.
+  - Right processor lid hinges open 100 degrees toward the rear with a front latch that rotates 30 degrees.
+  - Left steamer lid rotates 30 degrees to unlock and lifts 0.05 m; central control dial rotates 180 degrees.
+  - Right hinged lid clears the adjacent left steamer bowl by 0.02 m throughout its arc.
+- id: kb_rice_cooker_with_hinged_lid_3
+  tier: hard
+  category: kitchen_countertop
+  product: rice cooker with hinged lid
+  prompt: I need a heavy-duty commercial gas-style rice cooker with a thick rear-hinged stainless steel lid, a hinged
+    front spring latch, and two front piezo ignition knobs.
+  must_have:
+  - wide commercial drum body 0.48m wide x 0.44m deep x 0.38m high
+  - heavy top lid rear-hinged opening upwards 75 degrees
+  - front latch lever bottom-hinged swinging forward 45 degrees to release lid
+  - two front control knobs rotating 180 degrees
+- id: kb_panini_press_3
+  tier: medium
+  category: kitchen_countertop
+  product: panini press
+  prompt: A home panini maker with removable reversible grill plates that release via front push buttons and a fold-out
+    front tilt leg.
+  must_have:
+  - 'Overall size: 0.34m wide x 0.30m deep x 0.14m high'
+  - Upper housing hinged at the rear, opens upward 100 degrees
+  - Two plate-release buttons on the right side depress 0.008m
+  - Front underside tilt foot hinged at the base, folds downward 60 degrees to angle the base for grease drainage
+  - 'Clearance: upper housing opens clear of the side release buttons'
+- id: kb_countertop_ice_maker_with_lid_3
+  tier: medium
+  category: kitchen_countertop
+  product: countertop ice maker with lid
+  prompt: A compact RV countertop ice maker in matte black with a latching rear-hinged top lid and a side-hinged
+    front service flap.
+  must_have:
+  - Overall body dimensions 0.24m W x 0.29m D x 0.30m H.
+  - Top ice access lid hinged at the rear, opens upward 90 degrees.
+  - Lower front drain service flap hinged on the right, opens forward 110 degrees.
+- id: kb_juicer_with_hinged_lid_3
+  tier: medium
+  category: kitchen_countertop
+  product: juicer with hinged lid
+  prompt: A compact electric citrus juicer with a clear dust cover lid hinged at the back and a slide-out pulp strainer
+    drawer.
+  must_have:
+  - Overall size approximately 0.18m wide x 0.20m deep x 0.25m high.
+  - Clear domed lid hinged at the rear, opens upward 95 degrees.
+  - Central reamer cone rotates continuously around the vertical axis.
+  - Pulp strainer tray slides forward 0.12m out of the middle housing.
+- id: kb_egg_cooker_with_lid_3
+  tier: medium
+  category: kitchen_countertop
+  product: egg cooker with lid
+  prompt: A sleek rectangular stainless steel 7-egg boiler with a rear-hinged flip-top lid and rotary timer dial.
+  must_have:
+  - Rectangular brushed metal housing, 0.22m wide x 0.14m deep x 0.15m high.
+  - Top lid hinged at the rear opens upward 85 degrees.
+  - Removable rectangular egg rack lifts vertically 0.12m.
+  - Front rotary timer knob rotates 300 degrees.
+  - Lid opens to 85 degrees with full clearance above the egg rack.
+- id: kb_gas_cooktop_with_control_knobs_3
+  tier: medium
+  category: kitchen_fixture
+  product: gas cooktop with control knobs
+  prompt: A corner-fit triangular 3-burner gas cooktop in brushed steel with three individual spider grates and
+    three front-bevel rotary knobs.
+  must_have:
+  - 'Overall size: 0.85m W x 0.85m D x 0.11m H in a 90-degree corner layout.'
+  - Three angled front panel knobs rotate 270 degrees and push in 0.004m.
+  - Three individual cast-iron spider grates lift vertically 0.12m.
+  - Grate fingers clear adjacent grates and the raised knob bezel by at least 0.02m.
+- id: kb_kitchen_island_sink_with_cabinet_doors_3
+  tier: medium
+  category: kitchen_fixture
+  product: kitchen island sink with cabinet doors
+  prompt: Industrial stainless steel prep island with an integrated commercial sink, two sliding under-counter doors,
+    and a swivel faucet.
+  must_have:
+  - Steel island frame ~1.50m W x 0.80m D x 0.90m H with single deep basin
+  - 2 bypass sliding cabinet doors on parallel front tracks, each sliding horizontally 0.65m
+  - 1 overhead faucet spout swivels 180 degrees; 2 wrist-blade levers rotate 90 degrees
+  - Front and rear sliding doors bypass cleanly on dual tracks without rubbing
+- id: kb_kitchen_wall_cabinet_with_hinged_doors_3
+  tier: medium
+  category: kitchen_cabinet
+  product: kitchen wall cabinet with hinged doors
+  prompt: Extra-wide four-door shaker kitchen wall cabinet in sage green for large pantry storage.
+  must_have:
+  - Wide rectangular cabinet body, 1.50m W x 0.35m D x 0.72m H, split into two interior bays with two fixed shelves
+    each.
+  - Four equal-width shaker doors; far-left and center-left hinged on left, center-right and far-right hinged on
+    right, each opens 110 degrees.
+  - 3mm vertical clearance gap between adjacent doors to prevent collision during simultaneous opening.
+- id: kb_kitchen_island_with_drawers_and_doors_3
+  tier: medium
+  category: kitchen_cabinet
+  product: kitchen island with drawers and doors
+  prompt: A commercial stainless steel kitchen prep island with three top drawers above three individual hinged
+    cabinet doors.
+  must_have:
+  - 1.80m wide x 0.76m deep x 0.90m high stainless steel frame and top
+  - 3 top drawers sliding forward 0.48m
+  - Left and center doors hinged on left opening 120 degrees, right door hinged on right opening 120 degrees
+  - Top drawers clear the lower doors and handles when extended
+- id: kb_sink_base_cabinet_with_double_doors_3
+  tier: hard
+  category: kitchen_cabinet
+  product: sink base cabinet with double doors
+  prompt: Modern dark grey sink cabinet with double doors and an interior U-shaped pull-out organizer drawer.
+  must_have:
+  - 'Overall dimensions: 0.90m wide, 0.60m deep, 0.87m high, with a fixed upper apron.'
+  - Left and right doors hinge on their outer edges, swinging open 110 degrees.
+  - Interior bottom U-shaped drawer slides forward 0.45m along the cabinet floor.
+  - Both doors must open past 90 degrees so the interior drawer can slide out without hitting the door panels.
+- id: kb_under_sink_pull_out_organizer_3
+  tier: hard
+  category: kitchen_cabinet
+  product: under-sink pull-out organizer
+  prompt: A white plastic two-tier under-sink cabinet organizer with a pull-out bottom bin and a swiveling top caddy
+    tray.
+  must_have:
+  - overall size 0.25 m wide, 0.42 m deep, 0.38 m tall
+  - molded plastic frame with four support posts
+  - lower deep plastic bin slides forward up to 0.30 m
+  - upper shallow tray pivots horizontally around front-left post up to 90 degrees
+  - upper tray clears support posts without collision during rotation
+- id: kb_top_freezer_refrigerator_4
+  tier: medium
+  category: kitchen_large
+  product: top-freezer refrigerator
+  prompt: A medical laboratory top-freezer vaccine refrigerator with a solid top freezer door, a framed glass lower
+    refrigerator door, and three full-extension stainless steel roll-out wire baskets.
+  must_have:
+  - 'Overall dimensions: 0.66m W x 0.75m D x 1.78m H.'
+  - Solid upper freezer door and glass lower fridge door both hinged on the right, opening 120 degrees.
+  - Three internal stainless steel wire baskets in the lower section slide forward 0.45m on telescopic rails.
+  - Baskets clear the door gasket and frame only when the lower glass door is opened past 100 degrees.
+- id: kb_french_door_refrigerator_with_bottom_fre_4
+  tier: hard
+  category: kitchen_large
+  product: french door refrigerator with bottom freezer drawer
+  prompt: A smart French door refrigerator with a touchscreen on the right door, an exterior water pitcher recess
+    on the left door, and a bottom freezer drawer.
+  must_have:
+  - 0.91m W x 0.88m D x 1.79m H body with recessed dispenser bay on left door
+  - '2 upper French doors: left hinges left 115 degrees, right hinges right 115 degrees'
+  - 1 small pitcher access door on the left door front that hinges left 95 degrees
+  - 1 bottom freezer drawer that slides forward 0.55m
+  - 1 internal ice bin tray inside the freezer that slides forward 0.40m
+- id: kb_wine_cooler_with_glass_door_4
+  tier: hard
+  category: kitchen_large
+  product: wine cooler with glass door
+  prompt: A wide 3-door commercial back-bar wine cooler with three hinged glass doors and nine pull-out wire bottle
+    shelves.
+  must_have:
+  - Horizontal cabinet 1.80m W x 0.60m D x 0.90m H with three bays.
+  - Left and center doors left-hinged, right door right-hinged, each opening 100 degrees.
+  - 9 coated wire bottle shelves (3 per bay) sliding forward 0.35m.
+  - Adjacent doors open simultaneously without colliding.
+- id: kb_air_fryer_with_pullout_basket_4
+  tier: hard
+  category: kitchen_countertop
+  product: air fryer with pullout basket
+  prompt: A heavy-duty commercial countertop air fryer in brushed steel with two deep side-by-side pullout baskets
+    and physical toggle switches above each bay.
+  must_have:
+  - Boxy stainless steel frame 0.50m wide, 0.45m deep, 0.38m tall.
+  - Two identical deep baskets each slide forward 0.32m.
+  - Two power toggle switches on the upper fascia each pivot 30 degrees vertically.
+  - Drop-in wire mesh inserts lift vertically 0.18m out of the extended drawers.
+- id: kb_countertop_blender_with_lid_4
+  tier: medium
+  category: kitchen_countertop
+  product: countertop blender with lid
+  prompt: I want a dual-station drink blender with two side-by-side lidded pitchers on a wide motor base and two
+    independent front rocker switches.
+  must_have:
+  - Overall size around 0.36 m wide x 0.22 m deep x 0.42 m tall.
+  - Left and right pitchers each lift upward 0.09 m off their respective drive couplings.
+  - Both pitcher lids pull upward 0.04 m to open.
+  - Two front rocker switches each pivot 25 degrees vertically.
+  - Side-by-side pitchers have 0.04 m lateral clearance so either lifts without hitting the other.
+- id: kb_waffle_maker_4
+  tier: hard
+  category: kitchen_countertop
+  product: waffle maker
+  prompt: Stuffed waffle maker with a removable central ring insert and dual side latches.
+  must_have:
+  - 0.23m W x 0.28m D x 0.15m H overall
+  - top cooking lid hinged at the rear opening 105 deg
+  - middle batter ring hinged at the rear opening 100 deg
+  - two side locking latches pivoting 45 deg
+  - side latches unclip outward before the lid and middle ring lift
+- id: kb_deep_fryer_with_lid_and_basket_4
+  tier: hard
+  category: kitchen_countertop
+  product: deep fryer with lid and basket
+  prompt: A stainless steel countertop deep fryer with a built-in lower oil filtration drawer and a hinged top cover.
+  must_have:
+  - 0.32 m wide x 0.40 m deep x 0.34 m high
+  - top lid hinged at rear, opens 90 degrees
+  - fry basket slides vertically 0.18 m into the upper basin
+  - bottom plastic oil reservoir drawer slides forward 0.25 m
+  - front drain valve dial rotates 90 degrees without obstructing the lower drawer
+- id: kb_gas_cooktop_with_control_knobs_4
+  tier: medium
+  category: kitchen_fixture
+  product: gas cooktop with control knobs
+  prompt: A heavy-duty single-burner commercial stockpot gas stove on short legs with a thick octagonal cast-iron
+    grate, a removable drip tray, and two front brass valve knobs.
+  must_have:
+  - 'Overall size: 0.46m W x 0.53m D x 0.40m H.'
+  - Two front concentric ring burner valve knobs rotate 180 degrees.
+  - Lower stainless steel crumb and drip pan slides forward 0.45m under the burner chamber.
+  - Heavy top cast-iron grate lifts vertically 0.15m.
+  - Slide-out drip pan clears the bottom of the front gas manifold and valve stems by 0.03m.
+- id: kb_dish_drying_rack_with_cutlery_drawer_4
+  tier: hard
+  category: kitchen_fixture
+  product: dish drying rack with cutlery drawer
+  prompt: A wide over-the-sink dish drying rack with two side-by-side pull-out cutlery drawers and flip-down cabinet
+    doors.
+  must_have:
+  - overall size 0.85 m W x 0.28 m D x 0.55 m H
+  - bridge-style metal frame with upper dish cabinet
+  - two upper doors hinged at bottom, flip down 90 degrees
+  - left and right cutlery drawers under the cabinet each slide forward 0.20 m
+  - open doors must be closed before pulling out the cutlery drawers below
+- id: kb_three_drawer_base_cabinet_4
+  tier: hard
+  category: kitchen_cabinet
+  product: three-drawer base cabinet
+  prompt: A heavy-duty red steel workshop base cabinet with three ball-bearing tool drawers and a side-mounted folding
+    work shelf.
+  must_have:
+  - Steel cabinet body 0.68 m wide x 0.46 m deep x 0.85 m high with thick wooden butcher-block top
+  - Three full-width tool drawers that slide forward 0.40 m with full-width extruded aluminum grip rails
+  - Right-side auxiliary steel shelf 0.35 m wide that hinges upward 90 degrees from folded-down vertical position
+    to horizontal
+  - Side shelf mounted 0.02 m behind front face so drawers clear the shelf in both folded and raised positions
+- id: kb_pull_out_spice_rack_cabinet_4
+  tier: hard
+  category: kitchen_cabinet
+  product: pull-out spice rack cabinet
+  prompt: An upper wall-mounted oak spice cabinet with a lift-up door and a drop-down two-tier spice rack.
+  must_have:
+  - 0.60m W x 0.35m D x 0.45m H
+  - 1 top-hinged cabinet door opening upward 95 degrees
+  - 1 internal two-tier metal spice rack pivoting forward and down 0.25m on dual linkages
+  - drop-down rack clears the bottom cabinet lip and open door
+- id: kb_kitchen_cart_with_drawers_and_a_door_4
+  tier: medium
+  category: kitchen_cabinet
+  product: kitchen cart with drawers and a door
+  prompt: Modern kitchen cart with three vertically stacked drawers on the left side and a single tall cabinet door
+    on the right.
+  must_have:
+  - 1.05m W x 0.50m D x 0.89m H with stainless steel top
+  - 3 left-side drawers stacked vertically each sliding forward 0.36m
+  - 1 right-side cabinet door hinged on the right edge opening 105 degrees
+  - horizontal bar handles on all four fronts
+  - adjacent drawers and door clear each other when opened
+- id: kb_wall_cabinet_with_lift_up_door_4
+  tier: medium
+  category: kitchen_cabinet
+  product: wall cabinet with lift-up door
+  prompt: Industrial steel garage wall locker with an overhead swing-up door and an open bottom cubby.
+  must_have:
+  - 'Dimensions: 0.75m wide, 0.32m deep, 0.55m high.'
+  - Upper compartment enclosed by a top-hinged steel door that rotates upward 100 degrees.
+  - Fixed open lower shelf compartment measuring 0.18m high.
+  - Recessed lip at the bottom edge of the door for gripping.
+- id: kb_under_counter_mini_fridge_5
+  tier: medium
+  category: kitchen_large
+  product: under-counter mini fridge
+  prompt: An outdoor patio stainless steel under-counter kegerator fridge with a single door and a slide-out keg
+    floor plate.
+  must_have:
+  - 'Overall size: 0.61m W x 0.63m D x 0.86m H.'
+  - Front stainless door hinges on the right and opens 110 degrees.
+  - Bottom heavy-duty keg floor plate slides forward 0.40m.
+  - Door must open past 90 degrees so the sliding floor plate clears the inner door gasket.
+- id: kb_built_in_wall_oven_with_oven_rack_5
+  tier: medium
+  category: kitchen_large
+  product: built-in wall oven with oven rack
+  prompt: A 36-inch extra-wide stainless steel built-in single wall oven with a heavy drop-down door, four control
+    knobs, and three wide sliding wire racks.
+  must_have:
+  - Overall size 0.91m W x 0.63m D x 0.73m H
+  - Bottom-hinged oven door opens downward 90 degrees
+  - Four front rotary knobs rotate 270 degrees
+  - Three wide interior racks slide forward 0.42m
+  - Racks maintain side clearance against cavity walls during full extension
+- id: kb_freestanding_range_with_oven_door_and_co_5
+  tier: hard
+  category: kitchen_large
+  product: freestanding range with oven door and control knobs
+  prompt: A 100cm cast-iron country heat-storage range cooker with two top hinged insulated burner domes, two front
+    rotary temperature dials, and four side-hinged front oven doors.
+  must_have:
+  - Overall size approximately 1.00m wide, 0.70m deep, 0.91m high.
+  - Two top insulated circular lids rear-hinged rotating upward 90 degrees.
+  - Two front control dials rotating 270 degrees.
+  - Two left-side oven doors left-hinged opening outward 110 degrees and two right-side oven doors right-hinged
+    opening outward 110 degrees.
+  - Left and right doors open outward without center collision.
+- id: kb_range_hood_with_control_buttons_5
+  tier: hard
+  category: kitchen_large
+  product: range hood with control buttons
+  prompt: Corner-mount rustic farmhouse range hood with a hinged front wooden access panel, four brass push buttons,
+    and two internal tilting mesh filters.
+  must_have:
+  - 'Dimensions: 0.95m wide x 0.95m deep x 0.75m tall'
+  - Front wooden inspection panel hinges at the top edge to swing up 65 degrees
+  - Four brass push buttons on the lower trim translate 0.005m horizontally inward
+  - Two underside mesh filters hinge at their rear edges to drop down 70 degrees clear of the lower trim
+- id: kb_microwave_drawer_5
+  tier: hard
+  category: kitchen_large
+  product: microwave drawer
+  prompt: Commercial heavy-duty stainless microwave drawer with a manual latching bar and top air vent.
+  must_have:
+  - 'Overall size: 0.65m W x 0.65m D x 0.45m H'
+  - Heavy-duty drawer slides forward 0.42m
+  - Front latching bar pivots upward 35 degrees along its top axis to release
+  - Drawer basin walls clear the upper heating element enclosure when sliding
+- id: kb_steam_wall_oven_5
+  tier: hard
+  category: kitchen_large
+  product: steam wall oven
+  prompt: A tall combination double steam wall oven with a compact top steam cavity, a full-size bottom convection
+    steam oven, and a warming drawer at the base.
+  must_have:
+  - overall size 0.76 m wide x 0.61 m deep x 1.35 m tall
+  - top cavity door bottom-hinged opening 90 degrees downward
+  - middle main oven door bottom-hinged opening 90 degrees downward
+  - bottom warming drawer sliding forward 0.42 m
+  - two interior racks in main cavity sliding forward 0.38 m
+- id: kb_beverage_center_with_glass_door_5
+  tier: medium
+  category: kitchen_large
+  product: beverage center with glass door
+  prompt: Tall freestanding glass-door merchandiser beverage refrigerator with a bottom-mounted compressor.
+  must_have:
+  - 0.68 m wide x 0.72 m deep x 1.98 m high upright commercial cabinet
+  - Right-hinged full-height glass door opening 105 degrees
+  - Bottom compressor grille panel fixed below the door sweep
+  - 5 interior wire shelves fixed on vertical pilaster strips
+- id: kb_range_with_bottom_storage_drawer_5
+  tier: hard
+  category: kitchen_large
+  product: range with bottom storage drawer
+  prompt: A 30-inch double-oven electric range with a small upper baking cavity, a main center oven, and a shallow
+    bottom storage drawer.
+  must_have:
+  - 0.76m W x 0.69m D x 0.92m H
+  - Upper and middle oven doors both bottom-hinged opening 90 degrees
+  - Bottom storage drawer slides forward 0.44m
+  - 1 upper rack and 2 middle racks slide forward 0.40m
+  - Upper door, middle door, and bottom drawer have vertical gaps to open without scraping
+- id: kb_air_fryer_with_pullout_basket_5
+  tier: hard
+  category: kitchen_countertop
+  product: air fryer with pullout basket
+  prompt: A self-stirring air fryer with a pullout drawer containing a central motorized mixing paddle and a hinged
+    top viewing cover.
+  must_have:
+  - Rounded body 0.32m wide, 0.38m deep, 0.30m tall.
+  - Lower drawer assembly slides forward 0.27m.
+  - Central stirring paddle inside the basket rotates 360 degrees continuously around a vertical pin.
+  - Top inspection lid hinges at the back to open upward 65 degrees when the drawer is closed.
+- id: kb_rice_cooker_with_hinged_lid_5
+  tier: hard
+  category: kitchen_countertop
+  product: rice cooker with hinged lid
+  prompt: Build a modern induction rice cooker with a rear-hinged lid, a pop-out front water reservoir drawer for
+    steam injection, and a removable thick iron pot.
+  must_have:
+  - rectangular rounded body 0.27m wide x 0.36m deep x 0.24m high
+  - top lid rear-hinged opening upwards 75 degrees
+  - front lower water reservoir drawer sliding forward 0.10m
+  - heavy iron inner pot lifting vertically 0.15m clear of open lid
+- id: kb_juicer_with_hinged_lid_5
+  tier: hard
+  category: kitchen_countertop
+  product: juicer with hinged lid
+  prompt: A commercial automatic orange juicer with a top feeder basket, a front hinged transparent service shield,
+    and dual peel buckets.
+  must_have:
+  - Overall size approximately 0.48m wide x 0.42m deep x 0.78m high.
+  - Front curved transparent shield hinged at the top, swings upward 110 degrees for cleaning the squeezing drums.
+  - Top wire feeder lid hinged at the rear, lifts up 60 degrees.
+  - Two lower side peel buckets slide outward 0.20m to the left and right.
+  - Front shield must clear the lower spout assembly when swinging upward.
+- id: kb_countertop_convection_oven_with_french_d_5
+  tier: medium
+  category: kitchen_countertop
+  product: countertop convection oven with french doors
+  prompt: A matte black air fryer toaster oven with French doors, an air fry basket, a wire rack, and a single selector
+    dial below a digital screen.
+  must_have:
+  - 'Overall size: 0.52m W x 0.42m D x 0.36m H.'
+  - Left and right French doors hinge on the outer edges and open 115 degrees.
+  - Upper mesh air fry basket and lower wire rack each slide forward 0.30m.
+  - Single program selector dial on the right panel rotates continuously 360 degrees.
+  - Basket and rack require doors open at least 95 degrees to pull out without hitting the door handles or frames.
+- id: kb_kitchen_wall_cabinet_with_hinged_doors_5
+  tier: hard
+  category: kitchen_cabinet
+  product: kitchen wall cabinet with hinged doors
+  prompt: Appliance garage wall cabinet in espresso wood with two upper hinged doors and a lower tambour roll-up
+    door.
+  must_have:
+  - Tall wall-to-counter cabinet carcass, 0.60m W x 0.38m D x 1.20m H, with upper shelving and a bottom appliance
+    bay.
+  - Two upper doors hinged on opposite outer sides, each swings open 105 degrees.
+  - Lower slatted tambour door slides vertically upward 0.42m inside side tracks to open the bottom bay.
+  - Upper doors clear the lower tambour track trim by 4mm when swinging.
+- id: kb_wall_cabinet_with_glass_doors_5
+  tier: medium
+  category: kitchen_cabinet
+  product: wall cabinet with glass doors
+  prompt: I need an industrial metal wall cabinet with double fluted glass doors and an open bottom shelf.
+  must_have:
+  - 'Overall size: 0.80m wide x 0.35m deep x 0.85m high'
+  - Left fluted glass door hinged on the left side, swings outward 115 degrees
+  - Right fluted glass door hinged on the right side, swings outward 115 degrees
+  - Center meeting stiles have a 0.003m gap so both doors open and close independently
+- id: kb_kitchen_cart_with_drawers_and_a_door_5
+  tier: hard
+  category: kitchen_cabinet
+  product: kitchen cart with drawers and a door
+  prompt: Rustic wood kitchen cart featuring two top drawers and a single sliding barn door on a metal track covering
+    half the lower cabinet.
+  must_have:
+  - 1.15m W x 0.52m D x 0.90m H with exposed front top rail
+  - 2 top drawers side-by-side each sliding forward 0.35m
+  - 1 lower barn door sliding horizontally left-to-right 0.52m along the front track
+  - vertical handle on sliding door and knobs on drawers
+  - sliding door clears the upper drawer pulls and lower frame
+- id: kb_tray_divider_cabinet_with_door_5
+  tier: medium
+  category: kitchen_cabinet
+  product: tray divider cabinet with door
+  prompt: A sleek dark walnut wall-mounted tray cabinet with a lift-up flap door and vertical metal dividers inside.
+  must_have:
+  - 'Overall size: 0.60m wide, 0.38m deep, 0.45m high'
+  - Front door hinged along the top horizontal edge, lifts up 95 degrees, handle along the bottom edge
+  - Four fixed vertical chrome wire dividers attached to the interior floor
+  - Top-hinged door swings upward completely clear of the front opening
+- id: kb_built_in_dishwasher_with_pull_out_racks_6
+  tier: medium
+  category: kitchen_large
+  product: built-in dishwasher with pull-out racks
+  prompt: Design a slim 45cm double-drawer built-in apartment dishwasher in brushed bronze with two equal-height
+    pull-out wash drawers.
+  must_have:
+  - Overall dimensions 0.45m wide x 0.58m deep x 0.82m high
+  - Upper wash drawer with internal wire basket slides forward 0.48m
+  - Lower wash drawer with internal wire basket slides forward 0.48m
+  - Drawers clear each other vertically by 0.01m during independent extension
+- id: kb_freestanding_range_with_oven_door_and_co_6
+  tier: hard
+  category: kitchen_large
+  product: freestanding range with oven door and control knobs
+  prompt: A 24-inch marine stainless steel gimbaled gas range with two top burner knobs, an oven thermostat knob,
+    a front safety rail, and a bottom-hinged oven door with a mechanical latch.
+  must_have:
+  - Overall size approximately 0.61m wide, 0.55m deep, 0.58m high.
+  - Range body pivoted on left-right gimbal pins tilting fore and aft +/- 25 degrees.
+  - Three front rotary knobs each rotating 240 degrees.
+  - Oven door bottom-hinged opening downward 90 degrees, with a top mechanical latch rotating 45 degrees to release.
+- id: kb_countertop_microwave_oven_6
+  tier: hard
+  category: kitchen_large
+  product: countertop microwave oven
+  prompt: A portable camping microwave with a fold-down top carrying bar, a left-hinged door with a rotating safety
+    latch, and a removable flat silicone mat.
+  must_have:
+  - Ruggedized compact housing, 0.43m W x 0.34m D x 0.28m H.
+  - Door hinged on the left opens 90 degrees; side safety latch pivots 45 degrees to release.
+  - Top carrying handle bar hinged at both ends, folds 90 degrees flat against the roof.
+  - Latch clears the door frame cleanly when rotated up.
+- id: kb_range_hood_with_control_buttons_6
+  tier: medium
+  category: kitchen_large
+  product: range hood with control buttons
+  prompt: Low-profile over-the-range microwave extractor hood combo vent module with a flip-out front air deflector
+    and seven flat membrane-style tactile push buttons.
+  must_have:
+  - 'Dimensions: 0.76m wide x 0.40m deep x 0.18m tall'
+  - Seven front push buttons translate 0.002m horizontally inward
+  - Lower front air deflector flap hinges at its bottom edge to tilt forward 45 degrees
+  - Deflector flap pivots below the button row with 0.008m clearance
+- id: kb_steam_wall_oven_6
+  tier: medium
+  category: kitchen_large
+  product: steam wall oven
+  prompt: Retro cream-colored built-in steam oven with brass dials on the front panel, a right-hinged door with
+    an oval window, and two wire shelves.
+  must_have:
+  - overall size 0.60 m wide x 0.56 m deep x 0.60 m tall
+  - main door right-hinged opening 110 degrees
+  - two rotary control dials on top fascia rotating 300 degrees
+  - two interior wire shelves sliding forward 0.36 m
+  - shelves clear the right door when fully open
+- id: kb_built_in_refrigerator_column_6
+  tier: medium
+  category: kitchen_large
+  product: built-in refrigerator column
+  prompt: A 24-inch built-in all-freezer column with a matte black door, an internal ice maker drawer, and two storage
+    bins.
+  must_have:
+  - 0.61 m wide x 0.63 m deep x 2.13 m tall
+  - single front door, left-hinged, opens 115 degrees
+  - 1 interior ice bin drawer and 2 freezer drawers, slide forward 0.42 m
+  - drawers clear the door liner when door is open at 90 degrees
+- id: kb_rice_cooker_with_hinged_lid_6
+  tier: medium
+  category: kitchen_countertop
+  product: rice cooker with hinged lid
+  prompt: Generate a catering-size octagonal wood-grain rice warmer and cooker with a rear-hinged lid, a side condensation
+    cup, and a removable non-stick tub.
+  must_have:
+  - octagonal body 0.38m wide x 0.38m deep x 0.32m high
+  - top lid rear-hinged opening upwards 80 degrees
+  - side condensation cup sliding vertically downwards 0.04m to detach
+  - inner non-stick tub lifting vertically 0.22m clear of open lid
+- id: kb_bread_maker_with_hinged_lid_6
+  tier: medium
+  category: kitchen_countertop
+  product: bread maker with hinged lid
+  prompt: Artisan sourdough bread maker with a heavy cast-metal hinged lid, an integrated top steam vent slider,
+    and a removable round Dutch-oven style baking pot.
+  must_have:
+  - 0.32m wide x 0.34m deep x 0.32m high
+  - cast-metal top lid hinged at rear, opens 85 degrees upward
+  - steam vent damper on the lid slides laterally 0.04m
+  - round baking pot lifts vertically 0.20m out of the heating well
+  - steam slider stays flush so it does not hit the rear housing when the lid opens 85 degrees
+- id: kb_countertop_convection_oven_with_french_d_6
+  tier: hard
+  category: kitchen_countertop
+  product: countertop convection oven with french doors
+  prompt: A dual-zone countertop French door oven with a removable center divider, two top French doors, and a bottom
+    warming drawer.
+  must_have:
+  - 'Overall size: 0.56m W x 0.46m D x 0.44m H.'
+  - Upper left and right French doors hinge on outer vertical edges, opening 110 degrees.
+  - Bottom warming drawer below the main cavity slides forward 0.32m.
+  - Two interior racks and one horizontal center divider plate each slide forward 0.34m.
+  - Racks and divider can only slide out when upper French doors are open past 90 degrees.
+- id: kb_canister_with_hinged_lid_6
+  tier: medium
+  category: kitchen_countertop
+  product: canister with hinged lid
+  prompt: A vintage rectangular tin biscuit canister with a rear-hinged lid and a swinging front hasp over a staple.
+  must_have:
+  - Painted metal rectangular box, 0.18 m wide x 0.14 m deep x 0.16 m high.
+  - Stepped metal lid hinged at the back, opens upward 105 degrees.
+  - Front metal hasp strap hinged to the front edge of the lid, swings upward 130 degrees clear of the body staple.
+  - Hollow interior with rolled top rim.
+- id: kb_pull_down_kitchen_faucet_6
+  tier: hard
+  category: kitchen_fixture
+  product: pull-down kitchen faucet
+  prompt: A rose gold high-arc kitchen faucet with a flexible silicone neck held by a swiveling cradle arm and a
+    push-button diverter on the pull-down head.
+  must_have:
+  - 0.13m wide x 0.26m deep x 0.46m high overall
+  - central support cradle arm swivels horizontally 360 degrees
+  - spray head unclips from cradle and pulls down 0.40m on flexible neck
+  - right side lever tilts out 25 degrees and rotates 100 degrees
+  - rocker button on spray head pivots 10 degrees in and out
+  - cradle arm clears the side lever when swiveled to the right
+- id: kb_pot_filler_faucet_on_swing_arm_6
+  tier: medium
+  category: kitchen_fixture
+  product: pot filler faucet on swing arm
+  prompt: A vintage pewter wall-mounted pot filler featuring an S-curved articulated swing arm and ceramic lever
+    valves.
+  must_have:
+  - Overall extended size 0.10m wide x 0.58m deep x 0.24m high.
+  - Inner curved arm hinges horizontally 180 degrees at the wall hub.
+  - Outer curved spout hinges horizontally 360 degrees at the offset elbow.
+  - Two ceramic levers rotate 90 degrees from closed to open.
+  - Offset elbow provides vertical clearance so the outer spout passes cleanly over the inner arm.
+- id: kb_pull_out_trash_cabinet_6
+  tier: medium
+  category: kitchen_cabinet
+  product: pull-out trash cabinet
+  prompt: A brushed stainless steel outdoor BBQ island trash module with a heavy-duty pull-out drawer holding a
+    propane tank ring on the left and a tall waste bin on the right.
+  must_have:
+  - Overall size 0.65 m W x 0.60 m D x 0.82 m H.
+  - Full-width stainless front and bottom tray slide forward 0.50 m on heavy-duty telescoping rails.
+  - Right side of tray holds a removable rectangular trash bin; left side has a circular cutout with a thumb-screw
+    clamp that rotates 360 degrees.
+  - Top of the waste bin clears the upper cabinet frame opening by 0.03 m.
+- id: kb_pull_out_spice_rack_cabinet_6
+  tier: medium
+  category: kitchen_cabinet
+  product: pull-out spice rack cabinet
+  prompt: Double-column under-counter birch spice cabinet with two separate pull-out vertical racks.
+  must_have:
+  - 0.40m W x 0.60m D x 0.87m H
+  - 2 independent three-tier vertical wooden racks with integrated door fronts sliding forward 0.50m
+  - central vertical partition separating the two sliding columns with 0.005m clearance
+- id: kb_kitchen_cart_with_drawers_and_a_door_6
+  tier: hard
+  category: kitchen_cabinet
+  product: kitchen cart with drawers and a door
+  prompt: Large three-bay kitchen island cart with three top drawers, a central double-door cabinet, and a right-side
+    tilt-out trash bin door.
+  must_have:
+  - 1.35m W x 0.56m D x 0.92m H on heavy-duty casters
+  - 3 top drawers side-by-side each sliding forward 0.38m
+  - 2 lower-left and center doors hinged on outer edges opening 105 degrees
+  - 1 lower-right trash door hinged at the bottom edge tilting forward 35 degrees
+  - handles on all six fronts with full clearance between adjacent moving parts
+- id: kb_china_hutch_with_glass_doors_and_drawers_6
+  tier: medium
+  category: kitchen_cabinet
+  product: china hutch with glass doors and drawers
+  prompt: Tall narrow cherry wood hutch with a single upper glass door, one middle cutlery drawer, and a single
+    lower paneled door.
+  must_have:
+  - 'Overall size: 0.60 m W x 0.44 m D x 1.92 m H'
+  - 1 upper glass door hinged on the right side, opening outward 110 degrees
+  - 1 middle drawer sliding forward 0.34 m
+  - 1 lower wood door hinged on the right side, opening outward 110 degrees
+  - Vertical gaps of 0.01 m between the middle drawer and the upper and lower doors
+- id: kb_under_sink_pull_out_organizer_6
+  tier: hard
+  category: kitchen_cabinet
+  product: under-sink pull-out organizer
+  prompt: A pull-out under-sink cleaning caddy on a base track where the upper basket detaches and has a folding
+    carry bail.
+  must_have:
+  - overall size 0.26 m wide, 0.44 m deep, 0.35 m tall
+  - base carriage slides forward on floor rails up to 0.34 m
+  - removable plastic caddy rests on carriage
+  - top central carry bail hinges upward from flat to 90 degrees
+  - bail clears caddy rim throughout its 90 degree swing
+- id: kb_upright_freezer_with_pull_out_drawers_7
+  tier: hard
+  category: kitchen_large
+  product: upright freezer with pull-out drawers
+  prompt: A pharmacy medical upright freezer with a right-hinged triple-pane glass door and seven shallow aluminum
+    pull-out medication drawers with label fronts.
+  must_have:
+  - Medical-grade upright cabinet with top control header, 0.65m x 0.70m x 1.95m.
+  - 1 framed glass door, right-hinged, opens 105 degrees.
+  - 7 shallow aluminum drawers, each slides forward 0.46m on telescopic rails.
+  - Drawers clear the glass door frame when the door is opened at least 90 degrees.
+- id: kb_built_in_wall_oven_with_oven_rack_7
+  tier: hard
+  category: kitchen_large
+  product: built-in wall oven with oven rack
+  prompt: A tall 60cm built-in triple-cavity wall oven and grill unit in stainless steel with three drop-down doors
+    and four total sliding racks.
+  must_have:
+  - Overall size 0.60m W x 0.58m D x 1.45m H
+  - Top grill door, middle oven door, and bottom oven door are bottom-hinged opening 90 degrees
+  - One rack in top cavity, two in middle, and one in bottom, each sliding forward 0.35m
+  - Adjacent doors have vertical gap clearance so they do not rub when opened simultaneously
+- id: kb_double_wall_oven_7
+  tier: hard
+  category: kitchen_large
+  product: double wall oven
+  prompt: A 27-inch double wall oven with a bottom-hinged upper door, a pull-out broiler drawer beneath the lower
+    drop-down bake oven door, and sliding racks in both ovens.
+  must_have:
+  - Overall size approximately 0.68 m wide, 0.61 m deep, 1.38 m high
+  - Upper and middle oven doors bottom-hinged opening 90 degrees downward
+  - Bottom broiler drawer sliding forward 0.40 m
+  - Two wire racks in each oven cavity sliding forward 0.38 m when doors are open 90 degrees
+- id: kb_steam_wall_oven_7
+  tier: hard
+  category: kitchen_large
+  product: steam wall oven
+  prompt: Modern 24-inch stainless steam oven with a slide-and-hide door that tucks underneath the cavity, two gliding
+    racks, and a narrow flip-down water refill door at the top.
+  must_have:
+  - overall size 0.60 m wide x 0.58 m deep x 0.60 m tall
+  - main door pivoting 90 degrees and sliding backward 0.42 m under the oven floor
+  - top water compartment flap bottom-hinged opening 80 degrees
+  - two gliding racks sliding forward 0.38 m
+  - retracted door leaves full clearance below the bottom rack
+- id: kb_countertop_dishwasher_7
+  tier: medium
+  category: kitchen_large
+  product: countertop dishwasher
+  prompt: I want a commercial-grade stainless steel under-bar or countertop glasswasher with a bottom-hinged heavy
+    door and a single square slide-out glass rack.
+  must_have:
+  - boxy stainless steel unit 0.46m wide, 0.52m deep, 0.60m high
+  - bottom-hinged insulated front door opens down 90 degrees
+  - square glass washing rack slides forward 0.38m
+  - rack clears the door hinges and rests level on the inner door tracks
+- id: kb_pop_up_toaster_with_lever_7
+  tier: medium
+  category: kitchen_countertop
+  product: pop-up toaster with lever
+  prompt: Build a two-slice toaster with an integrated side warming drawer that slides out, a vertical toast lever,
+    and a rotary shade dial.
+  must_have:
+  - Wide appliance housing 0.34m wide x 0.20m deep x 0.21m high.
+  - Left-side vertical carriage lever slides down 0.10m.
+  - Right-side lower warming drawer slides out forward 0.17m on bottom runners.
+  - Front rotary browning dial rotates 260 degrees.
+  - Warming drawer clears the internal toaster frame throughout its 0.17m travel.
+- id: kb_pod_coffee_machine_with_lever_lid_7
+  tier: medium
+  category: kitchen_countertop
+  product: pod coffee machine with lever lid
+  prompt: A compact campervan 12V pod espresso maker with a latching top lever lid, a fold-up drip tray for travel
+    storage, and a top screw-style hinged water cap.
+  must_have:
+  - 'Overall dimensions: 0.14m W x 0.22m D x 0.24m H'
+  - Top latching lever lid hinged at the back, lifts up 90 degrees
+  - Front drip tray hinged at its base, folds upward 90 degrees flush against the body
+  - Rear top water cap hinged on the left, flips open 110 degrees
+  - Top lever lid must be closed before the rear water cap can flip past 90 degrees without colliding
+- id: kb_electric_kettle_with_flip_up_lid_7
+  tier: hard
+  category: kitchen_countertop
+  product: electric kettle with flip-up lid
+  prompt: A baby-formula preparation electric kettle with a wide flip-up lid, a hinged warming basket cover inside,
+    and a jog-dial selector with a push-button on the front base.
+  must_have:
+  - 0.25 m x 0.19 m x 0.28 m overall
+  - outer top lid hinged at the rear opening 85 degrees upward
+  - inner basket cover hinged at the front opening 90 degrees forward
+  - front base jog-dial rotating 360 degrees and translating 0.004 m inward
+  - outer lid opens wide enough for the inner cover to swing forward without collision
+- id: kb_countertop_blender_with_lid_7
+  tier: medium
+  category: kitchen_countertop
+  product: countertop blender with lid
+  prompt: A cold-foam and smoothie blender featuring a lid with an integrated manual plunger rod that pumps up and
+    down, plus a side power toggle.
+  must_have:
+  - Overall size around 0.18 m wide x 0.18 m deep x 0.43 m tall.
+  - Plunger rod slides vertically 0.14 m through the center guide of the lid.
+  - Lid lifts upward 0.04 m off the pitcher and the pitcher lifts upward 0.08 m off the base.
+  - Side toggle switch pivots 30 degrees vertically.
+  - Plunger disk inside the pitcher clears the lower blending blades by 0.03 m at full downward travel.
+- id: kb_rice_cooker_with_hinged_lid_7
+  tier: hard
+  category: kitchen_countertop
+  product: rice cooker with hinged lid
+  prompt: Create a Japanese-style tactical outdoor 12V car rice cooker in olive drab with a rear-hinged lid, two
+    side over-center toggle latches, and a folding top handle.
+  must_have:
+  - compact rugged cylinder 0.21m wide x 0.21m deep x 0.20m high
+  - top lid rear-hinged opening upwards 85 degrees
+  - left and right side toggle latches bottom-hinged swinging outwards 90 degrees
+  - top carry handle side-hinged rotating 90 degrees flat against the lid without blocking latches
+- id: kb_waffle_maker_7
+  tier: medium
+  category: kitchen_countertop
+  product: waffle maker
+  prompt: Belgian waffle bowl maker that bakes edible tortilla-sized waffle cups with a locking front clip.
+  must_have:
+  - 0.20m W x 0.24m D x 0.16m H overall
+  - domed lower mold and recessed upper mold for bowl shapes
+  - top domed lid hinged at the rear opening 100 deg
+  - front locking clip pivoting 40 deg
+- id: kb_panini_press_7
+  tier: hard
+  category: kitchen_countertop
+  product: panini press
+  prompt: A vertical slot-style panini press where sandwiches are loaded into a removable wire cage and lowered
+    into the top slot between squeezing heating plates.
+  must_have:
+  - 'Overall size: 0.30m wide x 0.22m deep x 0.26m high'
+  - Sandwich wire cage slides vertically upward 0.22m out of the top slot
+  - Two hinged cage grips at the top pivot outward 40 degrees to open the basket
+  - Front clamping dial rotates 180 degrees to translate the internal side plate inward 0.03m
+  - Bottom crumb tray slides out 0.18m from the left side
+- id: kb_countertop_ice_maker_with_lid_7
+  tier: hard
+  category: kitchen_countertop
+  product: countertop ice maker with lid
+  prompt: A stainless steel countertop craft sphere ice maker with a top hinged reservoir lid and dual pull-out
+    sphere mold drawers.
+  must_have:
+  - Overall body dimensions 0.30m W x 0.38m D x 0.42m H.
+  - Top water tank lid hinged at the back, opens upward 90 degrees.
+  - Upper and lower front ice drawers each slide forward 0.20m.
+  - Vertical spacing of 0.004m between stacked drawers prevents rubbing.
+- id: kb_sandwich_maker_7
+  tier: medium
+  category: kitchen_countertop
+  product: sandwich maker
+  prompt: A deep-fill four-slice family sandwich toaster with a wide hinged lid and a rotary heat control dial on
+    top.
+  must_have:
+  - Overall size approximately 0.31m wide x 0.35m deep x 0.11m high.
+  - Wide upper lid hinged at the rear opening 95 degrees.
+  - Front locking latch hinged on the top lid pivoting 60 degrees downward.
+  - Top-mounted browning control dial rotating 240 degrees.
+  - Rear hinge clears the power cord wrap posts on the back when opening.
+- id: kb_juicer_with_hinged_lid_7
+  tier: medium
+  category: kitchen_countertop
+  product: juicer with hinged lid
+  prompt: A retro cream-colored countertop citrus juicer with a hinged dome press lid, a rotary speed knob, and
+    a pull-out drip tray.
+  must_have:
+  - Overall size approximately 0.21m wide x 0.25m deep x 0.34m high.
+  - Upper dome lid with integrated presser hinged at the back, tilts up 75 degrees.
+  - Lower drip tray slides forward 0.10m from the base.
+  - Side control knob rotates 120 degrees clockwise.
+- id: kb_popcorn_machine_with_front_door_7
+  tier: hard
+  category: kitchen_countertop
+  product: popcorn machine with front door
+  prompt: Antique brass-trimmed popcorn popper with bifold front glass doors and an external hand crank for the
+    kettle.
+  must_have:
+  - brass-trimmed glass cabinet, 0.60m x 0.48m x 0.82m (W x D x H)
+  - two-panel bifold front door hinged on left, folds open 140 degrees
+  - external side crank rotates 360 degrees to stir
+  - internal kettle tilts downward 90 degrees
+  - bifold door panels stack flat without hitting side crank
+- id: kb_pull_out_trash_cabinet_7
+  tier: medium
+  category: kitchen_cabinet
+  product: pull-out trash cabinet
+  prompt: A mid-century walnut bathroom vanity cabinet with a U-shaped top plumbing drawer and a bottom pull-out
+    waste drawer containing two small removable trash bins.
+  must_have:
+  - Overall size 0.75 m W x 0.50 m D x 0.85 m H.
+  - Top drawer with central U-shaped siphon cutout slides forward 0.38 m.
+  - Bottom full-width drawer slides forward 0.40 m carrying two removable bathroom waste bins in cutouts.
+  - Removable bins clear the underside of the U-shaped top drawer by 0.025 m.
+- id: kb_pantry_cabinet_with_doors_and_drawers_7
+  tier: medium
+  category: kitchen_cabinet
+  product: pantry cabinet with doors and drawers
+  prompt: Retro pastel green metal kitchen larder with a rounded single right-hinged door and a single bottom drawer.
+  must_have:
+  - 0.55m wide x 0.5m deep x 1.75m tall pastel green metal body with rounded edges
+  - 1 tall upper door hinged on the right edge, swinging open 110 degrees
+  - 1 bottom drawer sliding forward 0.40m
+  - Upper door bottom edge clears the drawer top edge
+- id: kb_roll_top_bread_box_7
+  tier: medium
+  category: kitchen_cabinet
+  product: roll-top bread box
+  prompt: A cylindrical horizontal stainless steel baguette bin with a wrap-around rotating roll-top door.
+  must_have:
+  - Overall dimensions 0.52m wide x 0.22m deep x 0.22m high
+  - Curved front hood rotates 95 degrees upward around end-cap axles
+  - Flat bottom cradle legs keep the cylinder elevated by 0.03m
+  - Rotating hood slides smoothly inside the outer end-cap rims
+- id: kb_corner_base_cabinet_with_lazy_susan_door_7
+  tier: medium
+  category: kitchen_cabinet
+  product: corner base cabinet with lazy susan doors
+  prompt: Navy blue Shaker diagonal corner cabinet with double French doors and a two-tier D-shaped lazy susan carousel.
+  must_have:
+  - 0.91m x 0.91m x 0.88m
+  - left door hinged on left edge and right door hinged on right edge each open 110 degrees
+  - two D-shaped interior shelves rotate 360 degrees on central shaft
+  - straight edge of D-shaped shelves clears the closed double doors
+- id: kb_pull_out_spice_rack_cabinet_7
+  tier: medium
+  category: kitchen_cabinet
+  product: pull-out spice rack cabinet
+  prompt: A tall narrow pull-out pantry and spice cabinet in brushed grey with five wire shelves.
+  must_have:
+  - 0.25m W x 0.60m D x 1.95m H
+  - 1 full-height front panel attached to a five-tier steel frame sliding forward 0.52m
+  - top and bottom heavy-duty runner tracks clearing the cabinet carcass
+- id: kb_china_hutch_with_glass_doors_and_drawers_7
+  tier: hard
+  category: kitchen_cabinet
+  product: china hutch with glass doors and drawers
+  prompt: Grand four-door traditional mahogany breakfront hutch with four glass display doors above, four drawers
+    across the waist, and four lower cupboard doors.
+  must_have:
+  - 'Overall size: 1.90 m W x 0.52 m D x 2.15 m H'
+  - 4 upper glass doors (two outer pairs hinged on outer sides, two center doors meeting in middle) opening 100
+    degrees
+  - 4 waist-level drawers in a horizontal row, each sliding forward 0.40 m
+  - 4 lower wood doors arranged in two pairs, each swinging open outward 100 degrees
+  - Center breakfront section projects 0.05 m forward so center doors clear outer doors when opening
+- id: kb_deep_pot_drawer_base_cabinet_7
+  tier: hard
+  category: kitchen_cabinet
+  product: deep pot drawer base cabinet
+  prompt: A walnut kitchen base cabinet with two deep pot drawers and a hidden toe-kick drawer at the very bottom
+    for flat baking sheets.
+  must_have:
+  - overall size 0.90m wide x 0.60m deep x 0.88m high
+  - upper and lower deep pot drawers each slide forward 0.50m
+  - bottom plinth toe-kick drawer slides forward 0.42m
+  - lower pot drawer front clears the top edge of the plinth drawer by 4mm
+- id: kb_microwave_cabinet_with_drawer_below_7
+  tier: hard
+  category: kitchen_cabinet
+  product: microwave cabinet with drawer below
+  prompt: Wide kitchen island microwave station with a built-in left-hinged microwave oven above a wide pots-and-pans
+    drawer and a side pull-out spice rack.
+  must_have:
+  - 0.95m wide x 0.60m deep x 0.92m tall
+  - 1 microwave door hinged on the left edge opening 95 degrees
+  - 1 wide bottom drawer sliding forward 0.45m
+  - 1 narrow side rack on the right sliding forward 0.45m
+  - 3mm clearance between all adjacent moving fronts
+- id: kb_top_freezer_refrigerator_8
+  tier: hard
+  category: kitchen_large
+  product: top-freezer refrigerator
+  prompt: A bespoke pastel-yellow glass-front top-freezer refrigerator with right-hinged handleless doors, a twist-tray
+    ice maker in the freezer, and a convertible chiller drawer at the top of the fridge compartment.
+  must_have:
+  - 'Overall dimensions: 0.70m W x 0.72m D x 1.78m H.'
+  - Top freezer and bottom fridge glass doors hinged on the right, opening 115 degrees.
+  - Internal freezer ice maker features two rotary knobs that twist 120 degrees and a collection bin below them
+    that slides forward 0.25m.
+  - Upper fridge chiller drawer slides forward 0.36m when the lower door is opened past 95 degrees.
+- id: kb_over_the_range_microwave_8
+  tier: medium
+  category: kitchen_large
+  product: over-the-range microwave
+  prompt: Create a ultra-slim 12-inch tall over-the-range microwave in white glass with a motorized vertical-slide
+    front door.
+  must_have:
+  - 'Overall size: 0.76m W x 0.36m D x 0.31m H'
+  - Front glass door slides vertically upward 0.26m on side tracks
+  - Bottom task light lens hinges downward 45 degrees for bulb replacement
+  - Upward-sliding door clears top exhaust grill cutout
+- id: kb_microwave_drawer_8
+  tier: hard
+  category: kitchen_large
+  product: microwave drawer
+  prompt: Retro-style cream microwave drawer with a mechanical dial and a side-hinged filter access door.
+  must_have:
+  - 'Overall size: 0.61m W x 0.58m D x 0.42m H'
+  - Main drawer slides forward 0.36m
+  - Timer dial on upper right panel rotates 360 degrees
+  - Small left-side vent door hinges on the left to open 90 degrees without hitting the drawer
+- id: kb_trash_compactor_8
+  tier: medium
+  category: kitchen_large
+  product: trash compactor
+  prompt: A heavy-duty horizontal stationary warehouse trash compactor with a hinged hopper lid and a hydraulic
+    ram.
+  must_have:
+  - overall size 1.60m W x 2.40m D x 1.35m H
+  - top hopper access lid hinges on left side and opens 95 degrees
+  - internal horizontal ram block slides forward 1.10m
+  - rear discharge gate slides up 0.75m
+  - ram block travels cleanly through lower chamber below hopper opening
+- id: kb_drip_coffee_maker_with_hinged_filter_lid_8
+  tier: medium
+  category: kitchen_countertop
+  product: drip coffee maker with hinged filter lid
+  prompt: An industrial office coffee urn-style drip brewer with a heavy rear-hinged domed filter lid, twin side-mounted
+    sight glass covers, and a front pull-down dispense faucet.
+  must_have:
+  - Overall size approximately 0.28m wide x 0.34m deep x 0.52m high.
+  - Domed top filter lid hinged at the rear, opening upward 90 degrees.
+  - Front dispense faucet handle hinged at the base of the stem, pulling forward and down 75 degrees.
+  - Fold-down cup rest tray on the front column hinged at the bottom, folding down 90 degrees.
+  - Faucet handle clears the top of a mug placed on the fold-down tray.
+- id: kb_electric_kettle_with_flip_up_lid_8
+  tier: hard
+  category: kitchen_countertop
+  product: electric kettle with flip-up lid
+  prompt: A carafe-style electric kettle with a split flip-up lid that opens from the center when filling, a thumb-operated
+    lid lever, and a base toggle switch.
+  must_have:
+  - 0.20 m x 0.15 m x 0.29 m overall
+  - front and rear half-lids hinged at the outer rim opening 70 degrees upward from the center
+  - thumb lever at the top of the grip pivoting 25 degrees downward
+  - base toggle switch pivoting 30 degrees vertically
+  - both lid halves swing clear of the spout and rear grip
+- id: kb_waffle_maker_8
+  tier: medium
+  category: kitchen_countertop
+  product: waffle maker
+  prompt: Commercial lollipop waffle baker on legs that makes four pine-tree waffles on sticks with front controls.
+  must_have:
+  - 0.32m W x 0.40m D x 0.28m H overall
+  - four tree-shaped cavities with front stick notches
+  - cast-iron top plate hinged at the rear opening 90 deg
+  - two front control dials rotating 270 deg and one rocker switch tilting 20 deg

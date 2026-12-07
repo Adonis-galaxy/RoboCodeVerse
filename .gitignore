@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+work/
+eval/bench/out/
+harness/runtime_js/node_modules/
+*.pt
+*.env
+MUJOCO_LOG.TXT
+*.egg-info/
+.ruff_cache/
+.pytest_cache/

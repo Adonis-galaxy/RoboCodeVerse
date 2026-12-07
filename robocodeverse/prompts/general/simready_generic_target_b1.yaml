@@ -1,0 +1,3454 @@
+name: simready_generic_target_b1
+track: articulated_object
+language: urdf_blender
+description: 'P2 test-targeted generic batch 1 (2026-11-17): prompts written by Gemini 4 Argon from the 15 object
+  TYPE names of the held-out generic PartNet-Mobility test only (docs/simready/next/p2_generic/target_types.json),
+  never from test objects; round-robin over types (b1 = first 300, 20 per type).'
+prompts:
+- id: gt_desk_side_table_or_dresser_with_drawers_1
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A compact wooden nightstand with two stacked drawers on metal runners.
+  must_have:
+  - 'Overall size: 0.50 m wide x 0.40 m deep x 0.55 m tall'
+  - 2 stacked full-width drawers that each slide forward 0.30 m
+  - 3 mm vertical clearance gap between the two drawer fronts so they slide without rubbing
+  - Sturdy outer cabinet frame enclosing the drawer bays
+- id: gt_door_1
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A standard wooden interior bedroom door set in a rectangular wall frame.
+  must_have:
+  - Overall frame size 0.90 m wide x 0.15 m deep x 2.10 m high
+  - Door slab hinged on the left edge swings 90 degrees forward
+  - Front and back lever handles rotate 45 degrees downward
+  - Door slab clears the frame jamb and floor by 0.005 m throughout its swing
+- id: gt_window_1
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A white vinyl single-hung window where the bottom sash slides up.
+  must_have:
+  - Overall size 0.80m wide x 0.12m deep x 1.30m high
+  - Bottom sash slides vertically upward by 0.55m; cam lock on the meeting rail rotates 180 degrees
+  - Fixed upper sash mounted in the outer frame channel
+  - Bottom sash recessed on the inner track to pass cleanly in front of the fixed upper sash
+- id: gt_toilet_with_lid_and_seat_1
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A standard white ceramic two-piece elongated toilet with a rear tank, hinged seat and lid, and a left-side
+    flush lever.
+  must_have:
+  - 0.40m W x 0.74m D x 0.79m H
+  - Top lid hinges upward at the rear up to 95 degrees
+  - Toilet seat hinges upward at the rear up to 95 degrees
+  - Left-side flush lever rotates downward 35 degrees
+  - Lid and seat pivot on coaxial rear hinges without colliding with the front of the water tank
+- id: gt_safe_1
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A compact black hotel room safe with a front door and keypad panel.
+  must_have:
+  - 'Overall size: 0.43m W x 0.37m D x 0.20m H'
+  - Right-hinged front door opens 110 degrees
+  - Turn knob on the door face rotates 90 degrees
+  - Door swings clear of the 0.38m wide interior opening without frame collision
+- id: gt_laptop_1
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A sleek 13-inch aluminum ultrabook laptop with a lay-flat screen hinge.
+  must_have:
+  - Closed dimensions 0.30m wide, 0.21m deep, and 0.015m high.
+  - Screen lid hinged at the rear edge of the base opening 180 degrees.
+  - Bottom edge of the lid clears the rear edge of the base across the full 180-degree swing.
+- id: gt_printer_with_paper_trays_1
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A compact home all-in-one inkjet printer with a lift-up scanner lid, a fold-out rear paper feed flap,
+    and a sliding front output tray.
+  must_have:
+  - Overall size 0.44m wide x 0.35m deep x 0.19m high
+  - Top scanner lid hinged at rear, opens 70 degrees upward
+  - Rear paper feed flap hinged at bottom edge, opens 45 degrees backward
+  - Front output tray slides forward 0.15m
+  - Scanner lid and rear feed flap must clear each other when both are open
+- id: gt_washing_machine_1
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A standard white front-loading washing machine with a round glass door, top-left detergent drawer, and
+    a program selector knob.
+  must_have:
+  - 'Overall size: 0.60 m wide x 0.60 m deep x 0.85 m high'
+  - Front porthole door hinged on the left, swings open 135 degrees
+  - Detergent dispenser drawer at top-left slides forward 0.18 m
+  - Program selector dial on top-right panel rotates 360 degrees
+  - Detergent drawer and front door paths are vertically separated with 0.04 m clearance
+- id: gt_flip_phone_1
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: An ultra-thin silver metallic clamshell flip phone with an external notification glass and a flat etched
+    keypad.
+  must_have:
+  - 'Closed overall size: 0.053 m wide x 0.098 m deep x 0.014 m high.'
+  - Upper display lid hinged at the rear edge of the keypad base, opening upward 160 degrees.
+  - Flat etched numeric keypad and recessed screen bezel allow the lid to close flush against the base.
+  - Cylindrical rear hinge barrel clears the back edge of the base throughout the 160-degree swing.
+- id: gt_box_or_chest_with_lid_1
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A wooden cedar blanket chest with a hinged top lid and a single bottom drawer.
+  must_have:
+  - 0.95m wide x 0.48m deep x 0.55m tall
+  - Top lid hinged at back edge, opens upward 95 degrees
+  - Bottom drawer slides forward 0.35m
+  - Drawer and lid operate independently with 0.01m vertical clearance between them
+- id: gt_suitcase_1
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: A ribbed polycarbonate carry-on spinner suitcase that opens flat in the middle with a retractable top
+    pull bar.
+  must_have:
+  - 'Overall closed size: 0.36m W x 0.23m D x 0.55m H.'
+  - Front shell half hinged on the left vertical edge, opens 180 degrees.
+  - Telescoping top pull bar slides vertically upward 0.45m.
+  - Four bottom caster hubs swivel 360 degrees around vertical axes.
+  - Front shell bottom edge clears the ground by 0.05m while swinging open upright.
+- id: gt_bottle_with_cap_1
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A plastic shampoo bottle with a flip-top dispensing cap on the top.
+  must_have:
+  - 0.07 m wide x 0.045 m deep x 0.21 m tall oval bottle body with collar neck
+  - top flip cap hinged at the back edge, opens 120 degrees backward
+  - dispensing orifice on the top surface of the collar beneath the cap
+  - cap hinge clears the rear rim of the collar without collision across full 120 degree swing
+- id: gt_usb_drive_with_cap_1
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A classic rectangular black plastic USB flash drive with a removable translucent front cap.
+  must_have:
+  - 0.058m x 0.018m x 0.008m overall (L x W x H) and rectangular body with exposed front USB-A plug
+  - Front protective cap slides forward 0.016m along the length axis to uncover the connector
+  - Internal cap cavity clears the 0.012m wide USB-A metal shroud without interference
+- id: gt_lighter_1
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A classic brushed metal flip-top windproof lighter with a flint wheel and removable fuel insert.
+  must_have:
+  - 0.038 m wide x 0.013 m deep x 0.057 m high
+  - Top lid hinged on the left side, opens 135 degrees
+  - Knurled flint wheel next to the chimney rotates 360 degrees
+  - Inner metal fuel insert slides vertically upward 0.045 m out of the outer case
+  - Inner insert clears the outer case walls and only slides out when the top lid is open past 90 degrees
+- id: gt_stapler_1
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A classic black full-strip desktop stapler that opens completely flat for bulletin board tacking.
+  must_have:
+  - 0.17 m × 0.04 m × 0.065 m overall (L × W × H) with base, staple magazine channel, top cap, and front anvil
+  - Top cap and magazine channel hinged at the rear; magazine pivots down 15° for stapling and swings open 180°
+    flat for tacking
+  - Top cap swings open 110° upward from the magazine channel to expose the top-loading staple track
+  - Circular metal anvil plate on the front base rotates 180° around its vertical axis without scraping the base
+    recess
+- id: gt_desk_side_table_or_dresser_with_drawers_2
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A wide modern six-drawer bedroom dresser in matte white with two columns of three drawers.
+  must_have:
+  - 'Overall size: 1.50 m wide x 0.50 m deep x 0.80 m tall'
+  - 6 drawers arranged in a 2-column by 3-row grid, each sliding forward 0.38 m
+  - Horizontal and vertical clearance gaps between all adjacent drawer fronts to prevent binding
+  - Rigid dresser carcass with a central internal divider between the two drawer columns
+- id: gt_door_2
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A pair of glazed French patio doors in a wide timber frame.
+  must_have:
+  - Overall frame size 1.80 m wide x 0.15 m deep x 2.10 m high
+  - Left door panel hinged on the outer left edge swings 95 degrees forward
+  - Right door panel hinged on the outer right edge swings 95 degrees forward
+  - Dual lever handles at the center meeting stiles rotate 45 degrees downward
+  - Left and right panels maintain a 0.004 m center gap so they do not collide when closing
+- id: gt_window_2
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A traditional wooden double-hung sash window with both upper and lower panes able to slide vertically.
+  must_have:
+  - Overall size 0.90m wide x 0.15m deep x 1.50m high
+  - Lower sash slides vertically upward by 0.65m on the inner track
+  - Upper sash slides vertically downward by 0.65m on the outer track
+  - Parallel inner and outer jamb tracks separated by a parting bead so both sashes bypass each other without collision
+- id: gt_toilet_with_lid_and_seat_2
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A compact one-piece round-bowl bathroom toilet featuring a low-profile tank with dual top push buttons,
+    a hinged seat, and a cover lid.
+  must_have:
+  - 0.37m W x 0.64m D x 0.68m H
+  - Rear-hinged lid opens upward 92 degrees and rear-hinged seat opens upward 92 degrees
+  - Two top flush buttons depress vertically downward by 0.015m
+  - Seat and lid clear the low-profile tank front face when fully raised
+- id: gt_safe_2
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A tall dark green gun safe with a thick front door, vertical rifle rack inside, and a lower interior drawer.
+  must_have:
+  - 'Overall size: 0.75m W x 0.65m D x 1.50m H'
+  - Right-hinged main vault door opens 120 degrees
+  - Spoke wheel on the door front rotates 90 degrees
+  - Interior bottom drawer slides forward 0.40m
+  - Narrow interior drawer clears the open door when the door is open past 95 degrees
+- id: gt_laptop_2
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 14-inch 2-in-1 convertible laptop that folds all the way back into a tablet and has a side garage slot
+    for a stylus.
+  must_have:
+  - Closed dimensions 0.32m wide, 0.22m deep, and 0.018m high.
+  - Screen lid hinged at the rear edge rotating 360 degrees to fold flat against the underside of the base.
+  - Cylindrical stylus pen on the right side edge sliding outward 0.12m.
+  - Dual-axis rear hinge gives the lid clearance to wrap around the back edge without binding on the base.
+- id: gt_printer_with_paper_trays_2
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A small grey monochrome desktop laser printer featuring a pull-out bottom paper cassette and a drop-down
+    front toner access cover.
+  must_have:
+  - Overall size 0.37m wide x 0.36m deep x 0.25m high
+  - Bottom paper cassette slides forward 0.24m
+  - Front toner access door hinged at bottom, opens 85 degrees downward
+  - Front toner door clears the top of the bottom paper cassette when both are open
+- id: gt_washing_machine_2
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: An American top-load washing machine with a rear control console, two rotary dials, and a wide top-hinged
+    lid.
+  must_have:
+  - 'Overall size: 0.68 m wide x 0.65 m deep x 1.07 m high'
+  - Top lid hinged at the rear, swings upward 90 degrees
+  - Two control dials on the raised rear console rotate 300 degrees each
+  - Internal vertical agitator cylinder rotates 360 degrees around the vertical axis
+  - Open top lid clears the angled rear control console by 0.03 m
+- id: gt_flip_phone_2
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A retro late-90s dark grey cellular phone with a flip-down keypad cover and a pull-out top antenna.
+  must_have:
+  - 'Closed overall size: 0.050 m wide x 0.097 m deep x 0.018 m high.'
+  - Thin lower keypad cover hinged at the front bottom edge, flipping forward and down 150 degrees.
+  - Telescopic cylindrical antenna at the rear right corner, sliding rearward 0.065 m.
+  - Lower hinge knuckles clear the bottom microphone housing when swinging open 150 degrees.
+- id: gt_box_or_chest_with_lid_2
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: An antique dome-top steamer trunk with brass trim and two front toggle latches.
+  must_have:
+  - 0.80m wide x 0.50m deep x 0.58m tall
+  - Curved top lid hinged along the back, opens upward 100 degrees
+  - Two front latch levers hinged at their bases, swing down 120 degrees
+  - Latches clear the upper lid rim before the lid rotates open
+- id: gt_suitcase_2
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A modern business carry-on suitcase featuring a tilt-out front laptop pocket alongside the main clamshell
+    compartment and a telescoping pull tube.
+  must_have:
+  - 'Overall closed size: 0.38m W x 0.25m D x 0.56m H.'
+  - Front laptop pocket door hinged at the bottom edge, tilts forward 45 degrees.
+  - Main front clamshell half hinged on the left vertical edge, swings open 180 degrees.
+  - Telescoping rear pull tube slides vertically upward 0.48m.
+  - Front laptop door must be closed before swinging the main clamshell past 90 degrees to avoid collision.
+- id: gt_bottle_with_cap_2
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A cycling squeeze water bottle with a vertical pull-push nozzle cap.
+  must_have:
+  - 0.074 m diameter x 0.23 m tall cylindrical bottle with contoured grip
+  - top central drinking nozzle slides vertically upward 0.012 m to open
+  - nozzle clears the collar housing smoothly along its vertical travel
+- id: gt_usb_drive_with_cap_2
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A rugged orange rubberized USB flash drive with a hinged flip-open front cap and a side write-protect
+    slider.
+  must_have:
+  - 0.064m x 0.022m x 0.011m overall (L x W x H) with ribbed rubber casing
+  - Front rubber cap hinges on the left side and swings open 180 degrees
+  - Write-protect switch on the right side slides 0.004m forward and backward
+  - Front cap inner lip clears the protruding USB-A plug throughout the 180-degree swing
+- id: gt_lighter_2
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A standard disposable plastic pocket lighter with a metal wind hood, spark wheel, and gas release lever.
+  must_have:
+  - 0.025 m wide x 0.015 m deep x 0.080 m high
+  - Toothed spark wheel at the top rotates 360 degrees around its horizontal axle
+  - Rear gas release lever pivots downward 15 degrees
+  - Gas lever travel clears the top rim of the plastic body and the underside of the spark wheel
+- id: gt_stapler_2
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: A heavy-duty high-capacity office stapler with a long lever arm, front-loading staple tray, and sliding
+    paper depth guide.
+  must_have:
+  - 0.30 m × 0.08 m × 0.18 m overall (L × W × H) with wide base, vertical support frame, lever arm, and throat guide
+  - Upper lever arm hinged at the front-top pivot, swings 35° downward to drive the plunger
+  - Front-loading staple magazine tray slides 0.10 m forward out through the nose opening
+  - Paper depth stop guide slides 0.06 m front-to-back along the throat slot without colliding with the descending
+    plunger head
+- id: gt_desk_side_table_or_dresser_with_drawers_3
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A wooden home office desk featuring a center pull-out keyboard tray and a right-hand utility drawer above
+    a hinged storage cabinet door.
+  must_have:
+  - 'Overall size: 1.20 m wide x 0.60 m deep x 0.75 m tall'
+  - Center under-desk keyboard tray slides forward 0.28 m
+  - Top-right utility drawer slides forward 0.40 m
+  - Bottom-right cabinet door is hinged on the right edge and opens outward 105 degrees
+  - Clearance between the right drawer, lower cabinet door, and center keyboard tray so none collide
+- id: gt_door_3
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A rustic wooden sliding barn door mounted on an exposed top rail system.
+  must_have:
+  - Overall assembly size 2.00 m wide x 0.18 m deep x 2.25 m high including the top track
+  - Wooden door slab hangs from two top rollers and slides horizontally 0.95 m to the right
+  - Door slab is offset 0.02 m in front of the wall frame so it slides clear of the doorway trim
+- id: gt_window_3
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A dark grey aluminum single casement window hinged on the left side.
+  must_have:
+  - Overall size 0.60m wide x 0.10m deep x 1.10m high
+  - Glazed sash hinged on the left edge swings outward 90 degrees
+  - Right-side locking lever rotates 90 degrees to unlatch the frame
+  - Sash frame bevelled to clear the outer weatherstrip stop when swinging open
+- id: gt_toilet_with_lid_and_seat_3
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A modern wall-mounted rectangular ceramic toilet bowl with a wrap-over hinged lid and seat.
+  must_have:
+  - 0.36m W x 0.54m D x 0.38m H
+  - Wrap-over lid hinges upward at the back by 90 degrees
+  - Contoured square seat hinges upward at the back by 90 degrees
+  - Wrap-over lid clears the outer rim of the seat throughout its 90-degree arc
+- id: gt_safe_3
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A commercial front-loading depository safe with a pull-down drop hopper at the top and a main storage
+    door below.
+  must_have:
+  - 'Overall size: 0.51m W x 0.51m D x 0.76m H'
+  - Upper bottom-hinged baffle drop hopper tilts forward 45 degrees
+  - Lower right-hinged main compartment door opens 115 degrees
+  - Turn lever on the lower door rotates 60 degrees
+  - Upper hopper door and lower main door are vertically separated so they open without colliding
+- id: gt_laptop_3
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 15-inch business workstation laptop with a side-ejecting optical drive tray.
+  must_have:
+  - Closed dimensions 0.36m wide, 0.25m deep, and 0.032m high.
+  - Screen lid hinged at the rear edge opening 135 degrees.
+  - Optical drive tray on the right side sliding outward 0.13m.
+  - Optical drive tray slides out clear of the table surface and the closed lid overhang.
+- id: gt_printer_with_paper_trays_3
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: An office multifunction laser printer with two stacked pull-out paper drawers, a fold-down front bypass
+    tray, and a heavy top scanner lid.
+  must_have:
+  - Overall size 0.49m wide x 0.47m deep x 0.55m high
+  - Two bottom paper drawers each slide forward 0.32m independently
+  - Front bypass tray hinged at bottom, folds down 75 degrees
+  - Top scanner lid with document feeder hinged at rear, opens 65 degrees upward
+  - Drawers and bypass tray arranged vertically with clearance to open without colliding
+- id: gt_washing_machine_3
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A large graphite front-load washer sitting on a matching pull-out storage pedestal with a detergent drawer
+    on top.
+  must_have:
+  - 'Overall size: 0.68 m wide x 0.75 m deep x 1.35 m high'
+  - Main glass door hinged on the left, opens 120 degrees
+  - Top-left detergent drawer slides forward 0.20 m
+  - Bottom pedestal storage drawer slides forward 0.45 m
+  - Bottom edge of the main door clears the top of the pedestal drawer by 0.05 m when both are open
+- id: gt_flip_phone_3
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A modern foldable glass smartphone that folds in half horizontally with a dual-camera cover screen on
+    the upper shell.
+  must_have:
+  - 'Folded overall size: 0.072 m wide x 0.085 m deep x 0.016 m high.'
+  - Upper half hinged along the rear spine, unfolding upward 180 degrees to form a flat 0.170 m long screen.
+  - Central spine hinge cap clears both body halves so they lie flat at 180 degrees without binding.
+- id: gt_box_or_chest_with_lid_3
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A small rectangular wooden keepsake box with a flat slide-off top lid.
+  must_have:
+  - 0.26m wide x 0.14m deep x 0.09m tall
+  - Top lid slides horizontally to the right 0.22m along side grooves
+  - 0.002m track clearance so the lid slides smoothly without binding
+- id: gt_suitcase_3
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: A vintage flat leather attache suitcase laying horizontally with a top lid, an interior document pocket,
+    and two flip-up brass latches on the front edge.
+  must_have:
+  - 'Overall closed size: 0.45m W x 0.35m D x 0.12m H.'
+  - Top lid hinged along the rear horizontal edge, opens upward 95 degrees.
+  - Two front brass latches hinged at their top edges, flip upward 90 degrees.
+  - Interior file divider hinged at the inner lid bottom, tilts forward 30 degrees.
+  - Front latches must flip up at least 45 degrees to clear the catch before the top lid opens.
+- id: gt_bottle_with_cap_3
+  tier: hard
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: An insulated stainless steel water bottle with a hinged flip-top lid and a folding carry loop.
+  must_have:
+  - 0.08 m diameter x 0.26 m tall cylindrical flask with neck cap assembly
+  - top lid hinged at the back, opens 150 degrees backward to expose the spout
+  - rear carry loop hinged on side pins, pivots 180 degrees from upright to resting against the neck
+  - flip lid and carry loop swing without colliding when loop is folded down
+- id: gt_usb_drive_with_cap_3
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A silver metallic dual-ended USB-A and USB-C flash drive with removable protective caps on both ends.
+  must_have:
+  - 0.068m x 0.017m x 0.008m overall (L x W x H) with opposite USB-A and USB-C plugs
+  - Front USB-A cap slides forward 0.015m along the length axis
+  - Rear USB-C cap slides backward 0.012m along the length axis
+  - Both caps clear their respective connector shrouds and stepped shoulders along the slide axis
+- id: gt_lighter_3
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A long-neck utility lighter for grills and candles featuring an ergonomic grip, trigger, safety switch,
+    and flame adjustment slider.
+  must_have:
+  - 0.040 m wide x 0.025 m deep x 0.275 m high
+  - Front ignition trigger slides backward 0.006 m into the grip housing
+  - Safety lock switch above the trigger slides horizontally 0.005 m
+  - Flame level slider on the side of the body slides vertically 0.008 m
+- id: gt_stapler_3
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: A chrome handheld plier stapler for packaging with a lower squeeze lever and a rear pull-out staple pusher
+    rod.
+  must_have:
+  - 0.18 m × 0.025 m × 0.09 m overall (L × W × H) with upper body, lower squeeze lever, staple jaw, and rear pusher
+    rod
+  - Lower squeeze lever hinged at the central pivot pin, swings 30° upward toward the upper body
+  - Staple magazine jaw hinged at the front, pivots 15° downward to clamp onto the lower anvil jaw
+  - Rear staple pusher rod unlatches and slides 0.09 m straight backward out of the magazine channel
+- id: gt_desk_side_table_or_dresser_with_drawers_4
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A tall narrow oak chest of drawers with five vertically stacked drawers.
+  must_have:
+  - 'Overall size: 0.80 m wide x 0.48 m deep x 1.25 m tall'
+  - 5 vertically stacked drawers that each slide forward 0.36 m
+  - Even vertical clearance between all five drawer fronts so they operate independently
+- id: gt_door_4
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A traditional painted Dutch door split horizontally into top and bottom halves within a sturdy frame.
+  must_have:
+  - Overall frame size 0.95 m wide x 0.15 m deep x 2.10 m high
+  - Upper glazed half hinged on the left edge swings 90 degrees inward
+  - Lower paneled half hinged on the left edge swings 90 degrees inward
+  - Lower latch lever rotates 45 degrees downward
+  - Upper and lower halves have a 0.005 m horizontal gap at the middle seam to swing independently without rubbing
+- id: gt_window_4
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A classic timber French double casement window with two side-hinged panels opening inward from the middle.
+  must_have:
+  - Overall size 1.20m wide x 0.12m deep x 1.35m high
+  - Left sash hinged on the left jamb swings inward 95 degrees
+  - Right sash hinged on the right jamb swings inward 95 degrees
+  - Central meeting stiles rebated so the right sash opens first without catching the left sash
+- id: gt_toilet_with_lid_and_seat_4
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A tankless smart bidet toilet with a rear-hinged automatic lid and seat, plus a retractable wash nozzle
+    inside the bowl.
+  must_have:
+  - 0.41m W x 0.68m D x 0.53m H
+  - Top lid hinges upward at the rear up to 95 degrees
+  - Seat ring hinges upward at the rear up to 95 degrees
+  - Internal bidet nozzle slides forward and downward by 0.09m from the rear inner rim
+  - Nozzle extends below the seat ring plane without colliding with the seat or bowl rim
+- id: gt_safe_4
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A vintage cast-iron bank safe with double front doors and a small locking compartment inside at the top.
+  must_have:
+  - 'Overall size: 0.85m W x 0.65m D x 1.15m H'
+  - Left-hinged and right-hinged outer doors open 135 degrees each
+  - Brass combination dial on the right door rotates 360 degrees
+  - Interior top lockbox has a right-hinged door that opens 100 degrees
+  - Inner lockbox door swings forward freely when the right outer door is open past 90 degrees
+- id: gt_laptop_4
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 16-inch dual-screen creator laptop with a secondary touchscreen above the keyboard that tilts up when
+    opened.
+  must_have:
+  - Closed dimensions 0.36m wide, 0.27m deep, and 0.022m high.
+  - Main screen lid hinged at the rear edge opening 140 degrees.
+  - Secondary half-depth display above the keyboard hinged at its front edge tilting up 12 degrees.
+  - Secondary display rear edge stays clear of the lower bezel of the open main screen and folds flat so the lid
+    closes flush.
+- id: gt_printer_with_paper_trays_4
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A large floor-standing commercial copier printer with three bottom paper trays, a side maintenance door,
+    and a top scanner unit.
+  must_have:
+  - Overall size 0.62m wide x 0.68m deep x 1.15m high
+  - Three stacked lower paper drawers each slide forward 0.45m
+  - Right side jam-access door hinged at rear edge, swings open 90 degrees
+  - Top scanner lid hinged at rear, lifts 70 degrees upward
+  - Paper drawers slide straight forward without hitting the right side door frame
+- id: gt_washing_machine_4
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A modern stainless steel top-load washer with a space-saving bi-fold lid and a pull-out interior bleach
+    tray.
+  must_have:
+  - 'Overall size: 0.60 m wide x 0.62 m deep x 1.02 m high'
+  - Rear half of the top lid hinged at the back, lifts upward 90 degrees
+  - Front half of the top lid hinged to the rear half, folds back 170 degrees
+  - Under-rim detergent tray slides forward 0.12 m inside the tub opening
+  - Detergent tray only slides forward without collision when the bi-fold lid is open at least 60 degrees
+- id: gt_flip_phone_4
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A business communicator flip phone that opens horizontally like a mini laptop to reveal a full QWERTY
+    keyboard and widescreen display.
+  must_have:
+  - 'Closed overall size: 0.132 m wide x 0.057 m deep x 0.020 m high.'
+  - Top display half hinged along the rear long edge, opening upward 180 degrees.
+  - Dual rear friction hinges clear the upper housing edge so the display opens flat to 180 degrees without collision.
+- id: gt_box_or_chest_with_lid_4
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A woven wicker picnic basket chest with split double lids that open from the center.
+  must_have:
+  - 0.46m wide x 0.32m deep x 0.28m tall
+  - Left lid half hinged on left rim, opens outward 110 degrees
+  - Right lid half hinged on right rim, opens outward 110 degrees
+  - Center edges of both lids meet with a 0.005m gap so they swing past each other cleanly
+- id: gt_suitcase_4
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A rugged injection-molded equipment roller case laying flat with a hinged lid, four perimeter snap latches,
+    and an extendable side pull frame.
+  must_have:
+  - 'Overall closed size: 0.56m W x 0.35m D x 0.23m H.'
+  - Top lid hinged along the rear long edge, swings open 110 degrees.
+  - Four perimeter snap latches hinged at their bottom edges, rotate outward 90 degrees.
+  - Retractable pull frame slides horizontally outward 0.40m from the right side.
+  - Perimeter latches must rotate outward clear of the rim before the top lid can lift open.
+- id: gt_bottle_with_cap_4
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A thermal travel coffee bottle with a recessed lid that has a sliding drink cover.
+  must_have:
+  - 0.075 m diameter x 0.20 m tall cylindrical tumbler bottle
+  - top slider tab on the lid slides 0.025 m from front to back inside a recessed track to uncover the sip hole
+  - slider stays within the raised rim of the lid without hitting the outer wall
+- id: gt_usb_drive_with_cap_4
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A blue thumb drive with a U-shaped brushed aluminum swivel cap and a folding keyring loop at the tail.
+  must_have:
+  - 0.056m x 0.019m x 0.010m overall (L x W x H) with rounded plastic body
+  - U-shaped metal cap pivots 360 degrees around a central vertical pin on the body
+  - Rear keyring loop hinges at the tail end and swings 180 degrees vertically
+  - Swivel cap inner walls clear the rounded front nose and USB-A plug during rotation
+- id: gt_lighter_4
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A refillable kitchen butane blowtorch lighter with a cylindrical body, rear ignition button, safety lock,
+    and flame regulator knob.
+  must_have:
+  - 0.120 m wide x 0.060 m deep x 0.175 m high
+  - Rear piezo ignition button slides forward 0.007 m into the upper housing
+  - Continuous flame lock pin on the side slides laterally 0.004 m
+  - Top gas flow regulator knob rotates 270 degrees
+- id: gt_stapler_4
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A compact pastel mini pocket stapler with a flip-open top for half-strip staples and a fold-out staple
+    remover blade at the back.
+  must_have:
+  - 0.08 m × 0.028 m × 0.045 m overall (L × W × H) with compact base, inner staple track, top cover, and rear remover
+    blade
+  - Upper body and staple track hinged at the rear, pivot 15° downward toward the base anvil
+  - Top plastic cover hinged at the rear, opens 110° upward from the staple track for top reloading
+  - Metal staple remover tongue hinged at the lower rear, folds out 90° backward with clearance from the rear hinge
+    housing
+- id: gt_desk_side_table_or_dresser_with_drawers_5
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A mid-century walnut writing desk on tapered legs with two wide under-desk drawers and a rear hinged flip-up
+    cable management lid.
+  must_have:
+  - 'Overall size: 1.30 m wide x 0.65 m deep x 0.76 m tall'
+  - Left and right front drawers placed side by side, each sliding forward 0.35 m
+  - Full-width rear desktop cable compartment lid hinged along its back edge, opening upward 90 degrees
+  - Clear separation between the top flip-up lid and the front sliding drawers so they never interfere
+- id: gt_door_5
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A louvered wooden bi-fold closet door mounted inside a narrow doorway frame.
+  must_have:
+  - Overall frame size 0.85 m wide x 0.12 m deep x 2.05 m high
+  - Left pivot panel hinged at the left jamb swings 85 degrees outward
+  - Right lead panel hinged to the left panel folds 170 degrees while its right guide pin slides 0.70 m left in
+    the top track
+  - Panels maintain a 0.003 m gap at the center hinges to fold flat against each other without binding
+- id: gt_window_5
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A modern black frame two-panel horizontal sliding window for a living room.
+  must_have:
+  - Overall size 1.40m wide x 0.11m deep x 1.00m high
+  - Right sash slides horizontally to the left by 0.62m along the inner sill track
+  - Left sash fixed in the exterior frame plane
+  - Sliding right sash runs on an interior rail offset behind the fixed left sash to prevent contact
+- id: gt_toilet_with_lid_and_seat_5
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A two-piece family toilet equipped with a main lid, a fold-down child training seat ring, a standard adult
+    seat, and a front tank flush lever.
+  must_have:
+  - 0.39m W x 0.71m D x 0.77m H
+  - Main lid, child seat ring, and adult seat ring each hinge upward at the rear up to 95 degrees
+  - Front left tank flush lever rotates downward 30 degrees
+  - Three-layer coaxial rear hinge allows lid, child seat, and adult seat to stack flat or upright without interference
+- id: gt_safe_5
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A slim tabletop biometric safe with a top-hinged lid that flips up to reveal a padded tray.
+  must_have:
+  - 'Overall size: 0.32m W x 0.25m D x 0.09m H'
+  - Rear-hinged top lid opens upward 85 degrees
+  - Lid clears the recessed front biometric scanner bezel throughout its full upward arc
+- id: gt_laptop_5
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A thick ruggedized field laptop with a front locking clasp and flip-down protective doors over the side
+    and rear ports.
+  must_have:
+  - Closed dimensions 0.35m wide, 0.29m deep, and 0.055m high.
+  - Screen lid hinged at the rear edge opening 180 degrees.
+  - Front center locking clasp hinged at the base front edge rotating 90 degrees forward, and three port doors on
+    the left, right, and rear edges hinged at their bottom edges opening 90 degrees downward.
+  - Front clasp swings clear of the lid lip before the lid opens, and port doors fold down without hitting the ground
+    plane.
+- id: gt_printer_with_paper_trays_5
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A sleek black photo inkjet printer with two slim front-loading paper cassettes, an extending output catcher,
+    and a hinged top ink access cover.
+  must_have:
+  - Overall size 0.46m wide x 0.41m deep x 0.22m high
+  - Upper and lower photo paper cassettes slide forward 0.22m
+  - Front output tray above the cassettes slides forward 0.16m
+  - Top ink maintenance cover hinged at rear, opens 55 degrees upward
+  - Output tray sits recessed above the paper cassettes so all three slide freely
+- id: gt_washing_machine_5
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A compact plastic twin-tub washing machine with separate wash and spin lids on top and an inner spin safety
+    cover.
+  must_have:
+  - 'Overall size: 0.74 m wide x 0.43 m deep x 0.86 m high'
+  - Left wash tub lid hinged at the rear, opens upward 95 degrees
+  - Right spin tub lid hinged at the rear, opens upward 95 degrees
+  - Inner safety cover inside the spin tub hinged at the rear, lifts 90 degrees
+  - Side-by-side wash and spin lids maintain a 0.02 m lateral gap so they open independently without colliding
+- id: gt_flip_phone_5
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A glossy white Japanese clamshell feature phone with a pull-out television antenna and a side charging
+    port flap.
+  must_have:
+  - 'Closed overall size: 0.051 m wide x 0.110 m deep x 0.017 m high.'
+  - Main display lid hinged at the rear edge, opening upward 165 degrees.
+  - Telescopic TV whip antenna stored in the rear right corner, sliding out rearward 0.075 m.
+  - Small charging port cover on the left side of the base hinged at its front end, opening outward 90 degrees.
+  - Display lid hinge clears the stowed antenna tip when opening to 165 degrees.
+- id: gt_box_or_chest_with_lid_5
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A red painted steel tabletop tool chest with a hinged top compartment and three front drawers.
+  must_have:
+  - 0.52m wide x 0.25m deep x 0.34m tall
+  - Top lid hinged at rear edge, opens upward 105 degrees
+  - Three stacked front drawers each slide forward 0.20m
+  - Top lid front lip clears the top drawer face when opened beyond 20 degrees
+- id: gt_suitcase_5
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A tall anodized aluminum checked trunk suitcase with a deep main basin, a shallow hinged door, an internal
+    rigid compression panel, and a top pull rod.
+  must_have:
+  - 'Overall closed size: 0.44m W x 0.36m D x 0.78m H.'
+  - Front lid hinged on the left vertical edge, swings open 180 degrees.
+  - Internal compression divider hinged on the right inner wall, opens 135 degrees.
+  - Telescoping top pull rod slides vertically upward 0.35m.
+  - Internal divider nests 0.02m inside the basin rim so the front lid closes without collision.
+- id: gt_bottle_with_cap_5
+  tier: hard
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A rectangular plastic spice bottle with a two-sided flip lid for pouring and sifting.
+  must_have:
+  - 0.06 m wide x 0.045 m deep x 0.14 m tall rectangular bottle with dual-flap cap
+  - left cap flap hinged along the center ridge, opens 135 degrees upward for spoon pouring
+  - right cap flap hinged along the center ridge, opens 135 degrees upward to expose sifter holes
+  - left and right flaps clear each other at the central hinge ridge when opened simultaneously
+- id: gt_usb_drive_with_cap_5
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A compact dual-connector flash drive featuring flip-open transparent plastic caps at both the USB-A and
+    micro-USB ends.
+  must_have:
+  - 0.062m x 0.018m x 0.009m overall (L x W x H) with center body housing
+  - Front USB-A cap hinges on the top edge and flips open 160 degrees
+  - Rear micro-USB cap hinges on the top edge and flips open 160 degrees
+  - Arched cap interiors clear the protruding metal plugs during the opening arc
+- id: gt_lighter_5
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A luxury gold-plated pocket dress lighter with a flip cap and a vertical knurled side roller bar.
+  must_have:
+  - 0.037 m wide x 0.011 m deep x 0.062 m high
+  - Top cap hinged on the left edge, opens 105 degrees
+  - Vertical knurled roller bar on the right edge rotates 360 degrees around its vertical axis
+  - Bottom recessed fuel refill cap rotates 360 degrees
+  - Top cap swings clear of the vertical roller bar without colliding
+- id: gt_stapler_5
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A long-reach desktop booklet stapler with a deep 30 cm throat and an adjustable sliding paper ruler stop.
+  must_have:
+  - 0.40 m × 0.05 m × 0.08 m overall (L × W × H) with elongated base rail, long upper arm, magazine channel, and
+    paper stop
+  - Top arm hinged at the rear post, swings open 95° upward for top staple loading
+  - Magazine channel hinged at the rear post, pivots 12° downward toward the front anvil
+  - V-shaped paper stop block slides 0.25 m front-to-back along the base rail beneath the magazine channel without
+    obstruction
+- id: gt_desk_side_table_or_dresser_with_drawers_6
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A traditional wooden secretary desk with a hinged drop-down writing flap over three full-width lower storage
+    drawers.
+  must_have:
+  - 'Overall size: 0.90 m wide x 0.48 m deep x 1.05 m tall'
+  - Upper drop-front writing door hinged along its bottom edge, folding forward and down 90 degrees
+  - 3 full-width lower stacked drawers that each slide forward 0.35 m
+  - Clearance between the lowered drop-front panel and the closed top drawer face, plus gaps between stacked drawers
+- id: gt_door_6
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A heavy-duty steel fire exit door equipped with a horizontal emergency push bar across the middle.
+  must_have:
+  - Overall frame size 1.00 m wide x 0.16 m deep x 2.15 m high
+  - Heavy steel door slab hinged on the right edge swings 100 degrees outward
+  - Horizontal panic push bar mounted on the interior face depresses 0.04 m inward
+  - Panic bar housing is inset 0.05 m from the door edges to clear the frame stops when closing
+- id: gt_window_6
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A wide three-pane horizontal sliding window with a fixed center picture pane and sliding side panels.
+  must_have:
+  - Overall size 2.10m wide x 0.14m deep x 1.20m high
+  - Left side sash slides horizontally right by 0.50m
+  - Right side sash slides horizontally left by 0.50m
+  - Left and right sliding sashes share the inner track and stop 0.05m short of colliding at the center of the fixed
+    pane
+- id: gt_toilet_with_lid_and_seat_6
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: An accessible comfort-height toilet with a rear tank, hinged lid and seat, and two rear-mounted fold-up
+    support armrests.
+  must_have:
+  - 0.64m W x 0.73m D x 0.84m H
+  - Lid and seat hinge upward at the rear up to 95 degrees
+  - Left and right padded armrests hinge upward at the rear up to 90 degrees
+  - Top center flush button slides downward 0.015m
+  - Side armrests clear the tank sides and the raised seat and lid when folded up
+- id: gt_safe_6
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A vertical slim bedside safe mounted upright where the entire front drawer housing slides out forward
+    to hold a handgun.
+  must_have:
+  - 'Overall size: 0.10m W x 0.34m D x 0.26m H'
+  - Front vertical drawer assembly with foam holster slides forward 0.24m
+  - Sliding holster carriage clears the outer steel sleeve with 0.003m side clearance
+- id: gt_laptop_6
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 14-inch studio laptop with an easel screen that opens at the back and pivots forward from mid-lid to
+    cover the keyboard.
+  must_have:
+  - Closed dimensions 0.32m wide, 0.23m deep, and 0.019m high.
+  - Rear support frame hinged at the back edge of the base opening 125 degrees.
+  - Display panel hinged horizontally across the middle of the support frame tilting 180 degrees forward.
+  - Bottom edge of the display panel clears the keyboard deck and rests in front of the trackpad without colliding
+    with the support frame.
+- id: gt_printer_with_paper_trays_6
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A wide-format A3 desktop office printer with a deep pull-out paper drawer, a rear manual feed tray, and
+    a flatbed scanner lid.
+  must_have:
+  - Overall size 0.58m wide x 0.48m deep x 0.38m high
+  - Bottom A3 paper drawer slides forward 0.35m
+  - Rear manual feed tray hinged at bottom, tilts backward 40 degrees
+  - Top scanner lid hinged at rear, opens 60 degrees upward
+  - Top scanner lid hinge is offset forward enough to clear the open rear manual tray
+- id: gt_washing_machine_6
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A heavy-duty stainless steel commercial front-load washer with a right-hinged door, top soap compartment
+    lid, and push-in coin slide.
+  must_have:
+  - 'Overall size: 0.78 m wide x 0.82 m deep x 1.12 m high'
+  - Heavy front door hinged on the right, swings open 160 degrees
+  - Top-mounted soap dispenser lid hinged at the rear, flips up 85 degrees
+  - Coin slide mechanism on the upper front housing pushes inward 0.06 m
+  - Front door and top soap lid swing along non-intersecting arcs with 0.08 m vertical clearance
+- id: gt_flip_phone_6
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A compact swivel flip phone where the upper display blade rotates horizontally over a circular-framed
+    keypad.
+  must_have:
+  - 'Closed overall size: 0.044 m wide x 0.094 m deep x 0.019 m high.'
+  - Upper display cover mounted on a vertical pivot pin near the rear of the keypad base, rotating 180 degrees clockwise
+    in a horizontal plane.
+  - Vertical clearance of 0.002 m between the underside of the rotating blade and the keypad buttons prevents scraping
+    during the 180-degree rotation.
+- id: gt_box_or_chest_with_lid_6
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A tabletop walnut jewelry box with a hinged top lid and two small drawers underneath.
+  must_have:
+  - 0.30m wide x 0.20m deep x 0.16m tall
+  - Top lid hinged at back edge, opens upward 95 degrees
+  - Two side-by-side lower drawers each slide forward 0.15m
+  - 0.004m gap between adjacent drawers and frame to prevent collision
+- id: gt_suitcase_6
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: A fabric soft-sided large suitcase laying flat on its back with a single full-front lid that swings to
+    the side and an expandable top gusset.
+  must_have:
+  - 'Overall closed size laying flat: 0.48m W x 0.75m D x 0.30m H.'
+  - Top fabric lid hinged along the left long edge, opens 180 degrees.
+  - Telescoping pull tube at the top end slides horizontally outward 0.40m.
+  - Upper expansion collar lifts vertically upward 0.05m.
+- id: gt_bottle_with_cap_6
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A kids water bottle with a curved top lid that slides back to reveal a pop-up straw.
+  must_have:
+  - 0.075 m diameter x 0.18 m tall cylindrical bottle with dome collar
+  - curved top cover slides 0.035 m backward along an arched track on the collar
+  - drinking straw sits inside the top recess clear of the sliding dome cover
+- id: gt_usb_drive_with_cap_6
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A natural walnut wood USB flash drive with a hinged wooden flip cap covering the connector.
+  must_have:
+  - 0.060m x 0.020m x 0.010m overall (L x W x H) with rectangular wooden housing
+  - Front wooden cap hinges on the top edge and rotates 135 degrees upward
+  - Beveled inner bottom edge of the wooden cap clears the tip of the USB-A plug when swinging open
+- id: gt_lighter_6
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A ruggedized tactical stormproof lighter with a locking wire clasp on the lid and a thumb push-button
+    igniter.
+  must_have:
+  - 0.048 m wide x 0.022 m deep x 0.072 m high
+  - Top protective cap hinged at the rear, opens 130 degrees
+  - Front wire bail latch hinged on the lower body pivots forward and down 160 degrees
+  - Thumb ignition button inside the rim depresses vertically 0.004 m
+  - Wire bail latch must swing clear of the cap lip before the top cap can open
+- id: gt_stapler_6
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: A swivel-head desktop stapler whose inner staple magazine rotates to staple at any angle for center-stitching
+    pamphlets.
+  must_have:
+  - 0.20 m × 0.05 m × 0.08 m overall (L × W × H) with base frame, upper pressing arm, and rotating magazine assembly
+  - Upper pressing arm hinged at the rear, pivots 18° downward to actuate the magazine
+  - Staple magazine assembly mounted on a central vertical pin, rotates 360° horizontally with clearance inside
+    the throat
+  - Magazine latch cover hinged at the rear of the swivel head, opens 90° upward when aligned forward
+- id: gt_desk_side_table_or_dresser_with_drawers_7
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A classic shaker-style side table with one small top drawer above a single-door storage cupboard.
+  must_have:
+  - 'Overall size: 0.45 m wide x 0.40 m deep x 0.65 m tall'
+  - Single top drawer slides forward 0.28 m
+  - Lower cupboard door hinged on the left side and swings open 110 degrees
+  - Vertical clearance between the bottom of the drawer face and top of the cupboard door to avoid contact
+- id: gt_door_7
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A pair of half-height louvered saloon doors mounted inside an open doorway frame.
+  must_have:
+  - Overall frame size 1.00 m wide x 0.12 m deep x 1.20 m high
+  - Left louvered wing hinged on the left jamb swings 90 degrees both forward and backward
+  - Right louvered wing hinged on the right jamb swings 90 degrees both forward and backward
+  - Inner vertical edges of both wings are spaced 0.01 m apart at the center to prevent collision
+- id: gt_window_7
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A compact top-hung awning window that pushes outward from the bottom for bathroom ventilation.
+  must_have:
+  - Overall size 0.75m wide x 0.10m deep x 0.55m high
+  - Sash hinged along the top rail swings outward 45 degrees from the bottom
+  - Bottom rail latch lever rotates 90 degrees
+  - Top hinge geometry drops the upper sash edge slightly so it does not bind against the head frame
+- id: gt_toilet_with_lid_and_seat_7
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A compact plastic portable camping toilet with a hinged lid and seat, a top bellows pump button, and a
+    lower slide-out waste cassette tank.
+  must_have:
+  - 0.38m W x 0.42m D x 0.44m H
+  - Lid and seat hinge upward at the rear up to 100 degrees
+  - Lower waste holding tank slides rearward 0.38m to detach from the upper bowl section
+  - Top left flush bellows plunger depresses downward 0.03m
+  - Slide-out cassette clears the upper bowl housing and valve seal along its full travel
+- id: gt_safe_7
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A large high-security jewelry safe with double front doors and three wooden pull-out drawers stacked inside.
+  must_have:
+  - 'Overall size: 0.95m W x 0.60m D x 1.30m H'
+  - Left-hinged and right-hinged outer doors open 130 degrees each
+  - Three stacked interior jewelry drawers each slide forward 0.38m
+  - Interior drawers are inset from the side walls to slide past the open doors when opened past 105 degrees
+- id: gt_laptop_7
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A large 17-inch gaming laptop with the screen set forward of a rear cooling deck and a pop-up webcam on
+    the top bezel.
+  must_have:
+  - Closed dimensions 0.40m wide, 0.29m deep, and 0.028m high.
+  - Screen lid hinged 0.03m forward of the rear base edge opening 130 degrees.
+  - Webcam tab at the top center edge of the screen lid sliding upward 0.012m.
+  - Lower bezel of the screen clears the top surface of the rear cooling deck as it opens, and the webcam retracts
+    flush so it does not hit the palm rest when closed.
+- id: gt_printer_with_paper_trays_7
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A heavy-duty workgroup laser printer without a scanner, built with two deep bottom paper drawers, a left-hinged
+    front toner door, and a fold-down multipurpose tray.
+  must_have:
+  - Overall size 0.45m wide x 0.51m deep x 0.48m high
+  - Two bottom paper drawers slide forward 0.36m
+  - Upper front toner door hinged on the left, swings open 95 degrees
+  - Fold-down multipurpose tray mounted on the front toner door, hinges at bottom 70 degrees
+  - Upper front door clears the top edge of the upper paper drawer when swinging open
+- id: gt_washing_machine_7
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A narrow 40 cm wide European top-loading washing machine with a lift-up outer lid and dual-flap inner
+    drum doors.
+  must_have:
+  - 'Overall size: 0.40 m wide x 0.60 m deep x 0.89 m high'
+  - Outer top cover hinged at the rear, swings upward 90 degrees
+  - Front inner drum flap hinged on the front edge of the drum opening, swings outward 95 degrees
+  - Rear inner drum flap hinged on the back edge of the drum opening, swings outward 95 degrees
+  - Inner drum flaps require the outer top cover to be open at least 45 degrees to clear the upper housing
+- id: gt_flip_phone_7
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A heavy-duty black rubberized rugged flip phone with thick corner bumpers and a sealed bottom accessory
+    port door.
+  must_have:
+  - 'Closed overall size: 0.058 m wide x 0.112 m deep x 0.027 m high.'
+  - Reinforced upper screen lid hinged at the rear edge, opening upward 155 degrees.
+  - Rubberized bottom port protector door hinged at its lower edge, swinging downward 90 degrees.
+  - Beveled rear rubber bumpers on the lid and base clear each other at the full 155-degree open angle.
+- id: gt_box_or_chest_with_lid_7
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A large outdoor patio storage chest with a lift-up top lid and double front doors.
+  must_have:
+  - 1.30m wide x 0.75m deep x 0.85m tall
+  - Top lid hinged at rear edge, opens upward 90 degrees
+  - Left and right front doors hinged on outer posts, each opens outward 110 degrees
+  - Top lid front overhang clears the upper edges of both front doors when raised
+- id: gt_suitcase_7
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A rolling cosmetic studio suitcase that opens into a workstation with two hinged front doors and four
+    folding cantilever trays inside.
+  must_have:
+  - 'Overall closed size: 0.40m W x 0.28m D x 0.52m H.'
+  - Left and right front doors hinged on the outer vertical edges, swing open 180 degrees.
+  - Four interior cantilever trays on linkage arms slide outward 0.18m to the left and right.
+  - Telescoping rear pull column slides vertically upward 0.45m.
+  - Front doors must open past 110 degrees to clear the path for the cantilever trays to extend.
+- id: gt_bottle_with_cap_7
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A square glass olive oil bottle fitted with a stainless steel pour spout that has a hinged flap.
+  must_have:
+  - 0.065 m wide x 0.065 m deep x 0.28 m tall square bottle with tall neck and metal pourer
+  - small oval spout cap on the nozzle tip hinged at the rear, opens 95 degrees upward
+  - spout cap swings freely without hitting the curved metal collar below
+- id: gt_usb_drive_with_cap_7
+  tier: hard
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A tactical matte green waterproof USB flash drive with a bottom-hinged cap secured by a top flip latch.
+  must_have:
+  - 0.070m x 0.024m x 0.013m overall (L x W x H) with ruggedized armored shell
+  - Top locking latch hinges on the body and lifts 90 degrees upward to release the cap
+  - Front protective cap hinges on the bottom edge and swings down 150 degrees
+  - Top latch must open at least 45 degrees to clear the cap catch before the cap swings down
+- id: gt_lighter_7
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A sleek rechargeable dual-arc plasma lighter with a flip-top lid, side activation button, and bottom USB
+    port cover.
+  must_have:
+  - 0.036 m wide x 0.012 m deep x 0.075 m high
+  - Top lid hinged on the left side, opens 120 degrees
+  - Side power activation button depresses inward 0.002 m
+  - Bottom USB port dust cover slides horizontally 0.008 m along the base
+  - Top lid clears the protruding ceramic arc electrodes when swinging open and closed
+- id: gt_stapler_7
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A modern automatic electric desktop stapler with a push-button front-ejecting staple cartridge and a sliding
+    paper depth guide.
+  must_have:
+  - 0.19 m × 0.065 m × 0.095 m overall (L × W × H) with enclosed motor housing, throat slot, front magazine tray,
+    and top release button
+  - Front staple magazine tray slides 0.085 m forward out of the nose slot for reloading
+  - Top release button slides 0.006 m vertically downward into the housing
+  - Side paper depth guide slides 0.035 m front-to-back along the throat track clear of the magazine tray path
+- id: gt_desk_side_table_or_dresser_with_drawers_8
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A bedroom vanity desk with a center lift-up mirror top compartment flanked by two small side drawers.
+  must_have:
+  - 'Overall size: 1.10 m wide x 0.50 m deep x 0.78 m tall'
+  - Center desktop panel with underside mirror hinged at the rear edge, lifting upward 95 degrees
+  - Left and right front side drawers that each slide forward 0.35 m
+  - Side clearance between the lifting center lid and fixed desktop wings, with drawers clearing the center well
+- id: gt_door_8
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A modern aluminum-framed sliding glass patio door unit with an exterior sliding mesh screen.
+  must_have:
+  - Overall frame size 1.85 m wide x 0.16 m deep x 2.10 m high with one fixed right glass panel
+  - Inner left glass panel slides horizontally 0.85 m to the right along the interior rail
+  - Outer mesh screen panel slides horizontally 0.85 m to the left along the exterior rail
+  - Parallel sliding tracks are spaced 0.04 m apart in depth so the glass and screen panels pass without contact
+- id: gt_window_8
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A tall window unit featuring two side-hinged casement windows below a top-hinged awning transom.
+  must_have:
+  - Overall size 1.30m wide x 0.14m deep x 1.80m high
+  - Bottom-left sash hinged on left swings outward 85 degrees; bottom-right sash hinged on right swings outward
+    85 degrees
+  - Top awning sash hinged along its upper edge swings outward 40 degrees
+  - Horizontal mullion bar separates the top awning sash from the lower casement sashes so all three open simultaneously
+    without interference
+- id: gt_toilet_with_lid_and_seat_8
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A space-saving corner toilet with a triangular water cistern, a round bowl with hinged seat and lid, and
+    a right-side flush trip lever.
+  must_have:
+  - 0.48m W x 0.78m D x 0.80m H
+  - Lid and seat hinge upward at the rear up to 95 degrees
+  - Right-side flush lever rotates downward 35 degrees
+  - Raised lid and seat clear the angled front face of the triangular cistern and the side lever
+- id: gt_safe_8
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A portable fireproof document chest safe with a heavy hinged top lid for storing letter folders.
+  must_have:
+  - 'Overall size: 0.41m W x 0.36m D x 0.19m H'
+  - Rear-hinged insulated top lid opens upward 95 degrees
+  - Front release latch lever pivots upward 35 degrees
+  - Stepped inner lid seal clears the lower tub rim cleanly when opening and closing
+- id: gt_laptop_8
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 13-inch detachable tablet laptop with a built-in rear kickstand and a fold-down front keyboard cover.
+  must_have:
+  - Closed dimensions 0.29m wide, 0.21m deep, and 0.014m high.
+  - Front keyboard cover hinged at the bottom edge of the tablet opening 180 degrees downward to rest flat.
+  - Full-width rear kickstand flap hinged across the mid-back of the tablet opening 165 degrees rearward.
+  - Front keyboard cover and rear kickstand swing on opposite faces of the tablet body without interfering with
+    each other.
+- id: gt_printer_with_paper_trays_8
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A minimalist cube-shaped home printer where the top cover flips back to feed paper, the front lower panel
+    folds down for output, and a slim cassette slides out the base.
+  must_have:
+  - Overall size 0.38m wide x 0.34m deep x 0.28m high
+  - Base paper cassette slides forward 0.20m
+  - Front output panel hinged at bottom, folds down 90 degrees
+  - Top paper feed cover hinged at rear, flips open 110 degrees
+  - Front output panel sits above the base cassette with clearance so both operate together
+- id: gt_washing_machine_8
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A smart front-load washing machine featuring a small flip-down add-garment hatch inside the main porthole
+    door, a soap drawer, and a lower drain flap.
+  must_have:
+  - 'Overall size: 0.60 m wide x 0.65 m deep x 0.85 m high'
+  - Main porthole door hinged on the left, swings open 130 degrees
+  - Small upper add-garment hatch built into the main door hinged at its bottom edge, tilts forward 75 degrees
+  - Top-left detergent drawer slides forward 0.18 m and bottom-right service flap hinges down 90 degrees
+  - Add-garment hatch swings cleanly within the main door frame with 0.06 m clearance below the extended detergent
+    drawer
+- id: gt_flip_phone_8
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A two-way flip phone that opens either vertically from the rear for calls or horizontally from the left
+    side for texting.
+  must_have:
+  - 'Closed overall size: 0.052 m wide x 0.099 m deep x 0.018 m high.'
+  - L-shaped corner hinge bracket attached to the rear of the base, pivoting upward 160 degrees for vertical opening.
+  - Upper display lid hinged to the left arm of the L-bracket, swinging open leftward 150 degrees for landscape
+    mode.
+  - Corner hinge bracket provides clearance along both the rear and left edges so neither swing mode collides with
+    the keypad base.
+- id: gt_box_or_chest_with_lid_8
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A kitchen countertop wooden bread box with a curved pivoting front lid.
+  must_have:
+  - 0.40m wide x 0.27m deep x 0.22m tall
+  - Curved front lid pivots around left and right side pins, rotates upward 85 degrees
+  - Interior cavity maintains 0.008m radial clearance for the lid to retract inside
+- id: gt_suitcase_8
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A compact hard-shell carry-on suitcase integrated with a fold-down rear kick scooter deck and an extendable
+    steering bar.
+  must_have:
+  - 'Overall folded size: 0.33m W x 0.26m D x 0.55m H.'
+  - Rear scooter foot deck hinged at the bottom rear axle, folds down 90 degrees.
+  - Vertical steering bar slides upward 0.38m from the rear spine.
+  - Front shell door hinged at the bottom front edge, tilts forward 60 degrees.
+  - Folded scooter deck nests into a rear recess so the steering bar slides up without obstruction.
+- id: gt_bottle_with_cap_8
+  tier: hard
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A gym protein shaker bottle with a flip-top spout cap and an integrated hinged loop on the lid.
+  must_have:
+  - 0.095 m diameter x 0.22 m tall tapered shaker bottle with domed lid
+  - spout cap hinged near the center of the lid, pivots 160 degrees backward over the dome
+  - carry loop at the back of the lid hinged horizontally, pivots 120 degrees up and down
+  - spout cap clears the carry loop hinge bosses when flipped open
+- id: gt_usb_drive_with_cap_8
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A high-security PIN-pad USB flash drive housed inside a full-length sliding aluminum protective cover
+    cap.
+  must_have:
+  - 0.080m x 0.020m x 0.010m overall (L x W x H) with numeric keypad on top of the inner body
+  - Outer aluminum sleeve cap slides forward 0.065m along the length axis to expose the keypad and USB plug
+  - Internal sleeve channel clears the raised rubber keypad buttons along the full slide travel
+- id: gt_lighter_8
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A vintage brass cylindrical trench lighter with a sliding perforated windshield sleeve, side flint wheel,
+    and hinged snuffer cap.
+  must_have:
+  - 0.028 m wide x 0.020 m deep x 0.068 m high
+  - Perforated outer wind guard sleeve slides vertically 0.025 m along the cylindrical body
+  - Snuffer cap arm hinged at the top side pivots upward 140 degrees
+  - Side-mounted flint wheel rotates 360 degrees
+  - Sliding wind guard sleeve must slide down to clear the snuffer cap before the cap arm pivots open
+- id: gt_stapler_8
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: An all-steel heavy-duty manual staple gun tacker with a top squeeze lever, bottom-loading pusher bar,
+    and a wire safety lock.
+  must_have:
+  - 0.18 m × 0.032 m × 0.13 m overall (L × W × H) with steel body, top lever, bottom pusher rod, and front wire
+    bail
+  - Top actuation lever hinged at the front nose, pivots 35° downward toward the body grip
+  - Bottom-loading spring pusher rod unlatches at the heel and slides 0.12 m backward out of the base channel
+  - Front wire bail lock pivots 120° upward to hook over the depressed lever without hitting the nose casing
+- id: gt_desk_side_table_or_dresser_with_drawers_9
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A heavy steel and wood double-pedestal executive desk with three box drawers on the left and two file
+    drawers on the right.
+  must_have:
+  - 'Overall size: 1.60 m wide x 0.75 m deep x 0.76 m tall'
+  - 3 stacked box drawers in the left pedestal that each slide forward 0.50 m
+  - 2 deep stacked file drawers in the right pedestal that each slide forward 0.55 m
+  - Vertical clearance gaps between all stacked drawer fronts in both left and right pedestals
+- id: gt_door_9
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A cylindrical glass commercial entrance featuring a four-wing central revolving door assembly.
+  must_have:
+  - Overall cylindrical enclosure size 2.20 m wide x 2.20 m deep x 2.40 m high
+  - Central four-wing glass rotor assembly rotates 360 degrees around the vertical center column
+  - Outer vertical edges of the four wings keep a 0.015 m clearance from the curved drum walls throughout rotation
+- id: gt_window_9
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A small uPVC basement hopper window that tilts inward from the top on bottom hinges.
+  must_have:
+  - Overall size 0.80m wide x 0.10m deep x 0.50m high
+  - Sash hinged along the bottom sill rail tilts inward 35 degrees
+  - Top center keeper latch rotates 90 degrees
+  - Side jamb clearance allows the sash to tilt inward 35 degrees without scraping the frame sides
+- id: gt_toilet_with_lid_and_seat_9
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A vintage Victorian toilet featuring a wall-mounted high cistern with a pivoting flush arm, a vertical
+    flush pipe, and a porcelain bowl with a wooden seat and lid.
+  must_have:
+  - 0.43m W x 0.69m D x 1.85m H
+  - Wooden lid and wooden seat hinge upward at the rear of the bowl up to 95 degrees
+  - High cistern side lever arm pivots downward 25 degrees
+  - Raised wooden lid rests cleanly against the vertical flush pipe without colliding with the seat hinge
+- id: gt_safe_9
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A tall two-door commercial cash safe with separate upper and lower compartments and a pull-out cash tray
+    in the top section.
+  must_have:
+  - 'Overall size: 0.52m W x 0.50m D x 1.05m H'
+  - Upper right-hinged compartment door opens 115 degrees
+  - Lower right-hinged compartment door opens 115 degrees
+  - Interior cash tray inside the upper compartment slides forward 0.32m
+  - Upper cash tray clears the upper door inner bolts when the door is open past 95 degrees
+- id: gt_laptop_9
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A chunky 1990s gray portable computer with a pull-out front trackball drawer and a hinged side battery
+    bay door.
+  must_have:
+  - Closed dimensions 0.31m wide, 0.26m deep, and 0.052m high.
+  - Thick screen lid hinged at the rear edge opening 120 degrees.
+  - Front center trackball drawer sliding forward 0.06m, and a battery bay door on the left side hinged at its bottom
+    edge opening 90 degrees.
+  - Trackball drawer retracts flush into the front casing so the overhanging lip of the closed lid clears it.
+- id: gt_printer_with_paper_trays_9
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A high-capacity departmental laser printer featuring four stacked pull-out paper trays, double front service
+    doors, and a lift-up scanner lid.
+  must_have:
+  - Overall size 0.65m wide x 0.70m deep x 1.20m high
+  - Four lower paper trays each slide forward 0.48m
+  - Double front service doors above the trays hinged on left and right, each opens 100 degrees
+  - Top scanner lid hinged at rear, opens 65 degrees upward
+  - Double service doors clear each other at the center seam and stay above the top paper tray
+- id: gt_washing_machine_9
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A tall two-in-one washing machine combining a full-size front-load washer with a pull-out mini top-load
+    washer drawer in the base.
+  must_have:
+  - 'Overall size: 0.70 m wide x 0.77 m deep x 1.36 m high'
+  - Upper main porthole door hinged on the left, opens 125 degrees
+  - Upper detergent drawer slides forward 0.20 m
+  - Lower mini-washer drawer slides forward 0.48 m and its top access lid hinges upward 85 degrees at the rear of
+    the drawer
+  - Mini-washer access lid can only swing upward without hitting the upper cabinet when the lower drawer is extended
+    at least 0.38 m
+- id: gt_flip_phone_9
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A red senior-friendly flip phone with large high-contrast keypad buttons, an external caller ID window,
+    and a side flashlight slider.
+  must_have:
+  - 'Closed overall size: 0.055 m wide x 0.105 m deep x 0.020 m high.'
+  - Upper lid hinged at the rear edge of the base, opening upward 160 degrees.
+  - Ridged flashlight switch on the right side edge of the base, sliding forward 0.006 m.
+  - Recessed keypad well gives 0.002 m vertical clearance for the raised big buttons when the lid is closed.
+- id: gt_box_or_chest_with_lid_9
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A rugged black molded equipment case with a hinged top lid and two front latches.
+  must_have:
+  - 0.48m wide x 0.38m deep x 0.19m tall
+  - Top lid hinged along the back spine, opens upward 115 degrees
+  - Two front cam latches hinged on the lower body, swing downward 90 degrees
+  - Latches swing clear of the upper lid lip before the lid opens
+- id: gt_suitcase_9
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: A small cube-shaped underseat rolling cabin bag with a top-opening lid flap, a drop-down front organizer
+    panel, and a long telescoping pull bar.
+  must_have:
+  - 'Overall closed size: 0.38m W x 0.22m D x 0.42m H.'
+  - Top lid flap hinged at the rear top edge, swings upward 120 degrees.
+  - Front organizer panel hinged at the bottom front edge, tilts forward 60 degrees.
+  - Telescoping pull bar slides vertically upward 0.55m from the rear housing.
+  - Top lid flap stops at 90 degrees when the pull bar is extended to prevent colliding with the bar.
+- id: gt_bottle_with_cap_9
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A dishwashing liquid bottle with a small flip-up nozzle cap on top.
+  must_have:
+  - 0.085 m wide x 0.055 m deep x 0.24 m tall waisted plastic bottle
+  - top nozzle cap hinged at the back edge of the cap base, opens 110 degrees upward
+  - nozzle cap inner plug clears the central dispensing tip during opening and closing
+- id: gt_usb_drive_with_cap_9
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A sleek cylindrical gunmetal USB flash drive with a slide-off tubular cap and a pivoting rear lanyard
+    ring.
+  must_have:
+  - 0.065m x 0.016m x 0.016m overall (L x W x H) with tubular metal housing
+  - Front tubular cap slides forward 0.020m coaxially along the cylinder body
+  - Rear D-ring bail hinges on side pins and pivots 210 degrees around the tail
+  - Tubular cap bore clears the stepped cylindrical neck and USB-A connector
+- id: gt_lighter_9
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A heavy-duty triple-jet butane cigar lighter with a top dust cover, side squeeze trigger bar, and a fold-out
+    circular cigar punch at the base.
+  must_have:
+  - 0.042 m wide x 0.018 m deep x 0.078 m high
+  - Top burner dust cover hinged at the rear, opens 110 degrees
+  - Side ignition squeeze bar pivots inward 12 degrees into the frame
+  - Circular cigar punch blade at the bottom hinged on the right, folds out 180 degrees
+  - Fold-out cigar punch clears the bottom recess of the casing without colliding with the refill valve
+- id: gt_stapler_9
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A vertical stand-up ergonomic stapler that rests upright on its flat front nose and operates by squeezing
+    the curved rear shell.
+  must_have:
+  - 0.075 m × 0.045 m × 0.14 m overall (L × W × H) standing upright on its flat front nose with stationary front
+    frame and movable rear shell
+  - Curved rear actuation shell hinged at the top-front pivot, swings 20° inward toward the stationary front frame
+  - Internal staple magazine tray slides 0.075 m downward out through the flat bottom nose for front reloading
+  - Rear shell clears the stationary base skirt throughout its 20° squeeze stroke
+- id: gt_desk_side_table_or_dresser_with_drawers_10
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A wide nursery dresser credenza with a center stack of three drawers flanked by left and right single-door
+    cabinets.
+  must_have:
+  - 'Overall size: 1.40 m wide x 0.50 m deep x 0.85 m tall'
+  - 3 central stacked drawers that each slide forward 0.38 m
+  - Left cabinet door hinged on the outer left edge opens 105 degrees; right cabinet door hinged on the outer right
+    edge opens 105 degrees
+  - Clearance gaps between the central drawers and flanking doors so outward-swinging doors do not collide with
+    drawer fronts
+- id: gt_door_10
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A front porch hinged screen door featuring a built-in swinging dog flap at the bottom.
+  must_have:
+  - Overall frame size 0.92 m wide x 0.12 m deep x 2.08 m high
+  - Main screen door hinged on the left edge swings 90 degrees outward
+  - Lower rectangular pet flap hinged at its top edge swings 75 degrees both inward and outward
+  - Latch handle on the right stile rotates 35 degrees downward
+  - Pet flap maintains a 0.006 m perimeter gap inside the lower door cutout to swing freely while the main door
+    moves
+- id: gt_window_10
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: An asymmetric studio window with a large fixed left pane, a right-hand outward casement, and a small sliding
+    vent below.
+  must_have:
+  - Overall size 1.60m wide x 0.13m deep x 1.40m high
+  - Upper-right casement sash hinged on the right jamb swings outward 90 degrees
+  - Lower-right vent panel slides horizontally left by 0.35m
+  - Vertical and horizontal framing mullions isolate the outward-swinging casement from the lower sliding vent track
+- id: gt_toilet_with_lid_and_seat_10
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A freestanding medical commode toilet frame with a hinged toilet lid and seat over a slide-out waste pail
+    underneath.
+  must_have:
+  - 0.55m W x 0.58m D x 0.82m H
+  - Toilet lid and seat hinge upward at the rear cross-bar up to 100 degrees
+  - Under-seat waste bucket slides rearward 0.35m on support rails
+  - Waste bucket slides clear of the bottom of the seat ring and frame legs
+- id: gt_safe_10
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A steel key safe with a front door and an interior swinging panel covered in key hooks.
+  must_have:
+  - 'Overall size: 0.38m W x 0.20m D x 0.55m H'
+  - Right-hinged outer door opens 125 degrees
+  - Left-hinged interior key index panel swings forward 100 degrees
+  - Interior key panel fits within the cabinet depth and swings out only after the outer door opens past 90 degrees
+- id: gt_laptop_10
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A compact 11-inch slider laptop where the screen slides backward over the recessed keyboard and tilts
+    up at an angle.
+  must_have:
+  - Closed dimensions 0.28m wide, 0.19m deep, and 0.021m high.
+  - Screen carriage sliding backward 0.09m along side rails on top of the base.
+  - Screen panel hinged at the rear of the sliding carriage tilting upward 45 degrees.
+  - Screen panel slides past the recessed keyboard keys before tilting up so its bottom edge does not collide with
+    the keycaps.
+- id: gt_printer_with_paper_trays_10
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A mid-size office inkjet printer with a single pull-out bottom paper drawer, a hinged middle scanner unit
+    that lifts for ink access, and a separate top scanner lid.
+  must_have:
+  - Overall size 0.47m wide x 0.42m deep x 0.33m high
+  - Bottom paper drawer slides forward 0.28m
+  - Entire middle scanner housing hinged at rear, lifts 45 degrees upward for ink access
+  - Top scanner glass lid hinged at rear, opens 70 degrees upward relative to the scanner housing
+  - Dual rear hinges allow the top lid and middle scanner housing to pivot without binding
+- id: gt_washing_machine_10
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: An integrated under-counter washing machine with a wooden outer cabinet door, an inner glass porthole
+    door, and a slide-out detergent tray.
+  must_have:
+  - 'Overall size: 0.60 m wide x 0.58 m deep x 0.82 m high'
+  - Outer flat cabinet door hinged on the left, swings open 115 degrees
+  - Inner glass porthole door hinged on the right, swings open 110 degrees
+  - Detergent drawer at top-left behind the outer door slides forward 0.16 m
+  - Inner porthole door and detergent drawer sit recessed 0.03 m behind the front frame so the outer cabinet door
+    closes flush without collision
+- id: gt_flip_phone_10
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A silver and blue camera flip phone featuring a cylindrical rotating camera lens built into the center
+    of the hinge barrel.
+  must_have:
+  - 'Closed overall size: 0.048 m wide x 0.090 m deep x 0.023 m high.'
+  - Upper display lid hinged at the rear split-barrel joint, opening upward 160 degrees.
+  - Central cylindrical camera module inside the rear hinge barrel, rotating 180 degrees around the hinge axis to
+    face front or back.
+  - Radial gap of 0.001 m around the central camera cylinder allows it to rotate 180 degrees without rubbing the
+    outer hinge knuckles.
+- id: gt_box_or_chest_with_lid_10
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A brass-bound wooden campaign chest with a hinged top lid and a fold-down front panel.
+  must_have:
+  - 0.60m wide x 0.38m deep x 0.40m tall
+  - Top lid hinged at the rear edge, opens upward 95 degrees
+  - Front panel hinged along its bottom edge, folds forward and down 90 degrees
+  - Top lid clears the upper edge of the fold-down panel before the front panel rotates
+- id: gt_suitcase_10
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A vertical wardrobe steamer trunk suitcase that splits down the middle to reveal three sliding drawers
+    on the right half and a pull-out hanger rail on the left.
+  must_have:
+  - 'Overall closed size: 0.52m W x 0.50m D x 1.05m H.'
+  - Left trunk half hinged along the central rear spine, swings open 180 degrees.
+  - Three stacked drawers in the right half slide forward 0.22m.
+  - Top garment hanger rail in the left half slides forward 0.20m.
+  - Left trunk half must open past 95 degrees before the drawers and hanger rail can slide out without hitting the
+    frame.
+- id: gt_bottle_with_cap_10
+  tier: hard
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A cylindrical vitamin bottle with a hinged flip lid and a small front sliding lock latch.
+  must_have:
+  - 0.065 m diameter x 0.13 m tall cylindrical bottle with hinged cap collar
+  - front locking tab slides 0.008 m downward on the collar to release the lid
+  - top cap hinged at the rear edge, opens 130 degrees backward
+  - top cap front lip clears the sliding tab when the tab is in the lowered position
+- id: gt_usb_drive_with_cap_10
+  tier: hard
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: An industrial black and yellow USB flash drive with a side thumb slider to extend the plug behind a hinged
+    front dust cap.
+  must_have:
+  - 0.066m x 0.021m x 0.011m overall (L x W x H) with recessed front connector bay
+  - Front dust cap hinges on the top edge and flips upward 120 degrees
+  - Side thumb slider moves forward 0.014m along the left rail to extend the internal USB-A plug
+  - Front dust cap must open past 90 degrees before the USB-A plug slides forward through the front opening
+- id: gt_lighter_10
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A mid-century chrome tabletop lighter with a sculpted base, top thumb plunger lever, and automatic lifting
+    snuffer hood.
+  must_have:
+  - 0.065 m wide x 0.035 m deep x 0.085 m high
+  - Rear thumb plunger lever pivots downward 25 degrees
+  - Center snuffer hood hinged at the middle pivots upward 80 degrees to expose the wick
+  - Center flint wheel coaxially mounted with the hood rotates 360 degrees
+  - Snuffer hood and thumb plunger lever rotate around their shared pivot without binding
+- id: gt_stapler_10
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A spring-powered one-finger desktop stapler with a wide top lever and a rear button that pops out the
+    front staple track.
+  must_have:
+  - 0.18 m × 0.042 m × 0.075 m overall (L × W × H) with base, wide top lever, front-loading staple track, and rear
+    release button
+  - Upper lever hinged at the rear, pivots 18° downward over the main body
+  - Front staple tray slides 0.09 m forward out of the front nose when released
+  - Rear release button slides 0.005 m forward into the tail housing without binding against the upper lever hinge
+- id: gt_desk_side_table_or_dresser_with_drawers_11
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A narrow wooden chairside end table with a rear-hinged flip-top storage compartment, a middle pull-out
+    drink tray, and a bottom drawer.
+  must_have:
+  - Overall size approximately 0.36 m wide, 0.60 m deep, and 0.60 m high.
+  - Rear-hinged top lid opens upward 90 degrees to access the top compartment.
+  - Middle drink tray slides forward 0.22 m and bottom drawer slides forward 0.35 m on front-to-back runners.
+  - Drink tray and bottom drawer fronts have vertical clearance so both slide without rubbing.
+- id: gt_door_11
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: An interior recessed pocket door unit with a half-exposed wall cavity frame and a single sliding paneled
+    wooden door.
+  must_have:
+  - 'Overall unit dimensions: 1.75 m wide, 0.15 m deep, 2.15 m high.'
+  - Single wooden door panel (0.85 m wide) slides horizontally to the left up to 0.80 m into the recessed wall pocket.
+  - Recessed flush edge notch on the leading stile and a Jamb bumper strip inside the frame.
+  - Internal pocket cavity maintains 0.02 m side clearance so the sliding door does not collide with the split wall
+    studs.
+- id: gt_window_11
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A rustic wooden cottage single-hung window with a vertically sliding bottom sash and a pair of exterior
+    side-hinged louvered shutters.
+  must_have:
+  - Overall frame dimensions 1.00 m wide by 1.35 m tall by 0.18 m deep.
+  - Fixed upper glass sash and lower glass sash that slides upward 0.55 m inside the inner channel.
+  - Left exterior louvered shutter hinged on the outer left edge, swinging outward 160 degrees.
+  - Right exterior louvered shutter hinged on the outer right edge, swinging outward 160 degrees.
+  - Exterior shutters mount on the front face clear of the recessed sliding sash track to prevent collision.
+- id: gt_toilet_with_lid_and_seat_11
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A motorhome gravity-flush pedestal toilet with a hinged lid and seat, a lower right-side foot flush pedal,
+    and an internal bowl flapper valve.
+  must_have:
+  - 'Overall size: 0.48 m wide x 0.50 m deep x 0.51 m high.'
+  - Rear-hinged lid and seat each pivot upward 95 degrees independently.
+  - Lower right foot pedal pivots downward 30 degrees on a base hinge and internal drain flapper swings downward
+    75 degrees.
+  - 'Clearance: lid must be raised before the seat can pivot upward, and the bowl throat gives full swing space
+    for the internal flapper.'
+- id: gt_safe_11
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A heavy-duty beige two-drawer fireproof filing safe with stacked insulated vault drawers for legal documents.
+  must_have:
+  - Heavy steel cabinet 0.55 m wide x 0.78 m deep x 0.76 m high with thick fire-insulated walls.
+  - Upper insulated vault drawer slides forward 0.55 m on heavy-duty suspension rails.
+  - Lower insulated vault drawer slides forward 0.55 m independently below the upper drawer.
+  - Vertical gap of 0.015 m between drawer fronts prevents binding during simultaneous operation.
+- id: gt_laptop_11
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 12.5-inch convertible business laptop with a single central hinge that opens the lid and swivels the
+    screen horizontally to fold flat over the keyboard.
+  must_have:
+  - Closed overall size 0.305 m wide x 0.228 m deep x 0.031 m high (0.235 m high open).
+  - Rear central hinge tilts the screen assembly upward 180 degrees from the base.
+  - Vertical pivot inside the central hinge swivels the display 180 degrees clockwise and counterclockwise.
+  - Bottom bezel of the display clears the keyboard deck by 0.006 m during horizontal rotation.
+- id: gt_printer_with_paper_trays_11
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A desktop supertank inkjet printer with a pull-out bottom paper cassette, a slide-out front output tray,
+    and a hinged front-right ink tank cover.
+  must_have:
+  - 'Overall size: 0.40 m wide x 0.36 m deep x 0.21 m high.'
+  - Bottom paper cassette slides forward 0.24 m.
+  - Front output tray slides forward 0.16 m above the cassette.
+  - Front-right ink tank cover is bottom-hinged and folds down 85 degrees.
+  - Bottom paper cassette and front-right ink tank cover are offset laterally so both open without colliding.
+- id: gt_washing_machine_11
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A compact wall-mounted nursery washing machine with a large central round glass door and a small bottom
+    flip-down soap compartment.
+  must_have:
+  - 'Overall size: 0.55 m wide x 0.32 m deep x 0.60 m high.'
+  - Left-hinged central glass door opens 110 degrees and inner drum rotates 360 degrees.
+  - Bottom-hinged lower soap compartment flap tilts forward 45 degrees.
+  - Main glass door swings clear above the lower soap compartment flap when both are open.
+- id: gt_flip_phone_11
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A silver multimedia camcorder-style flip phone whose upper display lid flips open vertically and twists
+    sideways on a central swivel stalk.
+  must_have:
+  - 'Closed size: 0.051m W x 0.024m D x 0.112m H.'
+  - Upper display lid hinged at the top rear edge of the keypad base, opens upward 160 degrees.
+  - Display screen housing swivels 180 degrees horizontally around the central vertical stalk of the upper lid.
+  - Side camera barrel at the top of the keypad base rotates 180 degrees axially.
+  - Clearance between the swiveling screen housing and the top camera barrel so the display twists freely once opened
+    past 90 degrees.
+- id: gt_box_or_chest_with_lid_11
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A heavy-duty insulated cooler chest with a rear-hinged main lid and a small quick-access hatch built into
+    the center of the lid.
+  must_have:
+  - Overall size 0.65 m wide x 0.42 m deep x 0.44 m high.
+  - Main chest body with a rear-hinged top lid that opens upward 95 degrees.
+  - Recessed center hatch mounted on the main lid with a rear hinge that opens upward 110 degrees.
+  - The center hatch sits flush inside the main lid recess so both lids open without colliding.
+- id: gt_suitcase_11
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: A boxy leather pilot catalog suitcase with dual split top lids that swing outward, a fold-down front document
+    flap, and a rear telescoping pull rod.
+  must_have:
+  - 'Overall size closed: 0.46 m wide x 0.25 m deep x 0.40 m high.'
+  - Left and right top lid flaps hinged along the upper side edges, each swinging outward 180 degrees.
+  - Front document pocket flap hinged along its bottom edge, tilting forward 60 degrees.
+  - Rear telescoping pull rod sliding upward 0.55 m.
+  - Top lid flaps clear the rear pull rod when swinging open, and the front flap stops above floor level.
+- id: gt_bottle_with_cap_11
+  tier: hard
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A brown glass swing-top beer bottle with a wire bail mechanism and a hinged ceramic stopper.
+  must_have:
+  - 'Overall size: 0.075 m x 0.075 m x 0.26 m.'
+  - Wire bail frame hinged on the left and right sides of the neck, pivoting forward and downward 110 degrees.
+  - Ceramic stopper with rubber gasket hinged on the top loop of the wire bail, tilting backward 140 degrees.
+  - The stopper and wire bail clear the glass neck rim without collision throughout their swing range.
+- id: gt_usb_drive_with_cap_11
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A red anodized aluminum carabiner USB flash drive with a removable front protective cap and a spring-hinged
+    carabiner gate on the rear loop.
+  must_have:
+  - Overall size 0.085 m long x 0.032 m wide x 0.010 m thick.
+  - Front protective cap slides forward 0.015 m to detach from the USB-A connector.
+  - Rear carabiner gate hinges inward 35 degrees on a bottom pivot pin.
+  - Carabiner gate clears the hook nose when opening and stops against the inner frame.
+- id: gt_lighter_11
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A vintage stainless steel mechanical squeeze lighter with a side actuator lever, linked snuffer hood,
+    vertical sliding wind-guard collar, and a swing-out bottom flint housing.
+  must_have:
+  - 'Overall size: 0.030m W x 0.018m D x 0.062m H.'
+  - Rear side squeeze lever hinged at the bottom, pivots inward 25 degrees into the frame.
+  - Top snuffer hood hinged at the center post, flips open 95 degrees upward while the linked spark wheel rotates
+    360 degrees.
+  - Perforated cylindrical wind-guard collar slides vertically 0.008m along the burner chamber.
+  - Bottom flint carrier arm hinged at the front base, swings downward 90 degrees clear of the rear squeeze lever.
+- id: gt_stapler_11
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: A vintage all-metal desktop stapler with an open-top staple rail and a thumbwheel anvil under the nose
+    that switches between permanent clinching and temporary pinning.
+  must_have:
+  - 'Overall size: 0.17 m long x 0.04 m wide x 0.065 m high.'
+  - Top plunger arm hinged at the rear, pivots down 12 degrees to staple and swings up 95 degrees for reloading.
+  - Spring-loaded staple follower clip slides 0.09 m front-to-back along the exposed staple channel.
+  - Circular anvil wheel under the front base rotates 180 degrees around a vertical pin.
+  - 'Clearance: The staple follower clip fits inside the channel beneath the top plunger arm when closed.'
+- id: gt_desk_side_table_or_dresser_with_drawers_12
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A dark oak gentleman's chest dresser featuring a tall left-side wardrobe door beside a right-side column
+    of four stacked drawers.
+  must_have:
+  - Overall size approximately 1.10 m wide, 0.52 m deep, and 1.35 m high.
+  - Left cabinet door is hinged on the outer left edge and swings open 105 degrees.
+  - Four right-side drawers slide forward 0.38 m along horizontal runners.
+  - Vertical center stile provides clearance so the drawers slide past the closed or open left door without collision.
+- id: gt_door_12
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A commercial aluminum storefront entrance with two center-parting automatic sliding glass doors and fixed
+    outer glass panels.
+  must_have:
+  - 'Overall storefront frame dimensions: 3.60 m wide, 0.18 m deep, 2.40 m high.'
+  - Left sliding glass door panel slides horizontally to the left up to 0.85 m along the overhead header track.
+  - Right sliding glass door panel slides horizontally to the right up to 0.85 m along the overhead header track.
+  - Sliding panels are offset by 0.04 m in depth in front of the fixed sidelights to slide open without collision.
+- id: gt_window_12
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A wide four-panel aluminum sunroom window with two central sashes that slide horizontally in opposite
+    directions past fixed outer panes.
+  must_have:
+  - Overall window assembly 2.40 m wide by 1.20 m tall by 0.12 m deep.
+  - Two fixed outer glass panes located at the far left and far right ends of the frame.
+  - Center-left sash slides horizontally to the left by 0.55 m along the inner track.
+  - Center-right sash slides horizontally to the right by 0.55 m along the inner track.
+  - Offset parallel tracks keep both sliding center sashes clear of the fixed outer panes during travel.
+- id: gt_toilet_with_lid_and_seat_12
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: An off-grid waterless composting toilet featuring a hinged lid and seat, a right-side rotating agitator
+    crank, and a lower pull-out compost drawer.
+  must_have:
+  - 'Overall size: 0.52 m wide x 0.65 m deep x 0.58 m high.'
+  - Rear-hinged lid and seat each open upward 100 degrees.
+  - Right-side agitator crank rotates 360 degrees around its horizontal axle and lower compost drawer slides forward
+    0.35 m.
+  - 'Clearance: side crank arm clears the raised lid and the lower drawer slides out freely without contacting the
+    seat overhang.'
+- id: gt_safe_12
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A high-security fireproof data safe with a thick outer vault door, a sealed inner insulation door, and
+    a slide-out media tray inside.
+  must_have:
+  - Insulated steel housing 0.68 m wide x 0.72 m deep x 0.95 m high.
+  - Outer vault door is right-hinged and swings open 135 degrees.
+  - Recessed inner sealed door is left-hinged and swings open 110 degrees once the outer door is open.
+  - Interior media tray slides forward 0.40 m on side rails.
+  - Outer and inner doors must be opened past 95 degrees for the media tray to slide out without collision.
+- id: gt_laptop_12
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A compact 10.4-inch vintage subnotebook with a split two-piece keyboard that slides outward beyond the
+    sides of the base when the lid is opened.
+  must_have:
+  - Closed overall size 0.246 m wide x 0.201 m deep x 0.036 m high (keyboard expands to 0.292 m wide).
+  - Rear hinge opens the display lid 135 degrees upward from the base.
+  - Left keyboard section slides 0.023 m left and 0.012 m forward on internal guide rails.
+  - Right keyboard section slides 0.023 m right and 0.012 m backward with diagonal center seam clearance so halves
+    do not jam.
+- id: gt_printer_with_paper_trays_12
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A floor-standing wide-format CAD blueprint printer with two wide front-sliding paper drawers, a large
+    top-hinged curved inspection cover, and a fold-out rear sheet feed tray.
+  must_have:
+  - 'Overall size: 1.28 m wide x 0.65 m deep x 1.05 m high.'
+  - Upper and lower wide paper drawers each slide forward 0.45 m.
+  - Top curved inspection cover is rear-hinged and lifts up 65 degrees.
+  - Rear sheet feed tray is bottom-hinged and tilts backward 35 degrees.
+  - Top inspection cover and rear sheet feed tray have 0.04 m hinge-line separation so both can open simultaneously
+    without collision.
+- id: gt_washing_machine_12
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A wide top-loading washing machine featuring a hinged glass outer lid, an internal drop-down pre-wash
+    rubbing sink, and a slide-out detergent drawer at the rear of the tub opening.
+  must_have:
+  - 'Overall size: 0.70 m wide x 0.74 m deep x 1.10 m high.'
+  - Rear-hinged outer glass lid opens upward 85 degrees.
+  - Rear-hinged internal pre-wash sink tray pivots upward 85 degrees underneath the outer lid.
+  - Rear detergent drawer slides forward 0.12 m into the tub opening.
+  - Internal sink tray folds up with the outer lid to clear the sliding detergent drawer.
+- id: gt_flip_phone_12
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A dark grey touchscreen PDA flip phone featuring a smoked transparent plastic flip lid and a removable
+    stylus pen in the top corner.
+  must_have:
+  - 'Closed size: 0.052m W x 0.021m D x 0.096m H.'
+  - Smoked transparent plastic lid hinged at the top edge of the body, opens upward 165 degrees.
+  - Cylindrical stylus pen in the top-right rear slot slides upward 0.075m to remove.
+  - Clearance above the top hinge so the transparent lid opens 165 degrees without obstructing the top-right stylus
+    slot.
+- id: gt_box_or_chest_with_lid_12
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A two-bottle wooden wine presentation box with two independent flat top lids that slide out toward the
+    front.
+  must_have:
+  - Overall size 0.36 m wide x 0.22 m deep x 0.12 m high.
+  - Divided wooden box body with a fixed center partition separating left and right bottle bays.
+  - Left and right flat top lids that each slide forward 0.30 m in parallel side grooves.
+  - Central partition keeps the two sliding lids separated with 0.01 m lateral clearance.
+- id: gt_suitcase_12
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A heavy-duty technician tool suitcase laying flat with a hinged top cover, two internal flip-up tool pallet
+    boards, and two front latches.
+  must_have:
+  - 'Overall size closed: 0.50 m wide x 0.42 m deep x 0.22 m high.'
+  - Top cover shell hinged along the rear edge, rotating upward 110 degrees.
+  - Upper and lower internal tool pallet boards hinged at the rear spine, rotating upward 95 degrees and 85 degrees.
+  - Two front snap latches hinged on the lower rim, flipping downward 90 degrees.
+  - Front latches disengage before the top cover opens past 90 degrees to give the internal tool pallets clearance
+    to flip up.
+- id: gt_bottle_with_cap_12
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A cylindrical plastic nail polish remover bottle with a hinged top cover over a push-down dispenser dish.
+  must_have:
+  - 'Overall size: 0.065 m x 0.065 m x 0.12 m.'
+  - Circular outer lid hinged at the rear of the neck collar, swinging open 120 degrees backward.
+  - Concave top dispenser dish inside the neck collar that slides vertically downward 0.006 m when pressed.
+  - The dispenser dish sits recessed below the collar rim so the hinged lid closes flush without colliding.
+- id: gt_usb_drive_with_cap_12
+  tier: hard
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A matte white T-shaped 3-in-1 flash drive featuring USB-A, USB-C, and Lightning connectors, each covered
+    by a removable clear plastic cap.
+  must_have:
+  - Overall size 0.062 m long x 0.054 m wide x 0.009 m thick.
+  - Front USB-A cap slides forward 0.014 m off the main stem.
+  - Left USB-C cap slides left 0.010 m and right Lightning cap slides right 0.010 m off the side arms.
+  - All three caps slide outward along orthogonal axes without colliding with the central housing.
+- id: gt_lighter_12
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A classic brass and briarwood pipe lighter featuring a pivoting top snuffer arm, an exposed vertical flint
+    wheel, and a removable pipe tamper pick stowed in the base.
+  must_have:
+  - 'Overall size: 0.032m W x 0.014m D x 0.065m H.'
+  - Top snuffer cap arm hinged on the right post, swings 90 degrees sideways to uncover the angled flame nozzle.
+  - Vertical knurled flint wheel on the right post rotates 360 degrees continuously.
+  - Integrated pipe tamper and pick tool slides downward 0.050m out of the bottom storage cavity.
+  - Snuffer cap plug clears the vertical flint wheel by 0.003m throughout its 90-degree swing arc.
+- id: gt_stapler_12
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: An industrial manual carton-closing stapler for sealing cardboard box flaps with a long vertical lever
+    arm and a curved staple-clinching base.
+  must_have:
+  - 'Overall size: 0.36 m long x 0.11 m wide x 0.45 m high.'
+  - Main operating lever hinged near the front nose, pivots forward and down 45 degrees to pierce and clinch carton
+    flaps.
+  - Magazine spring pusher slides 0.22 m along the angled rear staple rail to feed wide-crown staples.
+  - Front penetration depth dial rotates 360 degrees on the nose housing.
+  - 'Clearance: The operating lever clears the angled staple rail throughout its 45-degree downward stroke.'
+- id: gt_desk_side_table_or_dresser_with_drawers_13
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A studio drafting desk with an angle-adjustable tilting work surface and two stacked storage drawers on
+    the right side.
+  must_have:
+  - Overall size approximately 1.25 m wide, 0.70 m deep, and 0.78 m high.
+  - Main tabletop section is hinged along the front edge and tilts upward 45 degrees.
+  - Two stacked right-hand drawers slide forward 0.40 m below the fixed side frame.
+  - Tilting tabletop clears the stationary right drawer housing throughout its full 45-degree motion.
+- id: gt_door_13
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A tall heritage timber doorway featuring a four-panel wooden door and an operable hinged glass transom
+    window above the crossbar.
+  must_have:
+  - 'Overall doorway frame dimensions: 1.00 m wide, 0.16 m deep, 2.65 m high.'
+  - Main lower wooden door is hinged on the left jamb and swings inward up to 105 degrees.
+  - Upper rectangular transom window (0.45 m high) is hinged along its bottom edge and tilts inward up to 40 degrees.
+  - Horizontal timber transom bar separates the upper window and lower door by 0.05 m to prevent swing collision.
+- id: gt_window_13
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A bronze-framed three-lite casement window featuring a wide fixed center picture pane flanked by outward-opening
+    left and right casement vents.
+  must_have:
+  - Overall window frame 2.10 m wide by 1.40 m tall by 0.14 m deep.
+  - Fixed central picture glass pane spanning the middle 1.10 m of the frame.
+  - Left casement sash hinged on the outer left jamb, swinging outward 90 degrees.
+  - Right casement sash hinged on the outer right jamb, swinging outward 90 degrees.
+  - Vertical mullions separate both side casements from the center glass to prevent collision when opening.
+- id: gt_toilet_with_lid_and_seat_13
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A manual marine boat toilet with a compact ceramic bowl, a hinged lid and seat, and a side-mounted angled
+    hand pump plunger with a top valve selector lever.
+  must_have:
+  - 'Overall size: 0.46 m wide x 0.43 m deep x 0.36 m high.'
+  - Rear-hinged lid and seat each pivot upward 95 degrees.
+  - Right-side angled pump plunger slides 0.18 m up and down along the cylinder axis and the top selector lever
+    pivots 60 degrees side to side.
+  - 'Clearance: pump assembly is offset to the right so the plunger and selector lever operate without colliding
+    with the seat or lid.'
+- id: gt_safe_13
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A wide low-profile steel SUV cargo safe with two side-by-side locking slide-out drawers for securing gear
+    in a vehicle trunk.
+  must_have:
+  - Low-profile steel enclosure 1.20 m wide x 0.95 m deep x 0.32 m high.
+  - Left locking cargo drawer slides forward 0.70 m on roller bearings.
+  - Right locking cargo drawer slides forward 0.70 m parallel to the left drawer.
+  - Central steel divider separates the two drawer bays so both drawers operate without side-to-side contact.
+- id: gt_laptop_13
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 17-inch foldable OLED laptop consisting of a single continuous flexible display that folds in half down
+    the center and has a built-in rear kickstand.
+  must_have:
+  - Unfolded overall size 0.378 m wide x 0.289 m high x 0.009 m thick (0.190 m wide x 0.289 m deep x 0.018 m thick
+    folded).
+  - Central articulated spine folds the upper screen half 180 degrees forward onto the lower half.
+  - Rear triangular kickstand hinges outward 65 degrees from the back of the lower half.
+  - Inner bezel edges maintain a 0.003 m bend radius gap at the spine when fully closed.
+- id: gt_printer_with_paper_trays_13
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A compact portable travel printer where the top cover flips back to become the paper feed tray and a slim
+    front flap drops down for paper output.
+  must_have:
+  - 'Overall size: 0.32 m wide x 0.19 m deep x 0.07 m high.'
+  - Top cover is rear-hinged and flips backward 115 degrees to form an angled paper input tray.
+  - Slim front output flap is bottom-hinged and drops down 90 degrees.
+  - Internal cartridge cover under the top lid is rear-hinged and lifts up 55 degrees.
+  - Top cover must be opened at least 90 degrees before the internal cartridge cover can lift without colliding.
+- id: gt_washing_machine_13
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A tall Japanese-style angled-drum washer with a tilted front porthole door, a top-left pull-out detergent
+    drawer, and a top-right flip-up drying filter lid.
+  must_have:
+  - 'Overall size: 0.64 m wide x 0.72 m deep x 1.05 m high.'
+  - Right-hinged tilted front porthole door opens 120 degrees and angled inner drum rotates 360 degrees.
+  - Top-left detergent drawer slides forward 0.18 m.
+  - Rear-hinged top-right drying filter lid opens upward 80 degrees.
+  - Tilted front door swings right without colliding with the extended top-left detergent drawer.
+- id: gt_flip_phone_13
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A tall matte black book-style foldable smartphone that unfolds horizontally along a left spine hinge to
+    expose a wide inner tablet screen.
+  must_have:
+  - 'Folded size: 0.067m W x 0.015m D x 0.155m H; unfolded width: 0.130m.'
+  - Left display half hinged along the left vertical spine, unfolds outward 180 degrees to lie flush with the right
+    half.
+  - Bottom-edge SIM card tray slides outward 0.018m from the right housing half.
+  - Clearance along the articulated left spine hinge so the two halves fold flat at 0 degrees and open to 180 degrees
+    without binding.
+- id: gt_box_or_chest_with_lid_13
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A vintage wooden sewing box with split top lids that hinge outward to the left and right and a single
+    bottom drawer.
+  must_have:
+  - Overall size 0.40 m wide x 0.24 m deep x 0.28 m high.
+  - Left top lid hinged on the outer left edge and right top lid hinged on the outer right edge, each opening outward
+    120 degrees.
+  - Full-width lower drawer below the main compartment that slides forward 0.18 m.
+  - Split top lids meet cleanly at the center seam and clear the lower drawer face below.
+- id: gt_suitcase_13
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: A compact hard-shell kids ride-on suitcase with a rear-hinged top saddle lid and an internal leg-rest
+    extension board that slides out from the main bin.
+  must_have:
+  - 'Overall size closed: 0.46 m long x 0.20 m wide x 0.36 m high.'
+  - Top saddle lid hinged at the rear edge, swinging upward 105 degrees.
+  - Internal leg-rest extension platform sliding upward 0.22 m from inside the main bin.
+  - Front support ledge on the extension platform hinged at its leading edge, unfolding 90 degrees to horizontal.
+  - Top saddle lid must open fully before the internal leg-rest platform slides up and unfolds its front ledge.
+- id: gt_bottle_with_cap_13
+  tier: hard
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A portable dog water bottle with a silicone drinking trough that folds up against the bottle body and
+    a sliding lock switch on the neck.
+  must_have:
+  - 'Overall size: 0.08 m x 0.085 m x 0.23 m.'
+  - Curved leaf-shaped drinking trough hinged at the neck base, folding downward 180 degrees away from the bottle
+    body.
+  - Water release lock switch on the front of the neck that slides vertically 0.008 m.
+  - The folding trough clears the sliding lock switch when pivoting between stowed and open positions.
+- id: gt_usb_drive_with_cap_13
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: An angular black and red gaming USB flash drive with upper and lower clamshell jaw caps that hinge open
+    vertically to expose the plug.
+  must_have:
+  - Overall size 0.068 m long x 0.024 m wide x 0.014 m thick.
+  - Upper jaw cap hinges upward 90 degrees along its rear top edge.
+  - Lower jaw cap hinges downward 90 degrees along its rear bottom edge.
+  - Upper and lower jaw caps swing in opposite directions to clear the central USB-A plug without hitting the chassis.
+- id: gt_lighter_13
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A brushed aluminum pocket cigarette case with a built-in side-sliding butane lighter, top flame shutter,
+    and spring-loaded inner retainer flap.
+  must_have:
+  - 'Overall size: 0.068m W x 0.020m D x 0.095m H.'
+  - Front case lid hinged along the left edge, opens 110 degrees outward.
+  - Internal cigarette retainer bar hinged at the bottom spine, pivots 45 degrees forward.
+  - Right-side ignition thumb actuator slides 0.012m downward while the top flame shutter slides 0.006m horizontally.
+  - Front case lid clears the right-side ignition slider assembly across its full 110-degree opening arc.
+- id: gt_stapler_13
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: A pneumatic upholstery stapler with a bottom-loading slide-open magazine rail and an adjustable top air
+    exhaust cap.
+  must_have:
+  - 'Overall size: 0.22 m long x 0.05 m wide x 0.16 m high.'
+  - Finger trigger hinged at the top front of the grip, pivots rearward 18 degrees.
+  - Bottom magazine cover rail slides rearward 0.13 m along the underside of the nose after pressing a rear latch
+    that pivots 20 degrees.
+  - Top exhaust deflector cap rotates 360 degrees around its vertical axis.
+  - 'Clearance: The sliding magazine rail extends straight back past the bottom of the grip without hitting the
+    trigger guard.'
+- id: gt_desk_side_table_or_dresser_with_drawers_14
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A rustic wooden console desk with four small drawers across the top row and a lower cabinet enclosed by
+    two sliding barn doors.
+  must_have:
+  - Overall size approximately 1.30 m wide, 0.45 m deep, and 0.80 m high.
+  - Four top row drawers each slide forward 0.30 m.
+  - Two lower cabinet doors slide horizontally left and right 0.55 m on parallel bypass tracks.
+  - Parallel door tracks and upper rail provide clearance between the bypassing doors and the top drawers.
+- id: gt_door_14
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A heavy rectangular steel safe room door set in a reinforced frame with a rotatable three-spoke locking
+    wheel on the front.
+  must_have:
+  - 'Overall reinforced frame dimensions: 1.15 m wide, 0.28 m deep, 2.10 m high.'
+  - Thick steel vault door slab is mounted on heavy external right-side hinges and swings outward up to 120 degrees.
+  - Front-mounted three-spoke locking wheel rotates up to 360 degrees around its central horizontal shaft.
+  - Four cylindrical steel locking bolts on the left edge retract horizontally by 0.04 m to clear the frame strike
+    plate before opening.
+- id: gt_window_14
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A colonial mullioned twin window unit containing two side-by-side single-hung lower sashes that slide
+    upward independently.
+  must_have:
+  - Overall double-window frame 1.65 m wide by 1.50 m tall by 0.15 m deep.
+  - Two fixed upper panes separated by a central vertical mullion post.
+  - Left lower sash slides vertically upward by 0.60 m inside the left bay channel.
+  - Right lower sash slides vertically upward by 0.60 m inside the right bay channel.
+  - Central mullion divides the left and right channels so both lower sashes move without interference.
+- id: gt_toilet_with_lid_and_seat_14
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A stainless-steel and white enameled electric incinerating toilet with a hinged lid and seat, a top starter
+    push button, and a lower front slide-out ash pan.
+  must_have:
+  - 'Overall size: 0.39 m wide x 0.61 m deep x 0.60 m high.'
+  - Rear-hinged lid and seat each pivot upward 95 degrees.
+  - Top rear starter button depresses 0.01 m vertically and lower front ash pan slides forward 0.30 m.
+  - 'Clearance: top starter button is positioned behind the hinge axis so the raised lid does not block or press
+    it.'
+- id: gt_safe_14
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A stainless steel pharmacy narcotics safe with a main outer door and two stacked individually locked inner
+    compartment doors.
+  must_have:
+  - Stainless steel cabinet 0.60 m wide x 0.45 m deep x 0.80 m high with fixed interior shelves.
+  - Main outer door is right-hinged and opens 120 degrees.
+  - Upper interior compartment door is left-hinged and opens 105 degrees.
+  - Lower interior compartment door is left-hinged and opens 105 degrees.
+  - Main outer door must open at least 95 degrees so the recessed inner doors swing clear of the outer doorframe.
+- id: gt_laptop_14
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 17-inch multi-monitor workstation laptop with two secondary screens that slide out horizontally from
+    inside the left and right sides of the main display lid.
+  must_have:
+  - Closed overall size 0.420 m wide x 0.285 m deep x 0.038 m high (expands to 1.100 m wide with side screens deployed).
+  - Rear hinge opens the thick main display housing 120 degrees upward from the base.
+  - Left auxiliary screen slides 0.340 m to the left and hinges 30 degrees forward at its inner edge.
+  - Right auxiliary screen slides 0.340 m to the right and hinges 30 degrees forward without colliding with the
+    main lid tracks.
+- id: gt_printer_with_paper_trays_14
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: An asymmetrical floor-standing laser printer featuring two front pull-out paper cassettes, an attached
+    right-side sliding high-capacity paper deck, and a drop-down front toner door.
+  must_have:
+  - 'Overall size: 0.82 m wide x 0.54 m deep x 0.78 m high.'
+  - Two stacked front paper cassettes each slide forward 0.38 m.
+  - Right-side high-capacity paper deck slides outward to the right 0.34 m.
+  - Upper front toner door is bottom-hinged and folds down 90 degrees.
+  - Upper front toner door clears the top edge of the upper paper cassette when folded down.
+- id: gt_washing_machine_14
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A shallow-depth matte black front-load washer with a swing-out corner soap dispenser, a tinted porthole
+    door, and a bottom-right filter access flap.
+  must_have:
+  - 'Overall size: 0.60 m wide x 0.45 m deep x 0.85 m high.'
+  - Left-hinged tinted porthole door opens 135 degrees and inner drum rotates 360 degrees.
+  - Left-hinged corner soap dispenser swings outward 75 degrees.
+  - Bottom-hinged lower right filter flap opens downward 90 degrees.
+  - Corner soap dispenser swings clear above the upper rim of the open porthole door.
+- id: gt_flip_phone_14
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A compact square lime-green flip phone whose upper display deck pivots open around the bottom-right corner
+    to reveal a square QWERTY keypad.
+  must_have:
+  - 'Closed size: 0.067m W x 0.017m D x 0.067m H.'
+  - Square upper display deck pivoted on a vertical pin at the bottom-right corner, rotates 180 degrees clockwise
+    parallel to the lower keypad base.
+  - Parallel gap of 0.001m between the underside of the display deck and the raised QWERTY keys for collision-free
+    rotation.
+- id: gt_box_or_chest_with_lid_14
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: An aluminum diamond-plate truck bed toolbox with dual gull-wing lids that open upward from the center
+    spine.
+  must_have:
+  - Overall size 1.50 m wide x 0.50 m deep x 0.45 m high.
+  - Fixed center spine running front to back across the top of the chest.
+  - Left and right gull-wing lids hinged along the center spine that each open upward 85 degrees.
+  - Center spine separates the two lid hinges so both lids can open simultaneously without interference.
+- id: gt_suitcase_14
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A motorized rideable smart carry-on suitcase with a slide-up front steering bar, fold-out side footrests
+    at the base, and a side-hinged storage door.
+  must_have:
+  - 'Overall size stowed: 0.36 m wide x 0.24 m deep x 0.55 m high.'
+  - Front steering bar column sliding upward 0.28 m along the front spine.
+  - Left and right bottom footrest pegs hinged on the lower side rails, folding outward 90 degrees.
+  - Left side storage compartment door hinged along its bottom edge, tilting outward 45 degrees.
+  - Left side storage door swings outward above the left footrest peg without collision whether the peg is stowed
+    or deployed.
+- id: gt_bottle_with_cap_14
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A teardrop glass pancake syrup bottle with a chrome top and a thumb-lever hinged spout flap.
+  must_have:
+  - 'Overall size: 0.09 m x 0.11 m x 0.15 m.'
+  - Metal spout flap with integrated rear thumb lever hinged behind the pour spout, tilting upward 75 degrees.
+  - The rear thumb lever clears the top of the neck collar at the full 75-degree opening angle.
+- id: gt_usb_drive_with_cap_14
+  tier: hard
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A brown leather-wrapped executive USB flash drive with a wrap-around hinged leather flap and a removable
+    inner plastic connector cap.
+  must_have:
+  - Overall size 0.072 m long x 0.022 m wide x 0.014 m thick.
+  - Outer leather flap hinges upward 180 degrees from the top spine.
+  - Inner plastic cap slides forward 0.013 m off the USB-A plug.
+  - Outer leather flap must open past 90 degrees before the inner cap can slide forward clear of the flap.
+- id: gt_lighter_14
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A pocket-sized butane candle lighter with a multi-stage telescoping metal nozzle wand, a side thumb ignition
+    slider, and a bottom safety lock switch.
+  must_have:
+  - 'Overall size: 0.035m W x 0.016m D x 0.085m H retracted and 0.165m H extended.'
+  - Three-stage cylindrical burner wand slides vertically upward 0.080m from the top of the body.
+  - Side piezo ignition slider travels 0.010m downward along the upper right edge.
+  - Bottom safety lock switch slides 0.005m horizontally to block the ignition slider when engaged.
+- id: gt_stapler_14
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A heavy-duty steel hammer tacker for installing insulation and carpet padding with a spring-loaded striking
+    shoe at the head and a rear-loading magazine.
+  must_have:
+  - 'Overall size: 0.31 m long x 0.035 m wide x 0.085 m high.'
+  - Front striking shoe hinged inside the lower nose, pivots upward 15 degrees into the head housing upon impact.
+  - Rear magazine release tab at the butt end pivots downward 30 degrees to unlock the feeder rod.
+  - Internal staple pusher rod slides 0.24 m rearward out of the body channel for loading.
+  - 'Clearance: The striking shoe recesses cleanly between the side plates of the head without binding on the staple
+    exit slot.'
+- id: gt_desk_side_table_or_dresser_with_drawers_15
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A traditional cherry wood seven-drawer bedroom dresser with three small drawers along the top row above
+    two columns of two wide drawers.
+  must_have:
+  - Overall size approximately 1.55 m wide, 0.50 m deep, and 0.90 m high.
+  - Three upper small drawers slide forward 0.36 m on horizontal slides.
+  - Four lower wide drawers in a two-by-two grid slide forward 0.38 m.
+  - All seven drawer fronts have frame gaps so adjacent and stacked drawers open simultaneously without contact.
+- id: gt_door_15
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: An angled exterior steel cellar bulkhead entrance with two outward-swinging sloped doors mounted on a
+    pitched base frame.
+  must_have:
+  - 'Overall bulkhead enclosure dimensions: 1.40 m wide, 1.65 m deep, 0.95 m high.'
+  - Left sloped steel door leaf is hinged along the left angled side flange and swings upward and outward up to
+    100 degrees.
+  - Right sloped steel door leaf is hinged along the right angled side flange and swings upward and outward up to
+    100 degrees.
+  - Center overlapping weather seal lip requires the right door to open at least 10 degrees before the left door
+    can swing clear.
+- id: gt_window_15
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: An industrial steel-framed factory window with two vertically stacked top-hung awning sashes that swing
+    outward independently.
+  must_have:
+  - Overall steel frame 0.90 m wide by 1.60 m tall by 0.10 m deep.
+  - Upper awning sash hinged along its top horizontal rail, swinging outward 45 degrees.
+  - Lower awning sash hinged along its top horizontal rail below the middle bar, swinging outward 45 degrees.
+  - Horizontal middle transom bar spaces the two sashes 0.06 m apart so the upper sash clears the lower sash.
+- id: gt_toilet_with_lid_and_seat_15
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A floor-mounted commercial porcelain toilet with an exposed chrome top flushometer valve lever, a hinged
+    cover lid, and an open-front hinged seat.
+  must_have:
+  - 'Overall size: 0.38 m wide x 0.70 m deep x 0.72 m high.'
+  - Rear-hinged cover lid and open-front seat each pivot upward 95 degrees.
+  - Left-side chrome flushometer lever pivots 30 degrees downward and upward around its valve joint.
+  - 'Clearance: flushometer lever sits high enough on the vertical supply pipe to clear the top edge of the fully
+    raised lid.'
+- id: gt_safe_15
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A square recessed in-floor safe with a hinged flush steel floor cover plate over a heavy upward-swinging
+    inner vault lid.
+  must_have:
+  - Cubic heavy steel body 0.42 m wide x 0.42 m deep x 0.48 m high with a collared top rim.
+  - Outer flush floor cover plate is rear-hinged and flips up 110 degrees.
+  - Recessed inner vault lid is left-hinged on a spring-assisted pivot and swings up 95 degrees.
+  - Outer floor cover must be raised past 95 degrees before the inner vault lid can swing upward without collision.
+- id: gt_laptop_15
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 12.5-inch convertible ultrabook where the touchscreen tumbles 180 degrees vertically inside a surrounding
+    aluminum display frame.
+  must_have:
+  - Closed overall size 0.317 m wide x 0.215 m deep x 0.020 m high (0.215 m high open).
+  - Rear hinges open the outer display frame 130 degrees upward from the keyboard base.
+  - Horizontal side pins at the midpoints of the outer frame rotate the inner display panel 180 degrees vertically.
+  - Inner panel corners clear the inside edges of the outer frame by 0.002 m throughout the full flip rotation.
+- id: gt_printer_with_paper_trays_15
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A wide low-profile fine-art photo printer with a fold-out top-rear paper feeder, a fold-down front thick-board
+    feed tray, a sliding front output catcher, and a lift-up top maintenance cover.
+  must_have:
+  - 'Overall size: 0.68 m wide x 0.43 m deep x 0.29 m high.'
+  - Top-rear paper feeder flap is bottom-hinged and tilts backward 40 degrees.
+  - Front thick-board feed tray is bottom-hinged and folds down 90 degrees, while the front output catcher below
+    it slides forward 0.22 m.
+  - Top maintenance cover is rear-hinged and lifts up 50 degrees.
+  - Top maintenance cover is positioned forward of the top-rear paper feeder flap so lifting it does not cause a
+    collision.
+- id: gt_washing_machine_15
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A wide stainless steel hospital barrier washing machine with opposing front and rear loading doors for
+    clean and soiled sides.
+  must_have:
+  - 'Overall size: 1.10 m wide x 1.05 m deep x 1.45 m high.'
+  - Left-hinged front soiled-side loading door opens 150 degrees.
+  - Right-hinged rear clean-side unloading door opens 150 degrees.
+  - Horizontal perforated inner drum rotates 360 degrees between both doorways.
+  - Front and rear doors swing outward on opposite faces without obstructing the drum openings.
+- id: gt_flip_phone_15
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A pocket messaging flip phone with a widescreen display panel that swings out horizontally on a rear corner
+    pivot and tilts upward above a recessed thumb keyboard.
+  must_have:
+  - 'Closed size: 0.063m W x 0.022m D x 0.130m H.'
+  - Upper widescreen display lid pivots 180 degrees counter-clockwise around a rear-right vertical pin to sit above
+    the lower keyboard.
+  - Secondary horizontal hinge along the rear edge of the display lid tilts the screen upward 25 degrees once swung
+    open.
+  - Clearance between the sweeping display lid and the recessed thumb keys during the full 180-degree horizontal
+    swing.
+- id: gt_box_or_chest_with_lid_15
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A painted steel petty cash box with a rear-hinged top lid and an interior coin tray that slides front
+    to back.
+  must_have:
+  - Overall size 0.30 m wide x 0.24 m deep x 0.10 m high.
+  - Steel box body with a rear-hinged recessed top lid that opens upward 100 degrees.
+  - Removable-style interior coin tray resting on inner side ledges that slides front to back 0.10 m.
+  - Interior coin tray sits 0.02 m below the rim so the top lid closes fully without hitting the tray.
+- id: gt_suitcase_15
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: A wide bi-fold rolling garment suitcase that folds in half across a central horizontal hinge with an internal
+    hinged suit clamp frame and a retractable pull rod.
+  must_have:
+  - 'Overall size folded closed: 0.56 m wide x 0.52 m deep x 0.24 m high.'
+  - Upper suitcase half hinged along the central horizontal spine, unfolding 180 degrees to lay flat.
+  - Internal metal suit clamp frame hinged at the center crease, rotating upward 120 degrees.
+  - Telescoping pull rod sliding outward 0.45 m from the end of the lower half.
+  - Internal suit clamp frame folds flat into the interior cavity before the upper half closes over the lower half.
+- id: gt_bottle_with_cap_15
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: An oval dual-chamber cosmetic bottle with two separate flip-top caps on the top shoulder.
+  must_have:
+  - 'Overall size: 0.09 m x 0.055 m x 0.19 m.'
+  - Left chamber cap hinged on the outer left edge, swinging open 135 degrees to the left.
+  - Right chamber cap hinged on the outer right edge, swinging open 135 degrees to the right.
+  - The two caps hinge outward in opposite directions so they do not collide with each other or the central divider.
+- id: gt_usb_drive_with_cap_15
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A dark grey aluminum USB flash drive and card reader combo with a slide-off front USB cap and a rear hinged
+    cover over the microSD slot.
+  must_have:
+  - Overall size 0.065 m long x 0.020 m wide x 0.009 m thick.
+  - Front aluminum cap slides forward 0.015 m to uncover the USB-A connector.
+  - Rear microSD slot cover hinges upward 110 degrees on its top edge.
+  - Front cap and rear slot cover operate at opposite ends of the casing without interference.
+- id: gt_lighter_15
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A refillable butane micro-torch lighter with an adjustable-angle burner head, rear trigger button, continuous-flame
+    lock slider, and a folding wire base stand.
+  must_have:
+  - 'Overall size: 0.042m W x 0.028m D x 0.125m H.'
+  - Upper burner head hinged at the neck joint, pivots 90 degrees forward from vertical to horizontal.
+  - Rear thumb ignition button slides 0.008m inward, paired with a side lock tab that slides 0.004m horizontally.
+  - Bottom wire kickstand hinged at the base, swings 90 degrees outward to prop the torch upright.
+  - Pivoting burner head clears the rear ignition button housing across its full 90-degree tilt range.
+- id: gt_stapler_15
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: A dual-head heavy-duty table stapler that drives two parallel staples at once using a shared crossbar
+    lever and adjustable sliding staple heads.
+  must_have:
+  - 'Overall size: 0.32 m long x 0.28 m wide x 0.21 m high.'
+  - Left and right stapler heads slide laterally 0.08 m each along the transverse bar to adjust center-to-center
+    staple spacing.
+  - Wide overhead crossbar lever hinged at the rear frame, pivots downward 30 degrees to actuate both heads simultaneously.
+  - Two front-loading staple trays slide forward 0.11 m out of the two stapler heads.
+  - 'Clearance: Both sliding stapler heads remain aligned beneath the wide crossbar lever across their full lateral
+    travel range.'
+- id: gt_desk_side_table_or_dresser_with_drawers_16
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A student study desk with two under-desk drawers and an upper desktop hutch featuring two outward-swinging
+    cabinet doors.
+  must_have:
+  - Overall size approximately 1.15 m wide, 0.58 m deep, and 1.35 m high.
+  - Two side-by-side under-desk drawers slide forward 0.38 m.
+  - Left and right upper hutch doors are hinged on their outer edges and swing open 95 degrees.
+  - Hutch doors are elevated above the desktop surface so they swing clear of the worktop and lower drawers.
+- id: gt_door_16
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A heavy-gauge steel detention cell door with a small hinged food pass-through hatch at waist height and
+    a sliding observation shutter.
+  must_have:
+  - 'Overall steel frame dimensions: 1.05 m wide, 0.16 m deep, 2.15 m high.'
+  - Main steel door is hinged on the right jamb and swings outward up to 110 degrees.
+  - Waist-height rectangular pass-through flap (0.35 m wide by 0.15 m high) is bottom-hinged and folds outward down
+    to 90 degrees.
+  - Eye-level metal privacy shutter slides horizontally to the right by 0.18 m in surface tracks without obstructing
+    the lower hatch.
+- id: gt_window_16
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A tall historic wooden triple-hung window with three vertically sliding glazed sashes arranged on parallel
+    stepped tracks.
+  must_have:
+  - Overall tall window frame 1.05 m wide by 2.40 m tall by 0.22 m deep.
+  - Top sash slides vertically downward by 1.40 m in the outermost track.
+  - Middle sash slides vertically upward or downward by 0.70 m in the center track.
+  - Bottom sash slides vertically upward by 1.40 m in the innermost track.
+  - Three parallel channels with 0.05 m depth separation prevent the three sashes from colliding as they pass.
+- id: gt_toilet_with_lid_and_seat_16
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A Japanese space-saving two-piece toilet featuring a handwashing faucet basin built into a lift-off tank
+    lid, a right-side rotary flush lever, and a hinged seat and bowl lid.
+  must_have:
+  - 'Overall size: 0.40 m wide x 0.72 m deep x 0.85 m high.'
+  - Rear-hinged bowl lid and seat each pivot upward 95 degrees.
+  - Right-side tank flush lever rotates 45 degrees forward and the top basin tank lid lifts vertically 0.15 m.
+  - 'Clearance: bowl lid must be closed before lifting the top basin tank lid, and the raised bowl lid stops below
+    the upper faucet spout.'
+- id: gt_safe_16
+  tier: medium
+  category: generic_furniture
+  product: safe
+  prompt: A brushed steel four-compartment bank safe deposit locker unit arranged in a two-by-two grid with individual
+    hinged doors.
+  must_have:
+  - Modular steel locker block 0.64 m wide x 0.60 m deep x 0.44 m high divided into four equal compartments.
+  - Top-left and bottom-left locker doors are left-hinged and swing open 110 degrees.
+  - Top-right and bottom-right locker doors are right-hinged and swing open 110 degrees.
+  - Opposite-side hinges allow all four doors to open simultaneously without colliding at the center divider.
+- id: gt_laptop_16
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 17-inch high-performance gaming laptop with a keyboard and palmrest deck that slides forward over the
+    front edge to expose top cooling vents.
+  must_have:
+  - Closed overall size 0.428 m wide x 0.298 m deep x 0.042 m high (0.338 m deep with keyboard slid forward).
+  - Rear hinges open the display lid 130 degrees upward from the chassis.
+  - Keyboard and palmrest assembly slides 0.040 m forward along side tracks.
+  - Front palmrest section hinges 15 degrees downward as it clears the front chassis edge without obstructing the
+    screen lid.
+- id: gt_printer_with_paper_trays_16
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A tall office copier printer equipped with two bottom pull-out paper drawers, a left-side sliding finisher
+    output tray, a right-hinged front service door, and a top document feeder lid.
+  must_have:
+  - 'Overall size: 0.76 m wide x 0.62 m deep x 1.12 m high.'
+  - Two bottom paper drawers each slide forward 0.42 m.
+  - Left-side finisher output tray slides outward to the left 0.18 m, and the rear-hinged top document feeder lid
+    lifts up 60 degrees.
+  - Front service door is right-hinged and swings open 100 degrees.
+  - Front service door bottom edge sits 0.02 m above the upper paper drawer face to prevent collision.
+- id: gt_washing_machine_16
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A vintage cylindrical basin washing machine on legs with a side-hinged round metal lid and a top-mounted
+    twin-roller wringer assembly that swings around the side post.
+  must_have:
+  - 'Overall size: 0.62 m wide x 0.62 m deep x 1.15 m high.'
+  - Left-hinged round metal tub lid opens upward 95 degrees.
+  - Top wringer assembly pivots horizontally 180 degrees around the left support post.
+  - Twin wringer rollers and internal center agitator rotate 360 degrees.
+  - Round tub lid opens fully beneath the elevated wringer assembly without hitting the rollers.
+- id: gt_flip_phone_16
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A heavy black satellite flip phone with a bottom-hinged keypad cover and a thick fold-out telescoping
+    antenna on the upper left side.
+  must_have:
+  - 'Closed size: 0.060m W x 0.038m D x 0.145m H.'
+  - Lower protective keypad flap hinged at the bottom front edge, folds downward 170 degrees.
+  - Thick cylindrical satellite antenna hinged on the upper left side swings upward 135 degrees and telescopes outward
+    0.085m.
+  - Side clearance on the left housing so the antenna pivots past the body without colliding with the keypad flap.
+- id: gt_box_or_chest_with_lid_16
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A leather-wrapped watch collector chest with a glass-panel hinged top lid and a lower valet drawer that
+    slides out from the right side.
+  must_have:
+  - Overall size 0.34 m wide x 0.22 m deep x 0.16 m high.
+  - Upper watch compartment covered by a rear-hinged framed glass lid that opens upward 95 degrees.
+  - Lower valet drawer built into the base that slides outward to the right 0.24 m.
+  - Upper lid rim clears the side-sliding drawer opening along the right wall.
+- id: gt_suitcase_16
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: An aluminum-trimmed flight road suitcase with an L-shaped hinged top cover, an internal sliding laptop
+    shelf above the gear well, and two front latches.
+  must_have:
+  - 'Overall size closed: 0.62 m wide x 0.45 m deep x 0.23 m high.'
+  - L-shaped top-and-front cover hinged along the rear edge, swinging backward 120 degrees.
+  - Internal elevated laptop shelf sliding forward and backward 0.25 m on side rail tracks.
+  - Two front recessed butterfly latch paddles hinged on the front rim, flipping outward 90 degrees.
+  - L-shaped cover must unlatch and swing past 90 degrees so the internal laptop shelf can slide along its full
+    track without collision.
+- id: gt_bottle_with_cap_16
+  tier: hard
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A plastic hydration bottle with a hinged top spout lid and a vertical row of seven small hinged pill compartment
+    doors built into the side.
+  must_have:
+  - 'Overall size: 0.08 m x 0.08 m x 0.24 m.'
+  - Top spout cover hinged at the rear of the cap, flipping open 140 degrees backward.
+  - Seven rectangular pill compartment doors aligned vertically along the side, each hinged on its left edge and
+    opening 110 degrees.
+  - Adjacent pill doors have 0.002 m vertical spacing so each door swings open without scraping neighboring doors.
+- id: gt_usb_drive_with_cap_16
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A low-profile glossy white nano USB flash drive for car dashboards with a removable front cap and a rear
+    folding finger pull-tab.
+  must_have:
+  - Overall size 0.028 m long x 0.016 m wide x 0.008 m thick.
+  - Front protective cap slides forward 0.012 m off the USB-A connector.
+  - Rear finger pull-tab hinges outward 90 degrees from a bottom pivot inside the rear recess.
+  - Pull-tab folds flush into the rear cavity when closed and clears the side rims when hinging out.
+- id: gt_lighter_16
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A flat metallic USB rechargeable cigarette lighter with a thumb-sliding front face that exposes a glowing
+    tungsten heating coil and a hinged bottom cap covering the USB plug.
+  must_have:
+  - 'Overall size: 0.028m W x 0.010m D x 0.078m H.'
+  - Front shell plate slides 0.016m downward to uncover the recessed tungsten coil window.
+  - Bottom protective cap hinged on the left side, swings 180 degrees open to expose the USB-A charging plug.
+  - Sliding front plate stops 0.004m above the bottom cap hinge so both parts operate without colliding.
+- id: gt_stapler_16
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: An ultra-slim folding travel stapler that collapses flat for storage in a pen case and unfolds by swinging
+    out its upper press arm.
+  must_have:
+  - 'Overall size unfolded: 0.11 m long x 0.02 m wide x 0.05 m high.'
+  - Upper press arm hinged at the rear, unfolds upward 25 degrees from the flat locked state and presses down 12
+    degrees to staple.
+  - Internal folding linkage prop hinged at the middle, flips up 85 degrees to hold the upper arm in its active
+    stapling posture.
+  - Top cover of the lower staple channel hinges open upward 110 degrees at the rear pivot for inserting mini staple
+    strips.
+  - 'Clearance: The folding linkage prop tucks flat inside the upper press arm recess when the stapler is collapsed.'
+- id: gt_desk_side_table_or_dresser_with_drawers_17
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A Scandinavian birch bedside table with an upper compartment closed by a horizontal sliding door panel
+    above a single bottom drawer.
+  must_have:
+  - Overall size approximately 0.50 m wide, 0.40 m deep, and 0.58 m high.
+  - Upper compartment panel door slides horizontally 0.22 m from left to right in recessed grooves.
+  - Single lower drawer slides forward 0.30 m on under-mount runners.
+  - Horizontal divider shelf separates the upper sliding panel from the lower drawer front to prevent rubbing.
+- id: gt_door_17
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A traditional wooden Shoji doorway frame fitted with two overlapping translucent lattice doors that slide
+    on dual floor grooves.
+  must_have:
+  - 'Overall timber frame dimensions: 1.85 m wide, 0.12 m deep, 2.05 m high.'
+  - Front left lattice door panel slides horizontally to the right up to 0.88 m in the front track.
+  - Rear right lattice door panel slides horizontally to the left up to 0.88 m in the rear track.
+  - Parallel front and rear tracks are spaced 0.015 m apart in depth so both panels slide past each other without
+    rubbing.
+- id: gt_window_17
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A beige vinyl horizontal sliding bedroom window with a left-sliding glass sash and a separate sliding
+    insect screen on the exterior track.
+  must_have:
+  - Overall window frame 1.20 m wide by 1.00 m tall by 0.14 m deep.
+  - Fixed left glass pane and right glazed sash that slides horizontally to the left by 0.52 m.
+  - Half-width mesh insect screen on the outer rail that slides horizontally by 0.52 m between left and right sides.
+  - Separate interior glass track and exterior screen track provide 0.03 m clearance so both panels slide past each
+    other.
+- id: gt_toilet_with_lid_and_seat_17
+  tier: medium
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A back-to-wall ceramic toilet with a hinged lid and seat mounted against a slim wooden cistern cabinet
+    that has front dual-flush push buttons and a hinged top maintenance lid.
+  must_have:
+  - 'Overall size: 0.55 m wide x 0.78 m deep x 0.84 m high.'
+  - Rear-hinged toilet lid and seat pivot upward 95 degrees and the cabinet top maintenance lid pivots upward 90
+    degrees on a rear hinge.
+  - Two front cabinet flush buttons depress 0.015 m horizontally inward.
+  - 'Clearance: raised toilet lid rests against the lower cabinet face below the top maintenance lid so both lids
+    can open without colliding.'
+- id: gt_safe_17
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A gloss-black luxury watch safe featuring a heavy front door, an upper pull-out timepiece cushion tray,
+    and a lower locking compartment door.
+  must_have:
+  - Armored steel body 0.52 m wide x 0.50 m deep x 0.75 m high with a lined interior.
+  - Main front door is right-hinged and swings open 130 degrees.
+  - Upper watch cushion tray slides forward 0.32 m.
+  - Lower interior lockbox door is bottom-hinged and folds down 90 degrees.
+  - Main door must open past 100 degrees so the upper tray and lower fold-down door clear the thick door inner panel.
+- id: gt_laptop_17
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 15-inch slim business laptop featuring a pop-up webcam disguised as a key in the top keyboard row and
+    a spring-loaded drop-jaw Ethernet port on the side.
+  must_have:
+  - Closed overall size 0.358 m wide x 0.245 m deep x 0.017 m high (0.240 m high open).
+  - Rear hinge opens the thin screen lid 135 degrees upward from the base.
+  - Center key in the top function row pops up 0.008 m vertically at a 10-degree backward tilt to expose the camera
+    lens.
+  - Left-side RJ45 port lower jaw hinges downward 35 degrees, and the pop-up camera key must retract flush before
+    the lid closes.
+- id: gt_printer_with_paper_trays_17
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A boxy desktop colour LED printer with a single pull-out bottom paper cassette, a fold-down front multipurpose
+    feed tray, and a top cover that hinges up to expose the toner bay.
+  must_have:
+  - 'Overall size: 0.41 m wide x 0.45 m deep x 0.30 m high.'
+  - Bottom paper cassette slides forward 0.32 m.
+  - Front multipurpose feed tray is bottom-hinged and folds down 75 degrees.
+  - Top toner bay cover is rear-hinged and lifts up 70 degrees.
+  - Front multipurpose feed tray is mounted high enough on the front face that folding it down leaves full clearance
+    for the bottom paper cassette to slide out.
+- id: gt_washing_machine_17
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A built-in drawer-style washing machine where the entire wash tub slides out horizontally like a deep
+    kitchen drawer and has an inner sliding safety lid.
+  must_have:
+  - 'Overall size: 0.60 m wide x 0.60 m deep x 0.82 m high.'
+  - Main wash tub drawer slides forward 0.50 m on side rails.
+  - Internal safety cover slides rearward 0.35 m inside the top of the drawer.
+  - Vertical inner wash basket rotates 360 degrees inside the sliding tub.
+  - Internal safety cover slides open and closed entirely within the drawer housing without jamming against the
+    outer cabinet frame.
+- id: gt_flip_phone_17
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A dual-screen folding smartphone made of two separate glass display panels joined on the right edge by
+    a fold-flat hinge and a rear kickstand.
+  must_have:
+  - 'Folded size: 0.072m W x 0.016m D x 0.151m H; unfolded width: 0.144m.'
+  - Secondary rear glass display panel hinged along the right vertical edge, swings outward 180 degrees from the
+    back to sit flush beside the front panel.
+  - Slim metal kickstand hinged at the rear of the primary housing swings outward 60 degrees.
+  - Clearance at the dual-knuckle right hinge and stowed kickstand so the secondary panel folds 180 degrees around
+    the back without interference.
+- id: gt_box_or_chest_with_lid_17
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A molded plastic utility and tackle chest with a rear-hinged main lid, a small clear storage lid recessed
+    into the top cover, and a front flip latch.
+  must_have:
+  - Overall size 0.42 m wide x 0.25 m deep x 0.22 m high.
+  - Main top lid hinged at the rear edge that opens upward 105 degrees.
+  - Clear secondary compartment lid recessed into the top surface of the main lid with a rear hinge opening 100
+    degrees.
+  - Front flip latch hinged on the lower chest body that rotates downward 135 degrees to clear the main lid lip
+    before opening.
+- id: gt_suitcase_17
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: An upright front-loading polycarbonate suitcase with a single side-hinged front door concealing three
+    stacked sliding packing drawers and a telescoping pull bar.
+  must_have:
+  - 'Overall size closed: 0.40 m wide x 0.27 m deep x 0.62 m high.'
+  - Full-height front door hinged on the left vertical edge, swinging open 135 degrees.
+  - Three stacked internal packing drawers sliding forward 0.20 m on horizontal side rails.
+  - Top telescoping pull bar sliding upward 0.42 m from the rear spine.
+  - Front door must open past 95 degrees to clear the path for the three internal drawers to slide forward.
+- id: gt_bottle_with_cap_17
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A slim insulated commuter flask with a front sliding safety latch and a spring-hinged top dome lid.
+  must_have:
+  - 'Overall size: 0.068 m x 0.072 m x 0.22 m.'
+  - Front safety lock tab that slides horizontally to the right 0.007 m to release the catch.
+  - Top dome lid hinged at the rear, swinging open 160 degrees backward.
+  - The front catch lip of the dome lid clears the sliding lock housing when swinging open and closed.
+- id: gt_usb_drive_with_cap_17
+  tier: hard
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A rectangular crystal glass wedding USB flash drive with a side-hinged rose-gold metal cap secured by
+    a small folding side clasp.
+  must_have:
+  - Overall size 0.060 m long x 0.019 m wide x 0.011 m thick.
+  - Right-side retention clasp hinges outward 120 degrees on a vertical pin.
+  - Rose-gold metal cap hinges 180 degrees to the left on a left-side vertical hinge.
+  - Side clasp must swing open first so the metal cap can hinge left clear of the 0.012 m USB-A plug.
+- id: gt_lighter_17
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A heavy cylindrical tabletop cigar lounge butane burner lighter with a hinged flip-over nozzle cover,
+    a large side rotary gas valve wheel, and a front push-button igniter.
+  must_have:
+  - 'Overall size: 0.075m W x 0.075m D x 0.115m H.'
+  - Top protective burner lid hinged at the rear rim, flips open 120 degrees backward.
+  - Knurled side gas regulator wheel rotates 270 degrees around its horizontal axis.
+  - Front piezo igniter plunger slides 0.008m inward into the cylindrical base.
+  - Top burner lid clears the side gas regulator wheel when flipped fully open.
+- id: gt_stapler_17
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A handheld slide-clip paper fastener dispenser that pushes reusable metal spring clips onto document stacks
+    using a top thumb slider.
+  must_have:
+  - 'Overall size: 0.12 m long x 0.028 m wide x 0.025 m high.'
+  - Top grooved thumb slider slides forward 0.045 m along the top slot and springs back to advance one clip through
+    the front jaws.
+  - Internal spring follower slides 0.065 m inside the body channel to push the stack of clips forward.
+  - Rear loading gate hinged at the bottom edge, swings down 90 degrees to insert a strip of metal clips.
+  - 'Clearance: The top thumb slider travels along its slot without colliding with the rear loading gate when closed.'
+- id: gt_desk_side_table_or_dresser_with_drawers_18
+  tier: hard
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: An L-shaped corner office desk with a three-drawer pedestal under the left wing and a single-door storage
+    cabinet under the right wing.
+  must_have:
+  - Overall size approximately 1.50 m wide, 1.40 m deep, and 0.75 m high.
+  - Three stacked drawers under the left wing slide forward 0.40 m.
+  - Right wing cabinet door is hinged on the outer right edge and opens 100 degrees.
+  - Perpendicular desk wings leave central open clearance so the left drawers and right door open without intersecting.
+- id: gt_door_18
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: A wide contemporary architectural timber entrance door that rotates on an offset vertical pivot axis inside
+    a minimalist metal frame.
+  must_have:
+  - 'Overall frame dimensions: 1.55 m wide, 0.20 m deep, 2.45 m high.'
+  - Wide timber door slab rotates up to 95 degrees around a vertical pivot axis inset 0.30 m from the left jamb.
+  - As the main right portion swings inward, the shorter 0.30 m left tail section swings outward through the frame
+    opening.
+  - Beveled vertical door edges provide 0.008 m clearance against the frame jambs during offset pivot rotation.
+- id: gt_window_18
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A European-style composite clinic window combining a large inward-opening left-hinged casement on the
+    left with a fixed upper pane and inward-tilting bottom hopper on the right.
+  must_have:
+  - Overall composite frame 1.50 m wide by 1.35 m tall by 0.14 m deep.
+  - Left full-height casement sash hinged on the outer left jamb, swinging inward 90 degrees.
+  - Right-side upper fixed pane above a lower hopper sash hinged at its bottom rail, tilting inward 35 degrees.
+  - Vertical dividing mullion of 0.08 m width separates the left casement and right hopper so they open inward without
+    colliding.
+- id: gt_toilet_with_lid_and_seat_18
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A rectangular wooden dry-toilet cabinet for a tiny house with a hinged outer bench lid, a hinged inner
+    toilet seat, and a front cabinet door enclosing a slide-out waste bucket.
+  must_have:
+  - 'Overall size: 0.50 m wide x 0.56 m deep x 0.48 m high.'
+  - Rear-hinged outer bench lid and inner toilet seat each pivot upward 95 degrees.
+  - Left-hinged front cabinet door swings open 110 degrees forward.
+  - Internal waste bucket slides forward 0.35 m along the cabinet floor.
+  - 'Clearance: front cabinet door must open at least 90 degrees before the waste bucket can slide out.'
+- id: gt_safe_18
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A recessed between-studs wall safe concealed behind a hinged gray utility box cover with an inner steel
+    vault door and a bottom slide-out tray.
+  must_have:
+  - Slim recessed wall housing 0.40 m wide x 0.15 m deep x 0.55 m high with a front mounting flange.
+  - Outer disguise utility cover is left-hinged and swings open 120 degrees.
+  - Inner steel safe door is right-hinged and swings open 105 degrees.
+  - Bottom interior shallow valuables tray slides forward 0.10 m.
+  - Both outer cover and inner door must be open past 95 degrees for the interior tray to slide out cleanly.
+- id: gt_laptop_18
+  tier: hard
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 10-inch portable business laptop with a miniature mouse that slides out from a right-side bay on a flat
+    pivoting tether bar.
+  must_have:
+  - Closed overall size 0.282 m wide x 0.185 m deep x 0.026 m high (0.195 m high open).
+  - Rear hinge opens the screen lid 140 degrees upward from the base.
+  - Tether bar slides 0.085 m out of the right-side chassis slot, carrying the attached mini mouse.
+  - End of the tether bar pivots the mouse 45 degrees forward and 45 degrees backward in the horizontal plane with
+    clearance from the right side of the laptop.
+- id: gt_printer_with_paper_trays_18
+  tier: medium
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A compact clinic prescription laser printer with two colour-coded front pull-out form cassettes, a slide-out
+    front output extension, and a tilt-down front drum access cover.
+  must_have:
+  - 'Overall size: 0.39 m wide x 0.38 m deep x 0.33 m high.'
+  - Upper and lower form cassettes each slide forward 0.27 m.
+  - Front output extension slides forward 0.14 m from the recessed centre exit bay.
+  - Front drum access cover is bottom-hinged and tilts down 80 degrees.
+  - Front drum access cover clears the upper form cassette below it and the recessed output extension above it when
+    tilted open.
+- id: gt_washing_machine_18
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A small vertical shoe washing machine with a domed transparent top lid, a central rotating bristle brush
+    shaft, and a front rotary timer dial.
+  must_have:
+  - 'Overall size: 0.38 m wide x 0.40 m deep x 0.68 m high.'
+  - Rear-hinged domed transparent top lid opens upward 90 degrees.
+  - Central vertical bristle brush shaft and tub basket rotate 360 degrees.
+  - Front rotary timer dial rotates 300 degrees.
+  - Domed lid swings fully clear of the top opening to allow clearance around the central brush shaft.
+- id: gt_flip_phone_18
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A yellow and black industrial walkie-talkie flip phone with a ribbed clamshell lid, a large left-side
+    push-to-talk paddle, and a pull-out top stub antenna.
+  must_have:
+  - 'Closed size: 0.053m W x 0.028m D x 0.099m H.'
+  - Upper clamshell lid hinged at the top of the keypad body, opens upward 160 degrees.
+  - Textured push-to-talk paddle on the left side depresses inward 0.003m into the grip frame.
+  - Top-right stub antenna pulls straight upward 0.045m.
+  - Clearance between the top-right antenna barrel and the upper clamshell hinge so the lid opens 160 degrees without
+    hitting the antenna.
+- id: gt_box_or_chest_with_lid_18
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A painted wooden nursery toy chest with a rear-hinged top lid and two side-by-side pull-out drawers along
+    the bottom.
+  must_have:
+  - Overall size 0.85 m wide x 0.45 m deep x 0.55 m high.
+  - Upper storage trunk with a rear-hinged flat top lid that opens upward 90 degrees.
+  - Left and right bottom drawers below the trunk floor that each slide forward 0.34 m.
+  - Side-by-side bottom drawers are separated by a center rail so they slide independently without rubbing.
+- id: gt_suitcase_18
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: A classic framed leather Gladstone suitcase sitting horizontally with a split top frame that hinges open
+    into two wide jaws and an internal hinged divider board.
+  must_have:
+  - 'Overall size closed: 0.54 m wide x 0.28 m deep x 0.34 m high.'
+  - Front and rear upper frame halves hinged at the mid-height side pivot pins, each swinging outward 75 degrees.
+  - Internal rigid divider board hinged along the bottom center spine, pivoting 60 degrees between the two halves.
+  - Two top metal frame clasps hinged on the rear rim, flipping upward 90 degrees.
+  - Top clasps release before the upper frame halves swing apart to give the internal divider board room to pivot.
+- id: gt_bottle_with_cap_18
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A tall rectangular plastic baby powder bottle with a slotted top cap that has a horizontal sliding closure
+    tab.
+  must_have:
+  - 'Overall size: 0.075 m x 0.05 m x 0.18 m.'
+  - Flat closure tab on the top cap that slides horizontally forward and backward 0.015 m in recessed guide tracks
+    to uncover the sifter holes.
+  - The sliding tab stays constrained inside the top cap channel without colliding with the outer rim.
+- id: gt_usb_drive_with_cap_18
+  tier: medium
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A brushed brass executive pocket USB flash drive with a long slide-off cap featuring a hinged pocket clip.
+  must_have:
+  - Overall size 0.078 m long x 0.015 m wide x 0.012 m thick.
+  - Brass cap slides forward 0.025 m to detach from the stepped body and USB-A plug.
+  - Pocket clip mounted on the cap hinges outward 15 degrees at its top pivot.
+  - Pocket clip travels with the cap and clears the lower body shell as the cap slides off.
+- id: gt_lighter_18
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A slim cylindrical anodized aluminum pocket lighter with a horizontally swiveling top cap, a recessed
+    thumb ignition button, and a fold-out bottom flame adjustment key.
+  must_have:
+  - 'Overall size: 0.024m W x 0.024m D x 0.076m H.'
+  - Upper protective cap pivots horizontally 90 degrees around an off-center vertical pin to uncover the nozzle.
+  - Top piezo ignition button depresses 0.005m downward when uncovered.
+  - Bottom semicircular flame adjuster key hinged at the base, folds out 90 degrees downward and rotates 360 degrees.
+  - Top ignition button sits 0.002m below the swivel plane so the cap rotates open without catching.
+- id: gt_stapler_18
+  tier: hard
+  category: generic_small
+  product: stapler
+  prompt: A specialized cable staple gun with a notched front wire guide, a bottom-sliding staple loader, and a
+    two-position driving force switch.
+  must_have:
+  - 'Overall size: 0.19 m long x 0.038 m wide x 0.145 m high.'
+  - Top compression lever hinged near the front nose, swings down 28 degrees toward the body when squeezed.
+  - High-low driving power toggle lever at the top front pivots 35 degrees between low and high tension settings.
+  - Bottom staple pusher bar slides rearward 0.14 m out of the base channel, and the front wire guide plate slides
+    vertically 0.008 m.
+  - 'Clearance: The top compression lever clears the high-low power toggle lever at the bottom of its 28-degree
+    stroke.'
+- id: gt_desk_side_table_or_dresser_with_drawers_19
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A colonial-style wooden linen press dresser with double upper cabinet doors above two full-width lower
+    drawers.
+  must_have:
+  - Overall size approximately 0.95 m wide, 0.48 m deep, and 1.15 m high.
+  - Upper left and right cabinet doors are hinged on the outer sides and swing open 110 degrees.
+  - Two full-width lower drawers slide forward 0.36 m.
+  - Center meeting stile and horizontal mid-rail provide clearance so the double doors and lower drawers operate
+    without collision.
+- id: gt_door_19
+  tier: medium
+  category: generic_furniture
+  product: door
+  prompt: An industrial sheet-metal service doorway featuring a vertically sliding counterweighted door panel guided
+    by tall side tracks above the opening.
+  must_have:
+  - 'Overall assembly dimensions including upper guide rails: 1.45 m wide, 0.22 m deep, 3.85 m high.'
+  - Insulated steel door panel (1.25 m wide by 1.90 m high) slides vertically upward up to 1.80 m along the side
+    channel tracks.
+  - Bottom rubber bumper seal is integrated along the lower edge of the sliding panel.
+  - Side U-channel guide tracks maintain 0.01 m clearance around the panel edges for unobstructed vertical travel.
+- id: gt_window_19
+  tier: medium
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A commercial anodized aluminum drive-thru service window with a right-to-left horizontal sliding counter
+    sash beneath a fixed upper transom pane.
+  must_have:
+  - Overall service window frame 1.30 m wide by 1.15 m tall by 0.12 m deep.
+  - Fixed upper transom glass spanning the top 0.35 m of the frame above a fixed lower-left glass pane.
+  - Lower-right service sash slides horizontally to the left by 0.58 m behind the fixed lower-left pane.
+  - Recessed inner sliding track and horizontal transom bar keep the moving service sash clear of all fixed panes.
+- id: gt_toilet_with_lid_and_seat_19
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A miniature plastic toddler potty training toilet with a hinged lid and seat over a lift-out inner pot,
+    plus a rear tank featuring a hinged wipes storage lid and a side clicker lever.
+  must_have:
+  - 'Overall size: 0.28 m wide x 0.38 m deep x 0.35 m high.'
+  - Rear-hinged bowl lid and seat ring each pivot upward 95 degrees and the inner pot lifts vertically 0.15 m out
+    of the base.
+  - Rear-hinged tank storage lid pivots upward 90 degrees and the left-side lever tilts downward 35 degrees.
+  - 'Clearance: both the bowl lid and seat ring must be raised before the inner pot can be lifted out, and the raised
+    bowl lid clears the tank storage lid.'
+- id: gt_safe_19
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A heavy cylindrical manganese steel cannonball safe with a thick circular crane-hinged front door and
+    two side-by-side interior wooden drawers.
+  must_have:
+  - Domed cylindrical cast-steel body 0.65 m wide x 0.68 m deep x 0.85 m high on low cast feet.
+  - Circular thick vault door is right-hinged on an external crane hinge and swings open 120 degrees.
+  - Left and right interior wooden drawers sit below an open shelf and each slide forward 0.30 m.
+  - Circular vault door must open past 95 degrees for the stepped door plug to clear both interior drawers.
+- id: gt_laptop_19
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: A 12-inch lightweight magnesium-alloy business laptop with a circular optical drive cover that flips open
+    upward directly from the right palmrest.
+  must_have:
+  - Closed overall size 0.283 m wide x 0.207 m deep x 0.027 m high (0.215 m high open).
+  - Rear hinges open the display lid 150 degrees upward from the base.
+  - Right palmrest optical drive lid hinges upward 75 degrees along its inner left edge.
+  - Display lid must open at least 90 degrees so the palmrest optical drive cover can swing up without hitting the
+    bottom screen bezel.
+- id: gt_printer_with_paper_trays_19
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A sleek desktop all-in-one printer featuring a bottom pull-out paper cassette, a front control panel that
+    tilts upward to let the lower output tray slide out, and a lift-up flatbed scanner lid.
+  must_have:
+  - 'Overall size: 0.44 m wide x 0.37 m deep x 0.19 m high.'
+  - Bottom paper cassette slides forward 0.25 m.
+  - Front control panel is top-hinged and tilts upward 75 degrees, and the output tray behind it slides forward
+    0.17 m.
+  - Top flatbed scanner lid is rear-hinged and lifts up 60 degrees.
+  - Front control panel must tilt upward at least 45 degrees before the output tray can slide forward without collision.
+- id: gt_washing_machine_19
+  tier: medium
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: A boxy retro top-loading washer with a left-hinged flat metal top lid, a center agitator post, and a flip-up
+    rear control panel cover.
+  must_have:
+  - 'Overall size: 0.65 m wide x 0.68 m deep x 1.02 m high.'
+  - Left-hinged flat metal top lid opens sideways 95 degrees.
+  - Rear-hinged control panel cover flips upward 70 degrees.
+  - Central vertical agitator post rotates 180 degrees back and forth.
+  - Side-hinged top lid opens clear in front of the raised rear control panel cover.
+- id: gt_flip_phone_19
+  tier: medium
+  category: generic_appliance
+  product: flip phone
+  prompt: A slim slate-blue late-1990s cellular phone with a short flip-down microphone flap over the number keys
+    and a slide-off rear battery pack.
+  must_have:
+  - 'Closed size: 0.050m W x 0.015m D x 0.097m H.'
+  - Short lower microphone flap hinged at the bottom front edge, flips downward 165 degrees to uncover the keypad.
+  - Flat rear battery pack slides downward along back rails by 0.042m to detach from the phone frame.
+  - Clearance at the bottom hinge so the rear battery pack slides off whether the front microphone flap is open
+    or closed.
+- id: gt_box_or_chest_with_lid_19
+  tier: medium
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A brushed stainless steel countertop ice chest with two overlapping flat top covers that slide front to
+    back.
+  must_have:
+  - Overall size 0.55 m wide x 0.45 m deep x 0.32 m high.
+  - Insulated rectangular steel bin with dual stepped top guide tracks along the left and right rims.
+  - Front top cover slides backward 0.20 m on the lower track and rear top cover slides forward 0.20 m on the upper
+    track.
+  - Vertical track offset of 0.015 m allows the front cover to slide completely beneath the rear cover without collision.
+- id: gt_suitcase_19
+  tier: medium
+  category: generic_small
+  product: suitcase
+  prompt: An upright ventilated pet carrier rolling suitcase with a transparent right-hinged front door, an inset
+    fold-down feeding hatch, and a telescoping pull rod.
+  must_have:
+  - 'Overall size closed: 0.43 m wide x 0.30 m deep x 0.50 m high.'
+  - Transparent front main door hinged on the right vertical edge, swinging open 120 degrees.
+  - Inset lower feeding hatch hinged along its bottom edge inside the front door, folding forward 90 degrees.
+  - Rear telescoping pull rod sliding upward 0.48 m.
+  - Inset feeding hatch folds down clear of the lower rim and swings cleanly with the main front door without hitting
+    the front wheels.
+- id: gt_bottle_with_cap_19
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: An upside-down plastic ketchup squeeze bottle that stands on a wide flat base cap with a hinged dispensing
+    lid at the bottom.
+  must_have:
+  - 'Overall size: 0.095 m x 0.06 m x 0.20 m.'
+  - Bottom dispensing lid hinged at the rear edge of the base cap, swinging open 130 degrees.
+  - The lid and hinge sit flush within the base cap footprint when closed so the bottle stands upright without interference.
+- id: gt_usb_drive_with_cap_19
+  tier: hard
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A flat credit-card-shaped white plastic USB flash drive with a swing-out connector arm tucked into the
+    corner and a removable slim cap on the plug tip.
+  must_have:
+  - Overall size 0.085 m long x 0.054 m wide x 0.004 m thick.
+  - Corner connector arm hinges outward 180 degrees around a vertical pivot pin in the card frame.
+  - Slim protective cap slides outward 0.010 m off the tip of the USB-A tongue.
+  - Corner arm must swing out at least 45 degrees from the card cutout before the slim cap can slide off.
+- id: gt_lighter_19
+  tier: medium
+  category: generic_small
+  product: lighter
+  prompt: A stainless steel permanent match survival lighter consisting of a fuel canister with an external flint
+    strip, a removable threaded metal matchstick striker rod, and a hinged top bail loop.
+  must_have:
+  - 'Overall size: 0.026m W x 0.016m D x 0.064m H.'
+  - Central metal matchstick plunger rotates 360 degrees to unscrew and slides 0.055m vertically upward out of the
+    canister.
+  - Top U-shaped wire bail hinged on the upper shoulders, pivots 180 degrees from front to back.
+  - Top wire bail clears the central matchstick knurled cap by 0.003m when swung to either side.
+- id: gt_stapler_19
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: An eco-friendly stapleless paper clincher that binds up to ten sheets by punching and tucking a paper
+    tab, featuring a palm-press lever and a flip-open bottom chad door.
+  must_have:
+  - 'Overall size: 0.095 m long x 0.05 m wide x 0.085 m high.'
+  - Top palm-press lever hinged at the rear, pivots downward 22 degrees to drive the internal cutting and folding
+    mechanism.
+  - Internal steel clinching jaw at the front throat translates downward 0.006 m in sync with the top lever.
+  - Bottom inspection and cleaning flap hinged at the rear base, swings open downward 75 degrees.
+  - 'Clearance: The internal clinching jaw retracts fully above the paper insertion slot so sheets slide in unobstructed.'
+- id: gt_desk_side_table_or_dresser_with_drawers_20
+  tier: medium
+  category: generic_furniture
+  product: desk, side table or dresser with drawers
+  prompt: A compact wooden craft desk with a hinged left-side drop leaf extension and a right-hand pedestal of three
+    stacked drawers.
+  must_have:
+  - Overall size approximately 1.30 m wide when extended, 0.50 m deep, and 0.76 m high.
+  - Left side tabletop leaf is hinged along the left frame edge and folds downward 90 degrees.
+  - Three stacked drawers in the right pedestal slide forward 0.36 m.
+  - Left drop leaf folds flush against the outer left leg clear of the right-side drawer fronts.
+- id: gt_door_20
+  tier: hard
+  category: generic_furniture
+  product: door
+  prompt: A solid oak Craftsman front entry door featuring a small hinged iron-barred speakeasy viewing hatch at
+    eye level and a brass mail slot flap.
+  must_have:
+  - 'Overall entry frame dimensions: 1.05 m wide, 0.16 m deep, 2.15 m high.'
+  - Main oak door is hinged on the left side of the frame and swings inward up to 95 degrees.
+  - Eye-level rectangular wooden speakeasy hatch (0.20 m wide by 0.25 m high) is hinged on its left edge and swings
+    inward up to 110 degrees behind fixed iron bars.
+  - Lower horizontal brass mail flap (0.25 m wide) is top-hinged and lifts outward up to 65 degrees clear of the
+    door panel.
+- id: gt_window_20
+  tier: hard
+  category: generic_furniture
+  product: window (sliding sash or casement)
+  prompt: A contemporary floor-to-ceiling window unit with a tall fixed upper picture pane and two side-by-side
+    outward-opening casement vents along the bottom.
+  must_have:
+  - Overall window unit 1.80 m wide by 2.10 m tall by 0.16 m deep.
+  - Large fixed upper picture pane occupying the top 1.45 m of the frame.
+  - Bottom-left casement vent hinged on its outer left edge, swinging outward 80 degrees.
+  - Bottom-right casement vent hinged on its outer right edge, swinging outward 80 degrees.
+  - Central lower mullion and horizontal transom rail maintain clearance between the outward-swinging bottom vents
+    and upper glass.
+- id: gt_toilet_with_lid_and_seat_20
+  tier: hard
+  category: generic_furniture
+  product: toilet with lid and seat
+  prompt: A compact swivel-bowl motorhome cassette toilet with a rotating upper bowl assembly, a hinged lid and
+    seat, a lower sliding waste blade shutter, and a rear plinth flush button.
+  must_have:
+  - 'Overall size: 0.37 m wide x 0.54 m deep x 0.50 m high.'
+  - Upper bowl assembly rotates 90 degrees left and right around a vertical base pivot.
+  - Rear-hinged lid and seat each pivot upward 95 degrees along with the swiveling bowl.
+  - Lower front valve slider moves 0.08 m horizontally to open the internal waste shutter and the rear plinth flush
+    button depresses 0.01 m downward.
+  - 'Clearance: curved rear plinth profile allows the bowl to swivel through its full 180-degree range whether the
+    lid and seat are open or closed.'
+- id: gt_safe_20
+  tier: hard
+  category: generic_furniture
+  product: safe
+  prompt: A space-saving pentagonal corner safe with an angled front vault door and two stacked pull-out drawers
+    beneath an upper storage shelf.
+  must_have:
+  - Five-sided corner steel cabinet 0.70 m wide x 0.70 m deep x 1.10 m high with angled rear walls.
+  - Front vault door is right-hinged and swings open 115 degrees.
+  - Upper and lower interior drawers in the bottom section each slide forward 0.35 m.
+  - Front door must be opened at least 95 degrees so the interior drawers clear the inside of the door when extended.
+- id: gt_laptop_20
+  tier: medium
+  category: generic_appliance
+  product: laptop computer
+  prompt: An 11.6-inch rugged classroom laptop with a cylindrical webcam barrel mounted in the top screen bezel
+    that rotates from front-facing to rear-facing and a hinged side port cover.
+  must_have:
+  - Closed overall size 0.301 m wide x 0.212 m deep x 0.025 m high (0.218 m high open).
+  - Rear hinge opens the screen lid 145 degrees upward from the base.
+  - Top-bezel camera cylinder rotates 180 degrees around its horizontal axis between front and rear views.
+  - Left-side port cover hinges downward 90 degrees, and the camera cylinder sits flush within the top bezel cutout
+    for clearance when closing the lid.
+- id: gt_printer_with_paper_trays_20
+  tier: hard
+  category: generic_appliance
+  product: printer with paper trays
+  prompt: A floor-standing acoustic cabinet impact printer with a front-hinged lower paper storage door, a pull-out
+    bottom fanfold paper tray, a rear catch tray, and a top-hinged viewing hood.
+  must_have:
+  - 'Overall size: 0.66 m wide x 0.58 m deep x 0.96 m high.'
+  - Lower front cabinet door is left-hinged and swings open 110 degrees.
+  - Internal bottom fanfold paper tray slides forward 0.38 m, and the rear paper catch tray slides backward 0.20
+    m.
+  - Top acoustic viewing hood is rear-hinged and lifts up 65 degrees.
+  - Lower front cabinet door must open at least 95 degrees for the internal fanfold paper tray to slide forward
+    with clearance.
+- id: gt_washing_machine_20
+  tier: hard
+  category: generic_appliance
+  product: washing machine (front-load or top-load)
+  prompt: An extra-large industrial laundromat front-load washer with two separate top-mounted flip-up chemical
+    hopper lids, a heavy glass door, and a lower pull-out lint trap drawer.
+  must_have:
+  - 'Overall size: 0.95 m wide x 1.00 m deep x 1.40 m high.'
+  - Left-hinged heavy glass front door opens 140 degrees and inner drum rotates 360 degrees.
+  - Left and right rear-hinged top chemical hopper lids each open upward 85 degrees.
+  - Bottom pull-out lint trap drawer slides forward 0.25 m.
+  - Front glass door swings open above the lower lint trap drawer without collision when both are open.
+- id: gt_flip_phone_20
+  tier: hard
+  category: generic_appliance
+  product: flip phone
+  prompt: A dark red leather-backed tri-fold smartphone that unfolds in a Z-pattern across two vertical hinges into
+    a three-panel widescreen tablet.
+  must_have:
+  - 'Folded size: 0.073m W x 0.013m D x 0.156m H; fully unfolded width: 0.219m.'
+  - Left display panel hinged along the left inner spine, unfolds outward 180 degrees from the center panel.
+  - Right display panel hinged along the right outer spine, unfolds outward 180 degrees from behind the center panel.
+  - Clearance across both opposing vertical hinges so the three panels stack flat when folded and align coplanar
+    at 180 degrees when open.
+- id: gt_box_or_chest_with_lid_20
+  tier: hard
+  category: generic_small
+  product: box or chest with a lid
+  prompt: A mahogany silverware chest with a rear-hinged top lid, double front doors below, and two pull-out flatware
+    trays inside the lower cabinet.
+  must_have:
+  - Overall size 0.46 m wide x 0.32 m deep x 0.36 m high.
+  - Rear-hinged top lid that opens upward 95 degrees over the upper felt-lined bay.
+  - Left and right lower front doors hinged on the outer vertical edges that each open outward 115 degrees.
+  - Two interior flatware trays stacked behind the front doors that slide forward 0.24 m once both doors are open
+    past 95 degrees.
+- id: gt_suitcase_20
+  tier: hard
+  category: generic_small
+  product: suitcase
+  prompt: An upright hard-shell wine transport suitcase that opens 180 degrees down the middle with two slide-out
+    bottle cradle trays on the right and a hinged retention bar on the left.
+  must_have:
+  - 'Overall size closed: 0.45 m wide x 0.38 m deep x 0.68 m high.'
+  - Left shell half hinged along the center vertical spine, swinging open 180 degrees.
+  - Two slotted bottle cradle trays inside the right shell sliding forward 0.26 m on horizontal rails.
+  - Padded retention bar inside the left shell hinged on its outer left edge, swinging open 110 degrees.
+  - Left shell must swing open past 90 degrees before the bottle cradle trays slide out so they do not collide with
+    the left shell.
+- id: gt_bottle_with_cap_20
+  tier: medium
+  category: generic_small
+  product: bottle with a sliding or hinged cap
+  prompt: A clear cylindrical facial toner bottle topped with a rocker-style disc-top dispensing cap.
+  must_have:
+  - 'Overall size: 0.05 m x 0.05 m x 0.16 m.'
+  - Circular inner rocker disc hinged on a central horizontal pivot axis inside the cap collar, tilting 18 degrees
+    to raise the front spout.
+  - The rocker disc has radial clearance inside the cylindrical cap wall so it tilts without binding.
+- id: gt_usb_drive_with_cap_20
+  tier: hard
+  category: generic_small
+  product: USB flash drive with a cap
+  prompt: A rugged blue aluminum USB flash drive with a captive front cap mounted on a double-jointed side swing
+    arm that folds against the body.
+  must_have:
+  - Overall size 0.064 m long x 0.023 m wide x 0.011 m thick.
+  - Side swing arm hinges 90 degrees outward from a vertical pivot on the right side of the body.
+  - Front cap hinges 90 degrees at the distal end of the swing arm to unseat from the plug.
+  - Dual-hinge linkage lets the cap clear the 0.012 m long USB-A plug before folding alongside the right wall.
+- id: gt_lighter_20
+  tier: hard
+  category: generic_small
+  product: lighter
+  prompt: A compact clamshell parabolic solar camping lighter that unfolds into a reflective dish with a central
+    spring-loaded tinder prong arm that flips up to the focal point.
+  must_have:
+  - 'Overall size: 0.065m W x 0.095m D x 0.022m H closed and 0.125m W open.'
+  - Left and right parabolic mirror halves hinged along the central spine, each opens 90 degrees outward to form
+    a 180-degree dish.
+  - Central dual-prong tinder holder arm hinged at the lower spine, pivots 90 degrees upward to the focal point.
+  - Central prong arm folds flat into the spine recess with 0.003m clearance before the mirror halves close.
+- id: gt_stapler_20
+  tier: medium
+  category: generic_small
+  product: stapler
+  prompt: A sterile medical surgical skin stapler with an angled pistol grip, an underside squeeze lever, and a
+    top sliding staple count indicator.
+  must_have:
+  - 'Overall size: 0.155 m long x 0.032 m wide x 0.115 m high.'
+  - Underside actuator lever hinged at the front of the grip, pivots upward 32 degrees into the grip recess when
+    squeezed.
+  - Front forming driver slides forward 0.004 m inside the nose tip to bend the stainless-steel skin staple around
+    the anvil.
+  - Orange staple-follower indicator slides forward 0.055 m along the transparent top viewing window as staples
+    are depleted.
+  - 'Clearance: The underside actuator lever nests inside the grip slot at full 32-degree compression without pinching
+    the housing edges.'

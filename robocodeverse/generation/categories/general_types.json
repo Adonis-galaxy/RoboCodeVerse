@@ -1,0 +1,23 @@
+{
+  "generic_furniture": {
+    "desk_side_table_or_dresser_with_drawers": "desk, side table or dresser with drawers",
+    "door": "door",
+    "window": "window (sliding sash or casement)",
+    "toilet_with_lid_and_seat": "toilet with lid and seat",
+    "safe": "safe"
+  },
+  "generic_appliance": {
+    "laptop": "laptop computer",
+    "printer_with_paper_trays": "printer with paper trays",
+    "washing_machine": "washing machine (front-load or top-load)",
+    "flip_phone": "flip phone"
+  },
+  "generic_small": {
+    "box_or_chest_with_lid": "box or chest with a lid",
+    "suitcase": "suitcase",
+    "bottle_with_cap": "bottle with a sliding or hinged cap",
+    "usb_drive_with_cap": "USB flash drive with a cap",
+    "lighter": "lighter",
+    "stapler": "stapler"
+  }
+}

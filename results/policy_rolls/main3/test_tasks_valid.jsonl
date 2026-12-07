@@ -1,0 +1,400 @@
+{"pkg": "kitchen_test/rc_coffee_machines__94771086/adjacent", "joint": "Lid001_joint", "group": "coffee_machines", "model": "CoffeeMachine036", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__82011604/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine037", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__15385251/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine045", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__15385251/adjacent", "joint": "Lid001_joint", "group": "coffee_machines", "model": "CoffeeMachine045", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__58631770/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine046", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__58631770/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine046", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__73986689/adjacent", "joint": "Lid002_joint", "group": "coffee_machines", "model": "CoffeeMachine049", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__73986689/adjacent", "joint": "Lid003_joint", "group": "coffee_machines", "model": "CoffeeMachine049", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__32174759/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine051", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__32174759/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine051", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__5936689/adjacent", "joint": "Lid002_joint", "group": "coffee_machines", "model": "CoffeeMachine059", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__87888306/adjacent", "joint": "Lid001_joint", "group": "coffee_machines", "model": "CoffeeMachine064", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__87888306/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine064", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__87888306/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine064", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__90568650/adjacent", "joint": "Lid002_joint", "group": "coffee_machines", "model": "CoffeeMachine065", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__55033935/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine075", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__17358774/adjacent", "joint": "Lid001_joint", "group": "coffee_machines", "model": "CoffeeMachine081", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__9865445/adjacent", "joint": "Lid003_joint", "group": "coffee_machines", "model": "CoffeeMachine082", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__9865445/adjacent", "joint": "Lid001_joint", "group": "coffee_machines", "model": "CoffeeMachine082", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__72647073/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine086", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__72647073/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine086", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__41323505/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine087", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__54930907/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine089", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__54930907/adjacent", "joint": "Lid002_joint", "group": "coffee_machines", "model": "CoffeeMachine089", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__70284805/adjacent", "joint": "Lid002_joint", "group": "coffee_machines", "model": "CoffeeMachine090", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__3939/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine091", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__3939/adjacent", "joint": "Lid002_joint", "group": "coffee_machines", "model": "CoffeeMachine091", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__3939/adjacent", "joint": "Lid003_joint", "group": "coffee_machines", "model": "CoffeeMachine091", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__60059602/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine093", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__60059602/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine093", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__9849808/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine094", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__9849808/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine094", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__37589319/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine097", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__37589319/adjacent", "joint": "Lid002_joint", "group": "coffee_machines", "model": "CoffeeMachine097", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__80440014/adjacent", "joint": "Lid001_joint", "group": "coffee_machines", "model": "CoffeeMachine099", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__27450957/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine100", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__27450957/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine100", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__35528916/adjacent", "joint": "Lever001_joint", "group": "coffee_machines", "model": "CoffeeMachine103", "kind": "door"}
+{"pkg": "kitchen_test/rc_coffee_machines__35528916/adjacent", "joint": "Lever002_joint", "group": "coffee_machines", "model": "CoffeeMachine103", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__52222028/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher031", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__52222028/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher031", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__52222028/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher031", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__93868544/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher036", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__93868544/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher036", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__93868544/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher036", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__96309248/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher042", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__96309248/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher042", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__96309248/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher042", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__52555529/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher045", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__52555529/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher045", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__52555529/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher045", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__66652860/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher048", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__66652860/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher048", "kind": "slider", "init": {"door_joint": 0.823599}}
+{"pkg": "kitchen_test/rc_dishwashers__66652860/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher048", "kind": "slider", "init": {"door_joint": 0.823599}}
+{"pkg": "kitchen_test/rc_dishwashers__44329139/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher049", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__44329139/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher049", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__44329139/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher049", "kind": "slider", "init": {"door_joint": 0.603599}}
+{"pkg": "kitchen_test/rc_dishwashers__19226371/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher054", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__19226371/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher054", "kind": "slider", "init": {"door_joint": 0.673599}}
+{"pkg": "kitchen_test/rc_dishwashers__19226371/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher054", "kind": "slider", "init": {"door_joint": 0.673599}}
+{"pkg": "kitchen_test/rc_dishwashers__27139158/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher055", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__27139158/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher055", "kind": "slider", "init": {"door_joint": 0.573599}}
+{"pkg": "kitchen_test/rc_dishwashers__27139158/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher055", "kind": "slider", "init": {"door_joint": 0.573599}}
+{"pkg": "kitchen_test/rc_dishwashers__10579260/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher058", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__10579260/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher058", "kind": "slider", "init": {"door_joint": 0.573599}}
+{"pkg": "kitchen_test/rc_dishwashers__10579260/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher058", "kind": "slider", "init": {"door_joint": 0.573599}}
+{"pkg": "kitchen_test/rc_dishwashers__31725510/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher059", "kind": "slider", "init": {"door_joint": 0.488692}}
+{"pkg": "kitchen_test/rc_dishwashers__31725510/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher059", "kind": "slider", "init": {"door_joint": 0.488692}}
+{"pkg": "kitchen_test/rc_dishwashers__55356077/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher060", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__55356077/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher060", "kind": "slider", "init": {"door_joint": 0.523599}}
+{"pkg": "kitchen_test/rc_dishwashers__55356077/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher060", "kind": "slider", "init": {"door_joint": 0.523599}}
+{"pkg": "kitchen_test/rc_dishwashers__51551879/adjacent", "joint": "door_joint", "group": "dishwashers", "model": "Dishwasher067", "kind": "door"}
+{"pkg": "kitchen_test/rc_dishwashers__51551879/adjacent", "joint": "rack0_joint", "group": "dishwashers", "model": "Dishwasher067", "kind": "slider", "init": {"door_joint": 0.623599}}
+{"pkg": "kitchen_test/rc_dishwashers__51551879/adjacent", "joint": "rack1_joint", "group": "dishwashers", "model": "Dishwasher067", "kind": "slider", "init": {"door_joint": 0.623599}}
+{"pkg": "kitchen_test/rc_electric_kettles__60090615/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle004", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__71687312/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle005", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__57785996/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle008", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__93417287/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle014", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__10559612/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle016", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__50803148/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle021", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__3311475/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle022", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__72453139/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle023", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__79203738/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle024", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__85380705/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle025", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__66733237/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle027", "kind": "door"}
+{"pkg": "kitchen_test/rc_electric_kettles__35783441/adjacent", "joint": "lid_joint", "group": "electric_kettles", "model": "ElectricKettle028", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__28336236/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator031", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__28336236/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator031", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__28336236/adjacent", "joint": "freezer_drawer1_joint", "group": "fridges", "model": "Refrigerator031", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__28336236/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator031", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__28336236/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator031", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__28336236/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator031", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__9743097/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator035", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__9743097/adjacent", "joint": "freezer1_door_joint", "group": "fridges", "model": "Refrigerator035", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__9743097/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator035", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__9743097/adjacent", "joint": "fridge_left_door_joint", "group": "fridges", "model": "Refrigerator035", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__9743097/adjacent", "joint": "fridge_right_door_joint", "group": "fridges", "model": "Refrigerator035", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator040", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "freezer_drawer1_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "freezer_drawer2_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator040", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "fridge_drawer2_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "fridge_drawer3_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__77884869/adjacent", "joint": "fridge_drawer4_joint", "group": "fridges", "model": "Refrigerator040", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__43148887/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator041", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__43148887/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator041", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__43148887/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator041", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__43148887/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator041", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__43148887/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator041", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__90686822/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator042", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__90686822/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator042", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__90686822/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator042", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__22572690/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator044", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__22572690/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator044", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__22572690/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator044", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__22572690/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator044", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__14406008/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator045", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__14406008/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator045", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__14406008/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator045", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator047", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "freezer_drawer1_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "freezer_drawer2_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "freezer_drawer3_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "freezer_drawer4_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator047", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "fridge_drawer2_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "fridge_drawer3_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__56599899/adjacent", "joint": "fridge_drawer4_joint", "group": "fridges", "model": "Refrigerator047", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__69178360/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator048", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__69178360/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator048", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__69178360/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator048", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__65417950/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator049", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__65417950/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator049", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__65417950/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator049", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__55873744/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator051", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__55873744/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator051", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__55873744/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator051", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__25367809/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator052", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__25367809/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator052", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__25367809/adjacent", "joint": "freezer_drawer1_joint", "group": "fridges", "model": "Refrigerator052", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__25367809/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator052", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__20952866/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator054", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__20952866/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator054", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__20952866/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator054", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__40246191/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator056", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__40246191/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator056", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__40246191/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator056", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__82972622/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator057", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__82972622/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator057", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__82972622/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator057", "kind": "slider", "init": {"fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91743047/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator061", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91743047/adjacent", "joint": "freezer1_door_joint", "group": "fridges", "model": "Refrigerator061", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91743047/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator061", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91743047/adjacent", "joint": "fridge_left_door_joint", "group": "fridges", "model": "Refrigerator061", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__91743047/adjacent", "joint": "fridge_right_door_joint", "group": "fridges", "model": "Refrigerator061", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__46219791/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator062", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__46219791/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator062", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__46219791/adjacent", "joint": "freezer_drawer1_joint", "group": "fridges", "model": "Refrigerator062", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__46219791/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator062", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__26246595/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator063", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__26246595/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator063", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__26246595/adjacent", "joint": "freezer_drawer1_joint", "group": "fridges", "model": "Refrigerator063", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__26246595/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator063", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__26246595/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator063", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__26246595/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator063", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91741681/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator064", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91741681/adjacent", "joint": "freezer1_door_joint", "group": "fridges", "model": "Refrigerator064", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91741681/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator064", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__91741681/adjacent", "joint": "fridge_left_door_joint", "group": "fridges", "model": "Refrigerator064", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__91741681/adjacent", "joint": "fridge_right_door_joint", "group": "fridges", "model": "Refrigerator064", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__52334615/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator068", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__52334615/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator068", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__52334615/adjacent", "joint": "fridge_left_door_joint", "group": "fridges", "model": "Refrigerator068", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__52334615/adjacent", "joint": "fridge_right_door_joint", "group": "fridges", "model": "Refrigerator068", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__5880250/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator076", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__5880250/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator076", "kind": "slider", "init": {"fridge_door_joint": 1.5708, "freezer_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__5880250/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator076", "kind": "slider", "init": {"fridge_door_joint": 1.5708, "freezer_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__5880250/adjacent", "joint": "fridge_drawer2_joint", "group": "fridges", "model": "Refrigerator076", "kind": "slider", "init": {"fridge_door_joint": 1.5708, "freezer_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__5880250/adjacent", "joint": "fridge_drawer3_joint", "group": "fridges", "model": "Refrigerator076", "kind": "slider", "init": {"fridge_door_joint": 1.5708, "freezer_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__5880250/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator076", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__88621931/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator078", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__88621931/adjacent", "joint": "freezer1_door_joint", "group": "fridges", "model": "Refrigerator078", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__88621931/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator078", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__88621931/adjacent", "joint": "fridge_left_door_joint", "group": "fridges", "model": "Refrigerator078", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__88621931/adjacent", "joint": "fridge_right_door_joint", "group": "fridges", "model": "Refrigerator078", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__23997331/adjacent", "joint": "freezer_door_joint", "group": "fridges", "model": "Refrigerator085", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__23997331/adjacent", "joint": "freezer_drawer0_joint", "group": "fridges", "model": "Refrigerator085", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__23997331/adjacent", "joint": "freezer_drawer1_joint", "group": "fridges", "model": "Refrigerator085", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__23997331/adjacent", "joint": "fridge_door_joint", "group": "fridges", "model": "Refrigerator085", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__23997331/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator085", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__23997331/adjacent", "joint": "fridge_drawer1_joint", "group": "fridges", "model": "Refrigerator085", "kind": "slider", "init": {"freezer_door_joint": 1.5708, "fridge_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__78461097/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator086", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__78461097/adjacent", "joint": "freezer1_door_joint", "group": "fridges", "model": "Refrigerator086", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__78461097/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator086", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__78461097/adjacent", "joint": "fridge_left_door_joint", "group": "fridges", "model": "Refrigerator086", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__78461097/adjacent", "joint": "fridge_right_door_joint", "group": "fridges", "model": "Refrigerator086", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__83889513/adjacent", "joint": "freezer0_door_joint", "group": "fridges", "model": "Refrigerator087", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__83889513/adjacent", "joint": "freezer1_door_joint", "group": "fridges", "model": "Refrigerator087", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__83889513/adjacent", "joint": "fridge_drawer0_joint", "group": "fridges", "model": "Refrigerator087", "kind": "slider", "init": {"fridge_left_door_joint": 1.5708, "fridge_right_door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_fridges__83889513/adjacent", "joint": "fridge_left_door_joint", "group": "fridges", "model": "Refrigerator087", "kind": "door"}
+{"pkg": "kitchen_test/rc_fridges__83889513/adjacent", "joint": "fridge_right_door_joint", "group": "fridges", "model": "Refrigerator087", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__21835816/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave032", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__35852865/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave034", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__22722519/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave036", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__88338519/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave037", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__71187714/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave045", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__15260909/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave048", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__71175172/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave051", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__46779531/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave052", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__3675322/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave053", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__29161117/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave054", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__87244960/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave061", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__69969473/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave067", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__76665725/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave068", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__37866861/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave071", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__96003306/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave072", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__58585556/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave074", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__54629311/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave075", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__34345288/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave078", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__64844851/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave080", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__23979346/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave082", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__88982892/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave083", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__275149/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave084", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__67156715/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave085", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__35906046/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave086", "kind": "door"}
+{"pkg": "kitchen_test/rc_microwaves__89437310/adjacent", "joint": "microjoint", "group": "microwaves", "model": "Microwave087", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__69669036/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven032", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__69669036/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven032", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__97281332/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven034", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__97281332/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven034", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__95364228/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven035", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__95364228/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven035", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__47265478/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven036", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__47265478/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven036", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__47265478/adjacent", "joint": "rack1_joint", "group": "ovens", "model": "Oven036", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__62845584/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven037", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__62845584/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven037", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__62845584/adjacent", "joint": "rack1_joint", "group": "ovens", "model": "Oven037", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__78534356/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven040", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__78534356/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven040", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__45351351/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven042", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__45351351/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven042", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__62075624/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven043", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__62075624/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven043", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__62075624/adjacent", "joint": "rack1_joint", "group": "ovens", "model": "Oven043", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__59742964/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven047", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__59742964/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven047", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__59742964/adjacent", "joint": "rack1_joint", "group": "ovens", "model": "Oven047", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__22793087/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven048", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__22793087/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven048", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__22793087/adjacent", "joint": "rack1_joint", "group": "ovens", "model": "Oven048", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__53456229/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven051", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__53456229/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven051", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_ovens__69316371/adjacent", "joint": "door_joint", "group": "ovens", "model": "Oven055", "kind": "door"}
+{"pkg": "kitchen_test/rc_ovens__69316371/adjacent", "joint": "rack0_joint", "group": "ovens", "model": "Oven055", "kind": "slider", "init": {"door_joint": 1.15}}
+{"pkg": "kitchen_test/rc_sinks__72176845/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink001", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__72176845/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink001", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__91836286/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink002", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__91836286/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink002", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__21414774/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink008", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__21414774/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink008", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__56926913/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink012", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__56926913/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink012", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__19270860/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink015", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__6080076/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink017", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__6080076/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink017", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__17882104/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink019", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__17882104/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink019", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__83418262/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink020", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__83418262/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink020", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__73972769/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink021", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__73972769/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink021", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__65159866/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink025", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__65159866/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink025", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__56453423/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink028", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__56453423/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink028", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__55231799/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink030", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__51957139/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink032", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__51957139/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink032", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__71369340/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink033", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__71369340/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink033", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__58312204/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink038", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__91761818/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink039", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__91761818/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink039", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__6622506/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink044", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__6622506/adjacent", "joint": "Container001_joint", "group": "sinks", "model": "Sink044", "kind": "slider", "init": {"handle_temp_joint": 0.785398, "spout_joint": 0.785398}}
+{"pkg": "kitchen_test/rc_sinks__6622506/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink044", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__70748003/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink046", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__70748003/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink046", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__10745177/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink047", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__10745177/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink047", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__49220891/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink048", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__49220891/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink048", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__93154839/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink050", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__93154839/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink050", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__86145344/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink052", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__86145344/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink052", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__11693237/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink055", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__11693237/adjacent", "joint": "Container001_joint", "group": "sinks", "model": "Sink055", "kind": "slider", "init": {"handle_temp_joint": 0.785398, "spout_joint": 1.0472}}
+{"pkg": "kitchen_test/rc_sinks__11693237/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink055", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__30704353/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink056", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__30704353/adjacent", "joint": "Shelf001_joint", "group": "sinks", "model": "Sink056", "kind": "slider", "init": {"handle_temp_joint": 0.785398, "spout_joint": 1.0472}}
+{"pkg": "kitchen_test/rc_sinks__30704353/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink056", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__50288120/adjacent", "joint": "handle_temp_joint", "group": "sinks", "model": "Sink059", "kind": "door"}
+{"pkg": "kitchen_test/rc_sinks__50288120/adjacent", "joint": "Shelf001_joint", "group": "sinks", "model": "Sink059", "kind": "slider", "init": {"handle_temp_joint": 0.785398, "spout_joint": 1.13446}}
+{"pkg": "kitchen_test/rc_sinks__50288120/adjacent", "joint": "spout_joint", "group": "sinks", "model": "Sink059", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__19343802/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer004", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__65416142/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer006", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__40138352/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer007", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__36363900/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer008", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__95940053/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer011", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__17447650/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer013", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__40430771/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer017", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__52469343/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer020", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__24099818/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer021", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__35160227/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer025", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__42384008/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer027", "kind": "door"}
+{"pkg": "kitchen_test/rc_stand_mixers__58042594/adjacent", "joint": "head_joint", "group": "stand_mixers", "model": "StandMixer030", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__97047173/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove002", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__97047173/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove002", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__48112414/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove027", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__48112414/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove027", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__2356949/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove028", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__2356949/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove028", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__2356949/adjacent", "joint": "rack1_joint", "group": "stoves", "model": "Stove028", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__61934655/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove051", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__61934655/adjacent", "joint": "rack1_joint", "group": "stoves", "model": "Stove051", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__17329487/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove054", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__17329487/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove054", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__857734/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove063", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__857734/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove063", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__87863119/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove064", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__87863119/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove064", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__87863119/adjacent", "joint": "rack1_joint", "group": "stoves", "model": "Stove064", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__22556441/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove066", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__22556441/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove066", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__50427327/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove069", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__39149446/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove070", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__39149446/adjacent", "joint": "rack1_joint", "group": "stoves", "model": "Stove070", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__12001136/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove074", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__12001136/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove074", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__12001136/adjacent", "joint": "rack1_joint", "group": "stoves", "model": "Stove074", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__95274475/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove075", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__95274475/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove075", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__6167276/adjacent", "joint": "door_joint", "group": "stoves", "model": "Stove076", "kind": "door"}
+{"pkg": "kitchen_test/rc_stoves__6167276/adjacent", "joint": "rack0_joint", "group": "stoves", "model": "Stove076", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_stoves__6167276/adjacent", "joint": "rack1_joint", "group": "stoves", "model": "Stove076", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__48254723/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven003", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__48254723/adjacent", "joint": "tray0_joint", "group": "toaster_ovens", "model": "ToasterOven003", "kind": "slider", "init": {"door_joint": 1.5008}}
+{"pkg": "kitchen_test/rc_toaster_ovens__70993271/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven006", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__70993271/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven006", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__40928942/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven007", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__40928942/adjacent", "joint": "tray0_joint", "group": "toaster_ovens", "model": "ToasterOven007", "kind": "slider", "init": {"door_joint": 1.5008}}
+{"pkg": "kitchen_test/rc_toaster_ovens__83466203/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven008", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__83466203/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven008", "kind": "slider", "init": {"door_joint": 1.5008}}
+{"pkg": "kitchen_test/rc_toaster_ovens__47693810/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven009", "kind": "slider", "init": {"door_joint": 1.5208}}
+{"pkg": "kitchen_test/rc_toaster_ovens__61300440/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven010", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__52499813/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven015", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__52499813/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven015", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__87586050/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven017", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__87586050/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven017", "kind": "slider", "init": {"door_joint": 1.4708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__12223120/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven019", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__12223120/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven019", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__12223120/adjacent", "joint": "rack1_joint", "group": "toaster_ovens", "model": "ToasterOven019", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__41407143/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven020", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__41407143/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven020", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__41407143/adjacent", "joint": "rack1_joint", "group": "toaster_ovens", "model": "ToasterOven020", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__32312520/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven023", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__32312520/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven023", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__32312520/adjacent", "joint": "rack1_joint", "group": "toaster_ovens", "model": "ToasterOven023", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__7884219/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven024", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__7884219/adjacent", "joint": "rack1_joint", "group": "toaster_ovens", "model": "ToasterOven024", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__5292637/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven025", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__5292637/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven025", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__48686689/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven027", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__48686689/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven027", "kind": "slider", "init": {"door_joint": 1.4708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__96731414/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven028", "kind": "slider", "init": {"door_joint": 1.4708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__93317637/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven030", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__93317637/adjacent", "joint": "tray0_joint", "group": "toaster_ovens", "model": "ToasterOven030", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__93317637/adjacent", "joint": "tray1_joint", "group": "toaster_ovens", "model": "ToasterOven030", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__59186610/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven034", "kind": "slider", "init": {"door_joint": 1.4708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__20574940/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven035", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__20574940/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven035", "kind": "slider", "init": {"door_joint": 1.4208}}
+{"pkg": "kitchen_test/rc_toaster_ovens__20574940/adjacent", "joint": "rack1_joint", "group": "toaster_ovens", "model": "ToasterOven035", "kind": "slider", "init": {"door_joint": 1.4208}}
+{"pkg": "kitchen_test/rc_toaster_ovens__8558975/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven036", "kind": "slider", "init": {"door_joint": 1.4308}}
+{"pkg": "kitchen_test/rc_toaster_ovens__32499183/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven046", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__32499183/adjacent", "joint": "rack1_joint", "group": "toaster_ovens", "model": "ToasterOven046", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__79551749/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven054", "kind": "slider", "init": {"door_joint": 1.4308}}
+{"pkg": "kitchen_test/rc_toaster_ovens__21379729/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven059", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__21379729/adjacent", "joint": "rack1_joint", "group": "toaster_ovens", "model": "ToasterOven059", "kind": "slider", "init": {"door_joint": 1.3708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__69497144/adjacent", "joint": "door_joint", "group": "toaster_ovens", "model": "ToasterOven061", "kind": "door"}
+{"pkg": "kitchen_test/rc_toaster_ovens__69497144/adjacent", "joint": "tray0_joint", "group": "toaster_ovens", "model": "ToasterOven061", "kind": "slider", "init": {"door_joint": 1.5708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__12979058/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven062", "kind": "slider", "init": {"door_joint": 1.4708}}
+{"pkg": "kitchen_test/rc_toaster_ovens__71020274/adjacent", "joint": "rack0_joint", "group": "toaster_ovens", "model": "ToasterOven064", "kind": "slider", "init": {"door_joint": 1.3708}}

@@ -1,0 +1,88 @@
+# Build the articulated `{{ object_name }}`: bpy links + hand-written URDF
+
+You write TWO files: `src/model.py` (raw bpy — one mesh object per LINK, authored in WORLD
+coordinates at the rest pose) and `src/robot.urdf` (native URDF describing the joints). The harness
+exports each link to `meshes/<link>.glb`, lints the URDF, runs forward kinematics, sweeps every joint
+between its limits and checks for penetrations, then renders rest + limit poses for a judge.
+
+## Request
+{{ spec_prompt }}
+Constraints:
+{{ constraints }}
+{% if reference_note %}
+{{ reference_note }}
+{% endif %}
+
+## The contract (hard rules)
+{{ frame_doc }}
+{{ contract }}
+Copyable snippets live in `.3dcode/cookbook.md`.{% if cookbook_excerpt %}
+Cookbook excerpt:
+{{ cookbook_excerpt }}
+{% endif %}
+
+## Plan
+{{ plan_summary }}
+Overall bbox (rest pose): {{ overall_bbox }}
+Style: {{ style_notes }}
+
+Links (one bpy object each; link name = the snake_case of the `part` column, `DoorHandle` →
+`door_handle`, as the skeleton writes it — the PascalCase spelling is accepted too):
+{{ parts_table }}
+
+Link construction notes:
+{{ part_details }}
+
+Joints (the URDF must realise EXACTLY these; pivots are WORLD points at rest):
+{{ joints_table }}
+
+## Acceptance checklist
+{{ acceptance }}
+
+{% if sim_rules %}
+{{ sim_rules }}
+
+{% endif %}
+## DO
+- Build every link at its WORLD rest pose with the plan's bbox centre/extents; each link is
+  ONE object (join sub-shapes into it) named exactly as the link.
+- Joint origins: every link frame sits at its joint's world pivot (root at the world origin), so the
+  URDF `<joint><origin xyz>` = pivot_child − pivot_parent (plain subtraction of world points; root
+  parent pivot = 0 0 0). The harness exports meshes/<link>.glb in WORLD coordinates, therefore the
+  child's visual AND collision `<origin xyz>` = −P (the NEGATED world pivot; root link: `0 0 0`) —
+  never the mesh-centre offset. Keep the numbers consistent with the bbox centres in the table —
+  write them out explicitly as comments in the URDF before the joint.
+- Use the axis vectors from the table verbatim; limits = lower/upper from the table; `effort`/
+  `velocity` any positive numbers.
+- Keep 1–3 mm of clearance along each joint's motion direction between the child link and the
+  links it moves past (drawer vs cabinet walls, door vs frame); fixed neighbours overlap ≥ 0.002 m.
+- Hinged lids/doors pivot at their EDGE (the hinge line), drawers slide along the cabinet depth.
+
+## DON'T
+- No camera/light/render/export calls in bpy; no imports beyond bpy/bmesh/math/mathutils/random.
+- No links that float (every non-root link touches its parent at rest, or is attached by its joint
+  at a pivot that lies ON the child link's geometry).
+- No joint whose child passes through another link anywhere in [lower, upper].
+- No renaming of links/joints; no extra root links; one tree rooted at `{{ root_link }}` as planned.
+
+{% if skeleton_files %}
+## Current files (skeleton in src/ — keep the structure, fill every stub)
+{% for path, body in skeleton_files.items() %}
+--- {{ path }} ---
+```
+{{ body }}
+```
+{% endfor %}
+{% endif %}
+{% if previous_error %}
+## The previous attempt failed to build — fix the cause while rebuilding
+{{ previous_error }}
+{% endif %}
+
+{% if tool_cards and not single_shot %}
+## Tools available to you
+{{ tool_cards }}
+{% endif %}
+
+## Output
+{{ output_format }}

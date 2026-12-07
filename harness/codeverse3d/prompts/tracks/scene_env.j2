@@ -1,0 +1,126 @@
+# Environment module for `{{ title }}` — write `src/env.js`
+
+Scene: {{ spec_prompt }}
+Setting: {{ setting }}. Mood: {{ mood }}.
+Bounds: {{ bounds }}
+
+## Environment plan (realise these numbers)
+{{ environment }}
+{% if interior and glazed %}
+## This is a GLASS HOUSE — the enclosure is yours
+The skeleton already builds it: `export const INTERIOR = { center, extents, openings, glazed: true }`
+feeds `roomShell()` from `lib/environment.js` — floor (the ground), glass walls and a glass roof on
+the bounds' faces, on an iron frame grid (`frameColor`, `bay`), with the land outside built beyond
+it.  Keep it.  Your job: cut the plan's doors as `openings`, tune the frame, and let the SUN do the
+lighting — it comes through the glass and the frame throws its grid of shadows on the floor.  Never
+put an opaque wall or roof around it.
+{% elif interior %}
+## This is an INTERIOR — the enclosure is yours
+The skeleton already builds the room: `export const INTERIOR = { center, extents, openings }` feeds
+`roomShell()` from `lib/environment.js` — floor (the ground), four walls and a ceiling on the bounds'
+faces.  Keep it.  Your job: cut the plan's windows and doors as `openings` (face, centre along the
+wall / up from the floor, size, metres), glaze or frame them, and LIGHT THE INSIDE (the sun rig is
+outside: without openings and practicals a closed room reads black).  Measured 2026-09-07 over six
+interior runs: with no owner for walls and roof, every one was judged "not enclosed, a diorama on
+a flat plane, tool racks floating at a missing wall" (0.0–0.3).
+{% endif %}
+
+## Contract
+{{ frame_doc }}
+{{ contract }}
+
+### The harness assembles `src/scene.js` and calls YOUR module like this — nothing else runs
+```js
+const ctx = { THREE, scene, renderer, loaders, heightAt, assets };
+const env = (await buildEnv(ctx)) || {};          // ONE argument, and it is ctx (not THREE, not scene)
+function update(t, dt) { if (env.update) env.update(t, dt); /* then every zone */ }
+```
+So `src/env.js` must export exactly:
+- `export function buildEnv(ctx)` — reads `ctx.scene` / `ctx.THREE`, adds sky, lights, ground,
+  backdrop and water to `ctx.scene`, and **returns an object carrying `update(t, dt)`**:
+  `{ sun, hemi, sky, ground, water, heightAt, update(t, dt) {} }`.  A separate `tickEnv` export is
+  NEVER called — animated sky/water/fog uniforms must be driven from the returned `update`.
+- `export function heightAt(x, z)` — terrain height (0 for flat ground), deterministic and cheap;
+  every zone places things with it.  The PATH is part of this function (flatten it there) so props
+  on the path sit on the path.
+- `export const BOUNDS = { min: [x, y, z], max: [x, y, z] }` from the plan bounds.
+- `export const SUN_AZIMUTH_DEG = <number>` — read by the harness (regex) to put the overview
+  cameras on the sun side.  Omit it and the overview rig shoots into the sun.
+- `export const MATS = { ... }` — shared `MeshStandardMaterial`s (stone, wood, leaf, water, metal)
+  with hex colours so zones look coherent.
+
+## What this module is graded on
+The chapters behind these rules are printed in full at the end of this brief
+(**Recipes**) — copy their numbers and snippets; do not invent your own.
+
+1. **Ground must not be one flat colour.**  The skeleton already ships the library's ground
+   (`ground()` from `lib/terrain.js`: textured, displaced, level inside `CONTENT_RADIUS` and
+   rolling beyond, and `heightAt` IS its height function): tune its material, relief, scale and
+   `flat` areas and carve the path in both height and colour — never replace it with a
+   single-colour `MeshStandardMaterial` plane, a scored defect (`flat_ground`).
+2. **No world edge.**  The skeleton already closes the world: `worldShell()` (sky gradient, the
+   horizon's silhouette ring, fog the colour of the horizon — `scene.fog` and `scene.background` are its)
+   and `makeOutskirts()` (relief, fields and copses between the content and the ridge).  Set
+   `MOOD`, the shell's `zenith` / `horizon` and the outskirts' `colors` to the brief; replace
+   the ridge only with something of the brief's own (rooftops, mesas, a treeline) and keep
+   fog == horizon == background, the land reaching past fog far.  Scale fog to THIS scene, not
+   to a 100 m default.
+   Two rules decide whether that ring reads as a hazy horizon or as cardboard:
+   - Build it from SOLID geometry (cones, boxes, mesas).  Flat `PlaneGeometry` cut-outs are
+     instantly readable as cardboard from every oblique and overview camera.
+   - Do NOT lerp its colour toward the fog colour.  `scene.fog` already hazes it by distance;
+     tinting as well double-applies and, against a light golden/overcast horizon, makes the
+     backdrop BRIGHTER than the ground — measured, and scored as `placeholder_material`.
+     Use its natural colour darkened (`base.multiplyScalar(0.6-0.8)`) and let fog do the rest.
+3. **The floor stays near y = 0.**  The plan's camera heights are absolute metres above y = 0
+   and were written before your terrain existed: keep `heightAt` within about +/-1.5 m of 0
+   inside the bounds (a knoll or a pond basin is fine, a 7 m plateau is not), or the harness
+   reports "camera N m below ground level" and caps the score at 0.50.
+   Ponds, terraces, lawns and gravel beds are CARVED INTO `heightAt` (a radial depression, a
+   shallow shelf) — never a hard-edged disc or square laid on top of the ground, which always
+   shows its outline from the overview cameras.
+4. **Coloured atmosphere, not monochrome.**  Warm key + cool fill (or the reverse) with >= 60
+   degrees of hue between them (`sunColor` vs `fillSky` on the rig); shade must carry sky
+   colour, never black — with the sun below 25 degrees elevation keep the rig's `fill` >= 1.0
+   or the shadows render pitch black and trip the `unlit_or_blown` defect (cap 0.60).  Add 3-4 haze bands
+   (`depthWrite:false`, opacity 0.04-0.10, fog colour) for aerial perspective, and light shafts
+   if the brief mentions sun through something.
+4b. **Keep `scene.environment`.**  The skeleton lights the scene with `sunRig()` from
+   `lib/environment.js` and assigns its `envTex` to `scene.environment`; metals and glass read
+   from that map and render near black without it.  Change the mood/azimuth through the rig's
+   options, not by replacing it with bare lights.
+5. **Shadows must not be jagged.**  `sunRig` fits the shadow camera, map size and bias to its
+   `bounds`: pass the content radius (the plan bounds, not the whole ground) and never set
+   `sun.shadow.*` by hand.
+6. No {% if not (textures is defined and textures) %}textures, no {% endif %}DOM, no fetch, no Math.random.
+
+## DON'T
+- No assets/zones here (they come from other modules). No cameras. No `scene.background` image loads.
+- Do not re-declare the path polyline in a zone: export it (or `distToPath`) from here.
+
+## Effects planned (only the ones targeting the environment)
+{{ effects }}
+{% if tool_cards and not single_shot %}
+
+## Tools
+{{ tool_cards }}
+After editing run `build`, then `scene_views` and LOOK: is the horizon hazy, is the ground
+multi-coloured, is the shade coloured rather than black?  Read the frame table it prints:
+every authored camera must pass the exposure checks.
+{% endif %}
+{% if effects_catalog is defined and effects_catalog %}
+
+{{ effects_catalog }}
+{% endif %}
+{% if recipes is defined and recipes %}
+
+# Recipes (from the scene cookbook — copy these numbers and snippets)
+{{ recipes }}
+{% endif %}
+{% if textures is defined and textures %}
+
+{{ textures }}
+{% endif %}
+
+## Output
+{{ output_format }}

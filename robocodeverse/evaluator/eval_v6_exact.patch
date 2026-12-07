@@ -1,0 +1,53 @@
+diff --git a/harness/codeverse3d/sim/checks.py b/harness/codeverse3d/sim/checks.py
+index cd9f7e80..87eefbb9 100644
+--- a/harness/codeverse3d/sim/checks.py
++++ b/harness/codeverse3d/sim/checks.py
+@@ -190,8 +190,6 @@ def _servo_model(xml: str, base_m, robot: Robot) -> tuple[str, list[dict[str, An
+             lo = float(j.lower if j.lower is not None else -math.pi)
+             hi = float(j.upper if j.upper is not None else math.pi)
+         _unload(root, j.name, 2 * M * w)
+-        for fname, _ in followers.get(j.name, []):
+-            _unload(root, fname, 2 * M * w)
+         ET.SubElement(act, "position", {"name": f"servo__{j.name}", "joint": j.name, "kp": f"{M * w * w:.6g}",
+                                         "kv": f"{2 * M * w:.6g}", "ctrlrange": f"{min(lo, 0.0)} {max(hi, 0.0)}"})
+         drives.append({"joint": j.name, "type": j.type, "lo": lo, "hi": hi})
+diff --git a/harness/codeverse3d/sim/collision.py b/harness/codeverse3d/sim/collision.py
+index ff1faf94..09a4ad93 100644
+--- a/harness/codeverse3d/sim/collision.py
++++ b/harness/codeverse3d/sim/collision.py
+@@ -51,10 +51,18 @@ class LinkCollision:
+ 
+ 
+ def _obb(isl: trimesh.Trimesh) -> trimesh.Trimesh:
+-    """A flat or degenerate piece as an oriented box at least MIN_THICKNESS_M thick."""
+-    ob = isl.bounding_box_oriented
+-    ext = np.maximum(np.asarray(ob.primitive.extents, dtype=float), P.MIN_THICKNESS_M)
+-    return trimesh.creation.box(extents=ext, transform=np.asarray(ob.primitive.transform, dtype=float))
++    """A flat or degenerate piece as an oriented box at least MIN_THICKNESS_M thick.  A piece too degenerate for
++    trimesh to fit an oriented box at all (collinear or coincident vertices: TypeError / ValueError inside
++    ``oriented_bounds``) gets its axis-aligned box instead; before, that crashed the whole evaluation and the asset
++    was scored unbuilt (2026-10-20: 4 of 1,326 kitchen rounds)."""
++    try:
++        ob = isl.bounding_box_oriented
++        ext, tf = ob.primitive.extents, ob.primitive.transform
++    except (TypeError, ValueError):
++        lo, hi = isl.bounds
++        ext, tf = hi - lo, trimesh.transformations.translation_matrix((lo + hi) / 2)
++    ext = np.maximum(np.asarray(ext, dtype=float), P.MIN_THICKNESS_M)
++    return trimesh.creation.box(extents=ext, transform=np.asarray(tf, dtype=float))
+ 
+ 
+ def _coacd(isl: trimesh.Trimesh, cache_dir: Path | None) -> list[trimesh.Trimesh] | None:
+diff --git a/harness/codeverse3d/sim/package.py b/harness/codeverse3d/sim/package.py
+index 64e6ecb9..80ff20a1 100644
+--- a/harness/codeverse3d/sim/package.py
++++ b/harness/codeverse3d/sim/package.py
+@@ -200,8 +200,6 @@ def export_sim_package(urdf_path: Path | str, out_dir: Path | str, *, meshes_dir
+     urdf_path, out = Path(urdf_path), Path(out_dir)
+     robot = load_urdf(urdf_path, Path(meshes_dir) if meshes_dir else urdf_path.parent / "meshes")
+     mdir = out / "meshes"
+-    import shutil
+-    shutil.rmtree(mdir, ignore_errors=True)
+     mdir.mkdir(parents=True, exist_ok=True)
+     mats = plan_materials(plan)
+     declared = PH.part_masses(physics)

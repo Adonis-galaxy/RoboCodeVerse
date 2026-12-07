@@ -1,0 +1,98 @@
+# Refine `{{ title }}` — round {{ round_index }}
+
+The scene builds and was rendered from the authored cameras at t=0 and t=1.5 s, then judged. Make
+exactly the changes below, keep everything else, keep the build clean (no console errors).
+
+## Changes to make (priority order; `[gate/...]` items are hard failures — fix them first)
+{% for t in tasks %}
+{{ loop.index }}. {{ t }}
+{% endfor %}
+
+Targets: {{ targets | join(', ') }}
+{% if edit_only_these %}
+EDIT ONLY THESE FILES (other tasks edit other files in parallel):
+{% for f in files %}- `{{ f }}`
+{% endfor %}
+{% else %}
+Files in scope: {% for f in files %}`{{ f }}`{% if not loop.last %}, {% endif %}{% endfor %}
+{% endif %}
+
+## What the judge saw
+{{ judge_summary }}
+
+## Plan (unchanged truth)
+Bounds: {{ bounds }} · Setting: {{ setting }} · Mood: {{ mood }}
+Environment: {{ environment }}
+Zones:
+{{ zones_table }}
+Cameras:
+{{ cameras }}
+Assets:
+{{ asset_api }}
+Effects:
+{{ effects }}
+Animation: {{ animation }}
+
+## Acceptance checklist
+{{ acceptance }}
+
+## Reminders
+{{ frame_doc }}
+- A lighting/mood/ground/horizon change lives in `src/env.js` (sun colour/intensity/azimuth, fog
+  colour + near/far, sky hex, ground vertex colours, backdrop ring).
+- A composition/camera change lives in `src/scene.js` (camera position/lookAt/fov numbers only).
+- A zone change lives in its `src/zones/<zone>.js` (`export function build(ctx)`, animation on
+  `group.userData.update`); an asset change in `src/assets/<asset>.js`.
+- Console/shader errors: fix the named module; never wrap in try/catch to hide them.
+- Everything rests on `heightAt(x, z)`; nothing floats or sinks; InstancedMesh for repeats.
+- No DOM, no textures, no fetch, no Math.random, no CDN imports.
+
+## The recurring defects on this track and the cookbook chapter that fixes each
+Do not re-explain the problem back — apply the recipe (the named chapters are printed in full
+under **Recipes** at the end of this brief) and change the numbers.  If the judge repeated an issue from the previous round, the earlier fix was too
+timid: double the amplitude / the count / the contrast this time.
+
+| what the judge wrote | fix it with |
+|---|---|
+| flat / one-colour ground, no paths, hard raised-bed edges | `"Ground that reads real"` — vertex-colour blend, carve the path into `heightAt`, dress the seams |
+| a hard world edge against the sky, missing horizon | `"Horizon: the world must not end"` — ground ≥ 2.4 × fog far, fog = sky horizon colour, silhouette ring at 0.6 × fog far |
+| the backdrop looks like flat / beige / untextured cut-outs | same chapter, rules 4-5 — solid geometry, darken the base colour, never lerp it toward the fog colour |
+| a pond / terrace is a hard-edged plane sitting on the ground | carve it into `heightAt` in `src/env.js` and dress the seam (`"Ground that reads real"`) |
+| "camera is N m below ground level" | the terrain lifted the floor: flatten `heightAt` toward y = 0 inside the bounds, or add `heightAt(x, z)` to that camera's y in `src/scene.js` |
+| identical cones / stacked blocks / primitive repetition | `"Vegetation that reads real"`, `"Rocks, cliffs and boulders that read organic"` — 3+ silhouettes, clustered, scale/hue jitter, no axis-aligned stacks |
+| sparse, token, "a diorama on a plane", empty midground | `"Set dressing"` + `"Scene layering"` — hit the per-zone prop counts, add a foreground element 2-4 m from each camera |
+| flat / dark / monochrome light, black shade, jagged shadows | `"Atmosphere: time-of-day triads with numbers"` — warm key vs cool fill ≥ 60° apart, shadow texel ≤ 0.05 m |
+| frames at t=0 and t=1.5 identical, "nothing moves" | `"Motion you can SEE between t = 0 and t = 1.5 s"` — the hook is `userData.update` (never `tick`), amplitudes from the table |
+| camera inside geometry / shows only sky or a wall | move the camera in `src/scene.js` and mask scatter within ~4 m of it (`cameraMask`) |
+{% if current_files %}
+
+## Current file contents (edit and return each COMPLETE)
+{% for path, body in current_files.items() %}
+--- {{ path }} ---
+```
+{{ body }}
+```
+{% endfor %}
+{% endif %}
+{% if tool_cards and not single_shot %}
+
+## Tools
+{{ tool_cards }}
+Run `build` → `check_placement` → fix → `build` after editing (and `scene_probe` for the census);
+finish only when both are clean.  `check_placement` measures floating / sunken / unsupported /
+interpenetrating assets deterministically — its numbers, not your impression.  `scene_views` prints the
+frame table and the MEASURED MOTION per camera — use those numbers, not your impression.
+{% endif %}
+{% if recipes is defined and recipes %}
+
+# Recipes (from the scene cookbook — the chapters for the files you own; copy their numbers)
+{{ recipes }}
+{% endif %}
+
+{% if effects_catalog is defined and effects_catalog %}
+
+{{ effects_catalog }}
+{% endif %}
+
+## Output
+{{ output_format }}

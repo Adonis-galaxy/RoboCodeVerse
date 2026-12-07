@@ -1,0 +1,19 @@
+RoboCodeVerse
+Copyright 2026 the RoboCodeVerse authors
+
+This product includes software derived from 3DCodeVerse (https://github.com/gaoypeng/3dcodeverse),
+Copyright 2026 the 3DCodeVerse authors, licensed under the Apache License, Version 2.0.
+
+  harness/      3DCodeVerse harness at commit fd11ca22 (branch ziyao/sim-max of the 3DCodeVerse repository).
+                Modified by the RoboCodeVerse authors: codeverse3d/sim/ (MuJoCo export, simulator checks,
+                end-effector tests, physics declaration, structure guard) and the sim gates, prompts and
+                settings that feed the simulator reports back to the coding model.
+  eval/bench/   3DCodeVerse battery runner and reports; sim_audit.py, op_spec.py, simready_table.py and
+                simready_final.py were added by the RoboCodeVerse authors.
+
+The original 3DCodeVerse README is kept as README_3DCodeVerse.md.
+
+robocodeverse/ and results/ are original work of the RoboCodeVerse authors.
+
+Third-party data referenced but not redistributed: RoboCasa fixtures, PartNet-Mobility, Articraft records,
+MuJoCo Menagerie (LEAP hand model). Users obtain them under their own licenses.
