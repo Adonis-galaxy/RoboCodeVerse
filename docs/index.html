@@ -1198,6 +1198,35 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
 .vla4 .v4chart .vr-k { font-size: 15px; text-align: center; }
 .vla4 .v4chart svg.chart.vla { width: 100%; height: auto; flex: none; }
 @media (max-width: 900px) { .vla4 { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } .vla4 .v4chart { order: -1; max-width: 460px; justify-self: center; width: 100%; } }
+/* 12-08: policy blocks laid out like the demo video (curves side by side; demos of both policies together) */
+.pol2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 34px; row-gap: 8px;
+        grid-template-areas: "pch vh" "chart vla" "ccap vla" "num num"; align-items: start; margin-top: 8px; }
+.pol-h { margin: 0; font-size: 20px; font-weight: 700; text-align: center; }
+.pol2 > .pc-h { grid-area: pch; } .pol2 > .v-h { grid-area: vh; }
+.pol2 > .cwrap { grid-area: chart; justify-items: stretch; }
+.pol2 > .cwrap .ctabs { justify-self: center; flex-wrap: nowrap; max-width: 100%; }
+.pol2 > .cwrap .ctabs button { font-size: 13.5px; padding: 6px 12px; white-space: nowrap; }
+.pol2 > .cwrap .chartbox { max-width: none; }
+.pol2 > p.cap { grid-area: ccap; margin-top: 6px; font-size: 14px; }
+.pol2 > details { grid-area: num; margin-top: 18px; }
+.pol2 > .fres { grid-area: vla; align-self: stretch; }
+.pol2 > .fres > .vres { padding: 14px 14px 10px; border: 1px solid var(--rule); border-radius: 16px; }
+.pol2 .vres .vr-k { font-size: 17px; font-weight: 700; text-align: center; }
+@media (max-width: 900px) {
+  .pol2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pch" "chart" "ccap" "vh" "vla" "num"; row-gap: 10px; }
+  .pol2 > .v-h { margin-top: 24px; }
+  .pol2 > .fres { max-width: 520px; width: 100%; justify-self: center; }
+  .pol2 > .fres > .vres { height: auto; }
+}
+@media (max-width: 480px) { .pol2 > .cwrap .ctabs { overflow-x: auto; scrollbar-width: none; justify-self: stretch; } .pol2 > .cwrap .ctabs button { font-size: 13px; padding: 5px 10px; } }
+.form2 { display: grid; gap: 34px; margin-top: 8px; }
+.form2 .frow { display: grid; gap: 12px; min-width: 0; }
+.form2 .v4clips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.form2 p.cap { margin: 0; font-size: 14px; }
+@media (max-width: 820px) { .form2 .v4clips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 12-08: demo video */
+.dvid { margin: 8px auto 0; max-width: 1040px; border-radius: 16px; overflow: hidden; background: #0c0e1a; border: 1px solid var(--rule); box-shadow: var(--shadow); aspect-ratio: 16 / 9; }
+.dvid video { display: block; width: 100%; height: 100%; }
 @media (max-width: 480px) { .v4b { font-size: 13px; padding: 4px 9px; left: 7px; bottom: 7px; } .v4cap b { font-size: 14px; } .v4cap span { font-size: 12.5px; } }
 @media (forced-colors: active) { .v4b { forced-color-adjust: none; border: 1px solid CanvasText; } }
 /* page7 */
@@ -1212,10 +1241,11 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
   <div class="wrap">
     <a class="brand" href="#top"><b class="wm-robo">Robo</b><b class="wm-code">Code</b><span>Verse</span></a>
     <ul>
+      <li><a href="#video">Video</a></li>
       <li><a href="#program">Program</a></li>
       <li><a href="#method">Method</a></li>
       <li><a href="#scaling">Scaling</a></li>
-      <li><a href="#robot">VLA</a></li>
+      <li><a href="#robot">Generalization</a></li>
       <li><a href="#real">Real robot</a></li>
       <li><a href="#assets">Gallery</a></li>
       <li><a href="#bibtex">BibTeX</a></li>
@@ -1308,6 +1338,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
       <div class="notes"><span><sup>*</sup>Equal contribution</span><span><sup>&dagger;</sup>Project lead</span></div>
       <div class="links">
         <span class="btn primary" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>Paper <span class="tag">arXiv, coming soon</span></span>
+        <a class="btn" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg>Video</a>
         <a class="btn" href="https://github.com/Adonis-galaxy/RoboCodeVerse" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>Code <span class="tag">GitHub</span></a>
         <a class="btn" href="https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 8 2l6 3v6l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>Assets <span class="tag">Hugging Face</span></a>
         <a class="btn" href="https://huggingface.co/RoboCodeVerse/RoboCodeVerse-policy" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/><path d="M6.5 6.5h3v3h-3zM6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2"/></svg>Checkpoints <span class="tag">Hugging Face</span></a>
@@ -1329,6 +1360,17 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
   </div>
 <!-- /gen:stats -->
 </div>
+
+
+<section class="block" id="video">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Demo video</h2>
+      <div class="rule"></div>
+    </div>
+    <figure class="dvid rv"><video controls playsinline preload="none" poster="assets/video/demo/RoboCodeVerse_demo.jpg" width="1920" height="1080" aria-label="RoboCodeVerse demo video, 56 seconds, with narration and subtitles"><source src="assets/video/demo/RoboCodeVerse_demo.mp4" type="video/mp4"></video></figure>
+  </div>
+</section>
 
 
 <section class="block" id="program">
@@ -1469,7 +1511,7 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
         </div>
         <div class="m2-u m2-u-vla" data-k="9">
           <figure class="m2-uv"><video data-auto muted loop playsinline preload="metadata" poster="assets/v2/video/franka_hd/franka_c_oven037.jpg" width="256" height="256" aria-label="A Franka arm controlled by pi0.5, fine-tuned on MimicGen demos on generated assets, reaches over the open door of an artist-made RoboCasa oven and pushes the pulled-out bottom rack back in."><source src="assets/v2/video/franka_hd/franka_c_oven037.mp4" type="video/mp4"></video><span class="m2-spd" title="Played at 1.5x speed">&times;1.5</span></figure>
-          <div class="m2-ut"><h3><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h9M8.5 21v-4.2"/><circle cx="8.5" cy="15" r="1.8"/><path d="M9.8 13.7l4.4-5.2M14.2 8.5l4.3 2.3"/><circle cx="14.2" cy="8.5" r="1.5"/><path d="M18.5 10.8l1.6-1.6M18.5 10.8l.6 2.2"/></svg>VLA policy (&pi;0.5)</h3><span class="m2-us">from MimicGen demos</span><a class="m2-go" href="#robot">Results <span aria-hidden="true">&rarr;</span></a></div>
+          <div class="m2-ut"><h3><svg class="m2-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h9M8.5 21v-4.2"/><circle cx="8.5" cy="15" r="1.8"/><path d="M9.8 13.7l4.4-5.2M14.2 8.5l4.3 2.3"/><circle cx="14.2" cy="8.5" r="1.5"/><path d="M18.5 10.8l1.6-1.6M18.5 10.8l.6 2.2"/></svg>VLA policy (&pi;0.5)</h3><span class="m2-us">from MimicGen demos</span><a class="m2-go" href="#scaling">Results <span aria-hidden="true">&rarr;</span></a></div>
           <details class="xi m2-ui"><summary aria-label="About the vision-language-action policy"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>Each program names the joints and regions that a task's success check reads, so MimicGen can synthesize demonstrations on every asset; &pi;0.5 is fine-tuned on them alone.</p></div></details>
         </div>
       </div>
@@ -1589,12 +1631,12 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
 <section class="block" id="scaling">
   <div class="wrap">
     <div class="shead">
-      <span class="eyebrow">1 &middot; Point-cloud policy</span>
-      <h2>More generated assets, better robot policy</h2>
-      <p class="lede">The same policy, trained only on 10 to 10,000 generated assets, keeps improving on held-out objects.</p>
+      <h2>More assets, better policy.</h2>
       <div class="rule"></div>
     </div>
-  <div class="scl2">
+  <div class="pol2">
+    <h3 class="pol-h pc-h">Point-cloud policy</h3>
+    <h3 class="pol-h v-h">VLA (&pi;0.5)</h3>
 <!-- gen:scaling -->
     <div class="cwrap rv">
       <div class="seg ctabs" role="group" aria-label="Test set">
@@ -1842,50 +1884,7 @@ Training: 625,200 steps, four times the common budget</title><circle class="ring
       <p class="tcap">Mean &plusmn; s.d. over three training seeds; 95% bootstrap intervals over fixtures.</p>
     </details>
 <!-- /gen:scaling -->
-    <div class="sroll rv">
-      <h3>The point-cloud policy on fixtures it has never seen</h3>
-      <div class="rgrid" id="rollgrid"></div>
-      <p class="cap">Trained on 10,000 generated assets; percentages are the share of the joint range opened.</p>
-    </div>
-  </div>
-  </div>
-</section>
-
-
-
-<section class="block" id="robot">
-  <div class="wrap">
-    <div class="shead">
-      <span class="eyebrow">2 &middot; Vision-language-action policy</span>
-      <h2>Fine-tuning &pi;0.5 on generated assets</h2>
-      <p class="lede">We use MimicGen to synthesize trajectories on our generated assets and fine-tune &pi;0.5 on them: the more assets, the better the policy.</p>
-      <div class="rule"></div>
-    </div>
-    <div class="vla4 rv">
-      <div class="v4clips">
-        <div class="fitem v4c">
-          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-train"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_toaster_x15.jpg" aria-label="Synthesized training data: a Franka arm, in a demo that MimicGen synthesized on one of our generated toaster ovens, opens its door." data-px="256"><source src="assets/v2/video/franka_hd/franka_b_toaster_x15.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-t">Training data</span><span class="info" aria-hidden="true">i</span></figure>
-          <div class="fpanel" id="fp-v4-train" role="tooltip"><ul><li><b>Data</b> MimicGen synthesizes demos on our generated assets from RoboCasa's human demos. This toaster oven is one of the 22 in the 100-per-task set. Played back from the recorded demo.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
-          <p class="v4cap"><b>Synthesized training data</b><span>MimicGen demo on our generated asset</span></p>
-        </div>
-        <div class="fitem v4c">
-          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-ours10"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_ours10.jpg" aria-label="pi0.5 fine-tuned on 10 of our generated assets per task reaches toward a held-out toaster oven but does not open its door." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_ours10.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-no">&#x2717; Failed</span><span class="info" aria-hidden="true">i</span></figure>
-          <div class="fpanel" id="fp-v4-ours10" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on 10 of our generated assets per task: 23 qualified over 8 tasks, 3 of them toaster ovens.</li><li><b>Result</b> No success within the 22.5 s limit; the clip stops 4 s after the 100-per-task policy succeeds.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
-          <p class="v4cap"><b>Ours, 10 per task</b><span>23 qualified assets</span></p>
-        </div>
-        <div class="fitem v4c">
-          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-art10"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_art10.jpg" aria-label="pi0.5 fine-tuned on Articraft assets, from the same start, does not open the held-out toaster oven either." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_art10.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-no">&#x2717; Failed</span><span class="info" aria-hidden="true">i</span></figure>
-          <div class="fpanel" id="fp-v4-art10" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on Articraft assets, up to 10 qualified per task: 40 over 5 of 8 tasks, 7 of them toaster ovens.</li><li><b>Result</b> No success within the 22.5 s limit.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
-          <p class="v4cap"><b>Articraft</b><span>40 qualified assets</span></p>
-        </div>
-        <div class="fitem v4c">
-          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-ours100"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_ours100.jpg" aria-label="pi0.5 fine-tuned on 100 of our generated assets per task, from the same start, pulls the held-out toaster oven's door open." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_ours100.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-ok">&#x2713; Success</span><span class="info" aria-hidden="true">i</span></figure>
-          <div class="fpanel" id="fp-v4-ours100" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on 100 of our generated assets per task: 186 qualified, 22 of them toaster ovens.</li><li><b>Result</b> Door open after 8.4 s.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
-          <p class="v4cap"><b>Ours, 100 per task</b><span>186 qualified assets</span></p>
-        </div>
-        <p class="cap v4note">Tests: one held-out toaster oven, same start for all three.</p>
-      </div>
-      <div class="fres v4chart">
+    <div class="fres v4chart rv">
 <!-- gen:vla -->
       <figure class="vres vchart" aria-label="pi0.5 success on held-out RoboCasa fixtures: 0.3% without fine-tuning; fine-tuned on MimicGen demos on our assets, 15.8%, 26.5% and 45.4% with 10, 30 and 100 generated assets per task (23, 68 and 186 qualified); on Articraft, 11.3% with up to 10 qualified assets per task (40 qualified); RoboCasa training fixtures 63.4%.">
         <div class="vr-k">&pi;0.5 success on held-out RoboCasa fixtures</div>
@@ -1947,6 +1946,51 @@ Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="56.0" cy="249.0" r="9"/
 </svg>
       </figure>
 <!-- /gen:vla -->
+    </div>
+  </div>
+  </div>
+</section>
+
+
+
+<section class="block" id="robot">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Learn the Form, not shadows.</h2>
+      <p class="lede">Trained on generated objects, the policy manipulates ones it has never seen.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="form2">
+      <div class="frow rv">
+        <h3 class="pol-h">Point-cloud policy</h3>
+        <div class="rgrid" id="rollgrid"></div>
+        <p class="cap">Trained on 10,000 generated assets; percentages are the share of the joint range opened.</p>
+      </div>
+      <div class="frow rv">
+        <h3 class="pol-h">VLA (&pi;0.5)</h3>
+        <div class="v4clips">
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-train"><video data-auto muted loop playsinline preload="none" poster="assets/v2/video/franka_hd/franka_b_toaster_x15.jpg" aria-label="Synthesized training data: a Franka arm, in a demo that MimicGen synthesized on one of our generated toaster ovens, opens its door." data-px="256"><source src="assets/v2/video/franka_hd/franka_b_toaster_x15.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-t">Training data</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-v4-train" role="tooltip"><ul><li><b>Data</b> MimicGen synthesizes demos on our generated assets from RoboCasa's human demos. This toaster oven is one of the 22 in the 100-per-task set. Played back from the recorded demo.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
+          <p class="v4cap"><b>Synthesized training data</b><span>MimicGen demo on our generated asset</span></p>
+        </div>
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-ours10"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_ours10.jpg" aria-label="pi0.5 fine-tuned on 10 of our generated assets per task reaches toward a held-out toaster oven but does not open its door." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_ours10.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-no">&#x2717; Failed</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-v4-ours10" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on 10 of our generated assets per task: 23 qualified over 8 tasks, 3 of them toaster ovens.</li><li><b>Result</b> No success within the 22.5 s limit; the clip stops 4 s after the 100-per-task policy succeeds.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
+          <p class="v4cap"><b>Ours, 10 per task</b><span>23 qualified assets</span></p>
+        </div>
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-art10"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_art10.jpg" aria-label="pi0.5 fine-tuned on Articraft assets, from the same start, does not open the held-out toaster oven either." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_art10.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-no">&#x2717; Failed</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-v4-art10" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on Articraft assets, up to 10 qualified per task: 40 over 5 of 8 tasks, 7 of them toaster ovens.</li><li><b>Result</b> No success within the 22.5 s limit.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
+          <p class="v4cap"><b>Articraft</b><span>40 qualified assets</span></p>
+        </div>
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-ours100"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_ours100.jpg" aria-label="pi0.5 fine-tuned on 100 of our generated assets per task, from the same start, pulls the held-out toaster oven's door open." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_ours100.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-ok">&#x2713; Success</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-v4-ours100" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on 100 of our generated assets per task: 186 qualified, 22 of them toaster ovens.</li><li><b>Result</b> Door open after 8.4 s.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
+          <p class="v4cap"><b>Ours, 100 per task</b><span>186 qualified assets</span></p>
+        </div>
+        <p class="cap v4note">Tests: one held-out toaster oven, same start for all three.</p>
+        </div>
       </div>
     </div>
   </div>
