@@ -24,10 +24,10 @@ Fengyu Yang<sup>1</sup>, Renrui Zhang<sup>7</sup>, Yunhao Ge<sup>2</sup>, Heathe
 ## Demo
 
 <p align="center">
-  <a href="media/RoboCodeVerse_demo.mp4"><img src="media/demo_preview.gif" width="100%" alt="RoboCodeVerse demo: program, simulator tests, generated assets, policies in simulation, real robot"></a>
+  <img src="media/demo_preview.gif" width="100%" alt="Key demos: a coding model writes a microwave as code from one sentence; simulator feedback turns a blocked oven door into a verified asset; policies trained on generated assets open objects they have never seen; zero-shot on a real robot">
 </p>
 
-[Full demo video (54 s)](media/RoboCodeVerse_demo.mp4). More videos and an interactive viewer of the assets are on the
+The full demo video, more videos and an interactive viewer of the assets are on the
 [project page](https://adonis-galaxy.github.io/RoboCodeVerse/).
 
 ## Pipeline
