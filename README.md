@@ -1,6 +1,6 @@
 # RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation
 
-**Project page:** https://adonis-galaxy.github.io/RoboCodeVerse/ &nbsp; **Paper:** arXiv (coming soon) &nbsp;
+**Project page:** https://adonis-galaxy.github.io/RoboCodeVerse/ &nbsp; **Paper:** [arXiv:2612.10470](https://arxiv.org/abs/2612.10470) &nbsp;
 **Assets:** [Hugging Face](https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets) &nbsp; **Policy checkpoints:** [Hugging Face](https://huggingface.co/RoboCodeVerse/RoboCodeVerse-policy)
 
 Ziyao Zeng<sup>1,\*,†</sup>, Xinlei Yu<sup>2,\*</sup>, Yipeng Gao<sup>2,\*</sup>, Zeqing Wang<sup>2</sup>, Xiatao Sun<sup>1</sup>,
@@ -18,8 +18,8 @@ Fengyu Yang<sup>1</sup>, Renrui Zhang<sup>7</sup>, Yunhao Ge<sup>2</sup>, Heathe
 
 ## News
 
+- **2026-12-08**: The paper is on [arXiv](https://arxiv.org/abs/2612.10470).
 - **2026-12-07**: Code, the 19,849 generated assets and the policy checkpoints are released.
-- **Coming soon**: the paper on arXiv.
 
 ## Demo
 
@@ -172,7 +172,7 @@ rebuilds them from the original downloads.
   author = {Zeng, Ziyao and Yu, Xinlei and Gao, Yipeng and Wang, Zeqing and Sun, Xiatao and Wang, Hao and Gao, Shenyuan and
             Guo, Ziyu and Tian, Yuan and Wang, Zihan and Yang, Fengyu and Zhang, Renrui and Ge, Yunhao and Culbertson, Heather and
             Rakita, Daniel},
-  journal= {arXiv preprint},
+  journal= {arXiv preprint arXiv:2612.10470},
   year   = {2026}
 }
 ```
