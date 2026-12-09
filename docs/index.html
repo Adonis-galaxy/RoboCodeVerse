@@ -1256,6 +1256,17 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
   .pol2 > .fres > .vres { height: auto; }
 }
 @media (max-width: 480px) { .pol2 > .cwrap .ctabs { overflow-x: auto; scrollbar-width: none; justify-self: stretch; } .pol2 > .cwrap .ctabs button { font-size: 13px; padding: 5px 10px; } }
+/* 12-09: the VLA chart card has the size and format of the point-cloud chart card (same grid row, same height) */
+.pol2 { grid-template-areas: "pch vh" "tabs ." "chart vla" "ccap vcap" "num num"; }
+.pol2 > .cwrap, .pol2 > .fres { display: contents; }
+.pol2 > .cwrap > .ctabs { grid-area: tabs; margin-bottom: 6px; }
+.pol2 > .cwrap > .chartbox { grid-area: chart; }
+.pol2 > .fres > .chartbox { grid-area: vla; width: 100%; max-width: none; box-sizing: border-box; }
+.pol2 > .cwrap > .chartbox:not([hidden]), .pol2 > .fres > .chartbox { align-self: stretch; display: flex; flex-direction: column; }
+.pol2 > .cwrap > .chartbox > svg.chart, .pol2 > .fres > .chartbox > svg.chart { margin-top: auto; }
+.pol2 > .fres > .chartbox .legend { margin: 4px 0 2px; font-size: 13px; }
+.pol2 > .fres > p.vcap { grid-area: vcap; margin: 6px 0 0; font-size: 14px; }
+@media (max-width: 900px) { .pol2 { grid-template-areas: "pch" "tabs" "chart" "ccap" "vh" "vla" "vcap" "num"; } }
 .form2 { display: grid; gap: 34px; margin-top: 8px; }
 .form2 .frow { display: grid; gap: 12px; min-width: 0; }
 .form2 .v4clips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1301,7 +1312,7 @@ a.w-row.w2:hover .w-card, a.w-row.w2:focus-visible .w-card { border-color: var(-
     </div>
 <!-- gen:herochart -->
     <figure class="herochart" aria-label="Scaling result">
-      <figcaption class="hc-head"><b>More generated assets, better robot policy</b><span>Success rate on all 399 held-out tasks of both tests</span></figcaption>
+      <figcaption class="hc-head"><b>More assets, better policy.</b></figcaption>
 <svg class="chart hero" viewBox="0 0 440 322" role="img" aria-labelledby="hc-t" xmlns="http://www.w3.org/2000/svg">
 <title id="hc-t">Success rate on all 399 held-out tasks of both tests versus number of generated training assets</title>
 <defs><linearGradient id="hc-ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient><linearGradient id="hc-ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a0"/><stop offset="1" class="a1"/></linearGradient>
@@ -2029,76 +2040,99 @@ Training: 156,300 steps at every point</title><line class="eb ours" x1="390.0" y
         </table>
       </div>
       <p class="tcap">Mean &plusmn; s.d. over three training seeds; 95% bootstrap intervals over fixtures.</p>
+      <div class="tbl" style="margin-top:16px">
+        <table>
+          <thead><tr><th>VLA (&pi;0.5), held-out RoboCasa fixtures (56)</th><th>Qualified assets</th><th>Success (%) <span class="nowrap">[95% CI]</span></th></tr></thead>
+          <tbody>
+            <tr><td>No fine-tuning</td><td class="n">&ndash;</td><td class="n">0.3 <span class="ci">[0.0, 0.9]</span></td></tr>
+            <tr class="ours"><td>Ours, 10 generated per task</td><td class="n">23</td><td class="n">15.8 <span class="ci">[12.9, 18.6]</span></td></tr>
+            <tr class="ours"><td>Ours, 30 generated per task</td><td class="n">68</td><td class="n">26.5 <span class="ci">[21.6, 31.6]</span></td></tr>
+            <tr class="ours"><td>Ours, 100 generated per task</td><td class="n">186</td><td class="n">45.4 <span class="ci">[40.9, 50.2]</span></td></tr>
+            <tr><td>Articraft, up to 10 qualified per task</td><td class="n">40</td><td class="n">11.3 <span class="ci">[9.4, 13.1]</span></td></tr>
+            <tr><td>Articraft, all qualified</td><td class="n">52</td><td class="n">10.8 <span class="ci">[8.0, 13.5]</span></td></tr>
+            <tr class="ref"><td>RoboCasa's own fixtures (in-distribution reference)</td><td class="n">&ndash;</td><td class="n">63.4 <span class="ci">[59.0, 67.5]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tcap">One fine-tuning run per row; the fine-tuning steps scale with the training data.</p>
     </details>
 <!-- /gen:scaling -->
     <div class="fres v4chart rv">
 <!-- gen:vla -->
-      <figure class="vres vchart" aria-label="pi0.5 success on held-out RoboCasa fixtures: 0.3% without fine-tuning; fine-tuned on MimicGen demos on our assets, 15.8%, 26.5% and 45.4% with 10, 30 and 100 generated assets per task (23, 68 and 186 qualified); on Articraft, 11.3% with up to 10 qualified assets per task (40 qualified); RoboCasa training fixtures 63.4%.">
-        <div class="vr-k">&pi;0.5 success on held-out RoboCasa fixtures</div>
-<svg class="chart vla" viewBox="0 0 290 296" role="img" aria-labelledby="vl-t" xmlns="http://www.w3.org/2000/svg">
-<title id="vl-t">pi0.5 success on 56 held-out RoboCasa fixtures versus qualified training assets</title>
-<line class="grid" x1="46" y1="250.0" x2="278" y2="250.0"/>
-<text class="tick" x="40" y="254.5" text-anchor="end">0</text>
-<line class="grid" x1="46" y1="182.6" x2="278" y2="182.6"/>
-<text class="tick" x="40" y="187.1" text-anchor="end">20</text>
-<line class="grid" x1="46" y1="115.1" x2="278" y2="115.1"/>
-<text class="tick" x="40" y="119.6" text-anchor="end">40</text>
-<line class="grid" x1="46" y1="47.7" x2="278" y2="47.7"/>
-<text class="tick" x="40" y="52.2" text-anchor="end">60</text>
-<line class="axis" x1="46" y1="250" x2="278" y2="250"/>
-<line class="axis" x1="56.0" y1="250" x2="56.0" y2="255"/>
-<text class="tick" x="56.0" y="270" text-anchor="middle">none</text>
-<line class="axis" x1="115.7" y1="250" x2="115.7" y2="255"/>
-<text class="tick" x="115.7" y="270" text-anchor="middle">25</text>
-<line class="axis" x1="165.4" y1="250" x2="165.4" y2="255"/>
-<text class="tick" x="165.4" y="270" text-anchor="middle">50</text>
-<line class="axis" x1="215.1" y1="250" x2="215.1" y2="255"/>
-<text class="tick" x="215.1" y="270" text-anchor="middle">100</text>
-<line class="axis" x1="264.8" y1="250" x2="264.8" y2="255"/>
-<text class="tick" x="264.8" y="270" text-anchor="middle">200</text>
-<text class="axt" x="179" y="291" text-anchor="middle">Qualified training assets</text>
-<text class="axt" transform="translate(12,132) rotate(-90)" text-anchor="middle">Success (%)</text>
-<line class="ref" x1="46" y1="36.3" x2="278" y2="36.3"/>
-<g class="pt ref" tabindex="0" data-x="278.0" data-y="36.3"><title>RoboCasa's own training fixtures (in-distribution reference)
-Success: 63.4% [59.0, 67.5]</title><circle class="ring" cx="278.0" cy="36.3" r="9"/><rect class="mk-fill" style="opacity:0" x="272.4" y="30.7" width="11.2" height="11.2" rx="1"/></g>
-<text class="lab lab-ref" x="50" y="30.3">RoboCasa fixtures 63.4%</text>
-<polyline class="line ours" points="109.7,196.7 187.4,160.7 259.6,96.9"/>
-<g class="pt ours" tabindex="0" data-x="109.7" data-y="196.7"><title>Ours: 10 generated assets per task (23 qualify)
-MimicGen demos on our assets only
-Training: 9,000 steps (scaled to the data), one run
-Success: 15.8% [12.9, 18.6] (95% CI over test fixtures)</title><line class="eb ours" x1="109.7" y1="206.5" x2="109.7" y2="187.3"/><line class="eb ours" x1="105.7" y1="206.5" x2="113.7" y2="206.5"/><line class="eb ours" x1="105.7" y1="187.3" x2="113.7" y2="187.3"/><circle class="ring" cx="109.7" cy="196.7" r="10"/><circle class="mk-ours" cx="109.7" cy="196.7" r="5.5"/></g>
-<text class="lab vl-v" x="100.7" y="189.7" text-anchor="end">15.8</text>
-<g class="pt ours" tabindex="0" data-x="187.4" data-y="160.7"><title>Ours: 30 generated assets per task (68 qualify)
-MimicGen demos on our assets only
-Training: 30,000 steps (scaled to the data), one run
-Success: 26.5% [21.6, 31.6] (95% CI over test fixtures)</title><line class="eb ours" x1="187.4" y1="177.2" x2="187.4" y2="143.5"/><line class="eb ours" x1="183.4" y1="177.2" x2="191.4" y2="177.2"/><line class="eb ours" x1="183.4" y1="143.5" x2="191.4" y2="143.5"/><circle class="ring" cx="187.4" cy="160.7" r="10"/><circle class="mk-ours" cx="187.4" cy="160.7" r="5.5"/></g>
-<text class="lab vl-v" x="178.4" y="153.7" text-anchor="end">26.5</text>
-<g class="pt ours" tabindex="0" data-x="259.6" data-y="96.9"><title>Ours: 100 generated assets per task (186 qualify)
-MimicGen demos on our assets only
-Training: 71,000 steps (scaled to the data), one run
-Success: 45.4% [40.9, 50.2] (95% CI over test fixtures)</title><line class="eb ours" x1="259.6" y1="112.1" x2="259.6" y2="80.8"/><line class="eb ours" x1="255.6" y1="112.1" x2="263.6" y2="112.1"/><line class="eb ours" x1="255.6" y1="80.8" x2="263.6" y2="80.8"/><circle class="ring" cx="259.6" cy="96.9" r="10"/><circle class="mk-ours" cx="259.6" cy="96.9" r="5.5"/></g>
-<text class="lab vl-v" x="250.6" y="89.9" text-anchor="end">45.4</text>
-<text class="lab" x="259.6" y="128.1" text-anchor="middle">Ours</text>
-<polyline class="line art dash" style="stroke:var(--c-art)" points="149.4,211.9 168.2,213.6"/>
-<g class="pt art" tabindex="0" data-x="149.4" data-y="211.9"><title>Articraft (existing library): up to 10 qualified assets per task
+      <figure class="chartbox vbox" aria-label="pi0.5 success on held-out RoboCasa fixtures: 0.3% without fine-tuning; fine-tuned on MimicGen demos on our assets, 15.8%, 26.5% and 45.4% with 10, 30 and 100 generated assets per task (23, 68 and 186 qualified); on Articraft, 11.3% with up to 10 qualified assets per task (40), 10.8% with all qualified assets (52); RoboCasa training fixtures 63.4%.">
+        <div class="ch-h"><h4>Held-out RoboCasa kitchen fixtures (56)</h4><details class="xi"><summary aria-label="About this chart"><span aria-hidden="true">i</span></summary><div class="xi-p"><p>&pi;0.5 fine-tuned on MimicGen demos on each asset set; the fine-tuning steps scale with the data, one run per point. Bars: 95% intervals over test fixtures. Dotted: RoboCasa's own fixtures (in-distribution reference).</p></div></details></div>
+        <div class="legend" aria-hidden="true"><span><svg viewBox="0 0 16 16"><circle class="ours" cx="8" cy="8" r="5"/></svg>Ours (generated assets)</span><span><svg viewBox="0 0 16 16"><path class="arth" d="M8 2.5 13.2 12.5H2.8Z"/></svg>Articraft (existing library)</span><span><svg viewBox="0 0 16 16"><line class="ref" x1="1" y1="8" x2="15" y2="8"/></svg>RoboCasa native fixtures (in-distribution)</span><span><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" style="fill:var(--muted)"/></svg>No fine-tuning</span></div>
+        <svg class="chart" viewBox="0 0 420 372" role="img" aria-labelledby="vl-t" xmlns="http://www.w3.org/2000/svg">
+<title id="vl-t">pi0.5 success on 56 held-out RoboCasa fixtures versus number of qualified training assets</title>
+<line class="grid" x1="54" y1="310.0" x2="406" y2="310.0"/>
+<text class="tick" x="46" y="314.5" text-anchor="end">0</text>
+<line class="grid" x1="54" y1="268.0" x2="406" y2="268.0"/>
+<text class="tick" x="46" y="272.5" text-anchor="end">10</text>
+<line class="grid" x1="54" y1="226.0" x2="406" y2="226.0"/>
+<text class="tick" x="46" y="230.5" text-anchor="end">20</text>
+<line class="grid" x1="54" y1="184.0" x2="406" y2="184.0"/>
+<text class="tick" x="46" y="188.5" text-anchor="end">30</text>
+<line class="grid" x1="54" y1="142.0" x2="406" y2="142.0"/>
+<text class="tick" x="46" y="146.5" text-anchor="end">40</text>
+<line class="grid" x1="54" y1="100.0" x2="406" y2="100.0"/>
+<text class="tick" x="46" y="104.5" text-anchor="end">50</text>
+<line class="grid" x1="54" y1="58.0" x2="406" y2="58.0"/>
+<text class="tick" x="46" y="62.5" text-anchor="end">60</text>
+<line class="grid" x1="54" y1="16.0" x2="406" y2="16.0"/>
+<text class="tick" x="46" y="20.5" text-anchor="end">70</text>
+<line class="axis" x1="54" y1="310" x2="406" y2="310"/>
+<line class="axis" x1="70.0" y1="310" x2="70.0" y2="315"/>
+<text class="tick" x="70.0" y="332" text-anchor="middle">none</text>
+<line class="axis" x1="154.4" y1="310" x2="154.4" y2="315"/>
+<text class="tick" x="154.4" y="332" text-anchor="middle">25</text>
+<line class="axis" x1="231.1" y1="310" x2="231.1" y2="315"/>
+<text class="tick" x="231.1" y="332" text-anchor="middle">50</text>
+<line class="axis" x1="307.9" y1="310" x2="307.9" y2="315"/>
+<text class="tick" x="307.9" y="332" text-anchor="middle">100</text>
+<line class="axis" x1="384.6" y1="310" x2="384.6" y2="315"/>
+<text class="tick" x="384.6" y="332" text-anchor="middle">200</text>
+<text class="axt" x="230" y="364" text-anchor="middle">Qualified training assets (log scale)</text>
+<text class="axt" transform="translate(16,163) rotate(-90)" text-anchor="middle">Success rate (%)</text>
+<g class="pt ref" tabindex="0" data-y="43.7" data-x0="54" data-x1="406"><title>RoboCasa's own training fixtures (in-distribution reference)
+Test: 56 held-out RoboCasa fixtures, 8 tasks
+Success: 63.4% [59.0, 67.5] (95% CI over test fixtures)</title><line class="ref" x1="54" y1="43.7" x2="406" y2="43.7"/></g>
+<text class="lab lab-ref" x="404.0" y="60.7" text-anchor="end">RoboCasa native</text>
+<polyline class="line art dash" style="stroke:var(--c-art);stroke-width:1.6" points="206.4,262.5 235.5,264.6"/>
+<g class="pt art" tabindex="0" data-x="206.4" data-y="262.5"><title>Articraft (existing library): up to 10 qualified assets per task
 40 qualified assets, on 5 of 8 tasks
 MimicGen demos on Articraft assets
 Training: 18,000 steps (scaled to the data), one run
 Success: 11.3% [9.4, 13.1] (95% CI over test fixtures)
-Ours (10 per task) minus Articraft: +4.6 points [+2.1, +7.2], paired</title><line class="eb art" x1="149.4" y1="218.3" x2="149.4" y2="205.8"/><line class="eb art" x1="145.4" y1="218.3" x2="153.4" y2="218.3"/><line class="eb art" x1="145.4" y1="205.8" x2="153.4" y2="205.8"/><circle class="ring" cx="149.4" cy="211.9" r="10"/><rect class="mk-fill" x="143.8" y="206.3" width="11.2" height="11.2" rx="1"/></g>
-<text class="lab vl-v" x="140.4" y="216.4" text-anchor="end">11.3</text>
-<g class="pt art" tabindex="0" data-x="168.2" data-y="213.6"><title>Articraft (existing library): all qualified assets
+Ours (10 per task) minus Articraft: +4.6 points [+2.1, +7.2], paired</title><line class="eb art" x1="206.4" y1="270.5" x2="206.4" y2="255.0"/><line class="eb art" x1="202.4" y1="270.5" x2="210.4" y2="270.5"/><line class="eb art" x1="202.4" y1="255.0" x2="210.4" y2="255.0"/><circle class="ring" cx="206.4" cy="262.5" r="11"/><path class="mk-hollow" d="M206.4,255.5 L213.0,267.4 L199.8,267.4 Z"/></g>
+<g class="pt art" tabindex="0" data-x="235.5" data-y="264.6"><title>Articraft (existing library): all qualified assets
 52 qualified assets, on 5 of 8 tasks
 MimicGen demos on Articraft assets
 Training: 22,000 steps (scaled to the data), one run
-Success: 10.8% [8.0, 13.5] (95% CI over test fixtures)</title><line class="eb art" x1="168.2" y1="223.0" x2="168.2" y2="204.5"/><line class="eb art" x1="164.2" y1="223.0" x2="172.2" y2="223.0"/><line class="eb art" x1="164.2" y1="204.5" x2="172.2" y2="204.5"/><circle class="ring" cx="168.2" cy="213.6" r="10"/><rect class="mk-fill" x="162.6" y="208.0" width="11.2" height="11.2" rx="1"/></g>
-<text class="lab vl-v" x="177.2" y="218.1" text-anchor="start">10.8</text>
-<text class="lab" x="177.2" y="232.6" text-anchor="start">Articraft</text>
-<g class="pt z" tabindex="0" data-x="56.0" data-y="249.0"><title>pi0.5 without fine-tuning
-Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="56.0" cy="249.0" r="9"/><rect class="mk-fill" x="50.4" y="243.4" width="11.2" height="11.2" rx="1"/></g>
-<text class="lab vl-v" x="56.0" y="238.0" text-anchor="middle">0.3</text>
+Success: 10.8% [8.0, 13.5] (95% CI over test fixtures)</title><line class="eb art" x1="235.5" y1="276.4" x2="235.5" y2="253.3"/><line class="eb art" x1="231.5" y1="276.4" x2="239.5" y2="276.4"/><line class="eb art" x1="231.5" y1="253.3" x2="239.5" y2="253.3"/><circle class="ring" cx="235.5" cy="264.6" r="11"/><path class="mk-hollow" d="M235.5,257.6 L242.1,269.5 L228.9,269.5 Z"/></g>
+<text class="lab" x="247.5" y="269.6" text-anchor="start">Articraft</text>
+<polyline class="line ours" points="145.1,243.6 265.2,198.7 376.6,119.3"/>
+<g class="pt ours" tabindex="0" data-x="145.1" data-y="243.6"><title>Ours: 10 generated assets per task (23 qualify)
+MimicGen demos on our assets only
+Training: 9,000 steps (scaled to the data), one run
+Test: 56 held-out RoboCasa fixtures, 8 tasks
+Success: 15.8% [12.9, 18.6] (95% CI over test fixtures)</title><line class="eb ours" x1="145.1" y1="255.8" x2="145.1" y2="231.9"/><line class="eb ours" x1="141.1" y1="255.8" x2="149.1" y2="255.8"/><line class="eb ours" x1="141.1" y1="231.9" x2="149.1" y2="231.9"/><circle class="ring" cx="145.1" cy="243.6" r="11"/><circle class="mk-ours" cx="145.1" cy="243.6" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="265.2" data-y="198.7"><title>Ours: 30 generated assets per task (68 qualify)
+MimicGen demos on our assets only
+Training: 30,000 steps (scaled to the data), one run
+Test: 56 held-out RoboCasa fixtures, 8 tasks
+Success: 26.5% [21.6, 31.6] (95% CI over test fixtures)</title><line class="eb ours" x1="265.2" y1="219.3" x2="265.2" y2="177.3"/><line class="eb ours" x1="261.2" y1="219.3" x2="269.2" y2="219.3"/><line class="eb ours" x1="261.2" y1="177.3" x2="269.2" y2="177.3"/><circle class="ring" cx="265.2" cy="198.7" r="11"/><circle class="mk-ours" cx="265.2" cy="198.7" r="5.5"/></g>
+<g class="pt ours" tabindex="0" data-x="376.6" data-y="119.3"><title>Ours: 100 generated assets per task (186 qualify)
+MimicGen demos on our assets only
+Training: 71,000 steps (scaled to the data), one run
+Test: 56 held-out RoboCasa fixtures, 8 tasks
+Success: 45.4% [40.9, 50.2] (95% CI over test fixtures)</title><line class="eb ours" x1="376.6" y1="138.2" x2="376.6" y2="99.2"/><line class="eb ours" x1="372.6" y1="138.2" x2="380.6" y2="138.2"/><line class="eb ours" x1="372.6" y1="99.2" x2="380.6" y2="99.2"/><circle class="ring" cx="376.6" cy="119.3" r="11"/><circle class="mk-ours" cx="376.6" cy="119.3" r="5.5"/></g>
+<text class="lab lab-b" x="376.6" y="89.2" text-anchor="middle">Ours</text>
+<g class="pt z" tabindex="0" data-x="70.0" data-y="308.7"><title>pi0.5 without fine-tuning
+Test: 56 held-out RoboCasa fixtures, 8 tasks
+Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="70.0" cy="308.7" r="9"/><rect class="mk-fill" x="64.4" y="303.1" width="11.2" height="11.2" rx="1"/></g>
 </svg>
       </figure>
+      <p class="cap vcap"><b>Fine-tuning steps scale with the training data.</b> One run per point (bars: 95% intervals over test fixtures); every point is in the table.</p>
 <!-- /gen:vla -->
     </div>
   </div>
@@ -2117,8 +2151,29 @@ Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="56.0" cy="249.0" r="9"/
     <div class="form2">
       <div class="frow rv">
         <h3 class="pol-h">Point-cloud policy</h3>
-        <div class="rgrid" id="rollgrid"></div>
-        <p class="cap">Trained on 10,000 generated assets; percentages are the share of the joint range opened.</p>
+        <div class="v4clips">
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-pc-train"><video data-auto muted loop playsinline preload="none" poster="assets/video/roll/train_microwave.jpg" aria-label="Simulated training data: the gripper grasps the door of one of our generated microwaves and pulls it open along its true joint motion."><source src="assets/video/roll/train_microwave.mp4" type="video/mp4"></video><span class="v4b v4-t">Training data</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-pc-train" role="tooltip"><ul><li><b>Data</b> The gripper grasps the door of one of our generated microwaves, from the training pool, and pulls it along its true joint motion. Grasps that open a joint like this in simulation become the policy's grasp labels; flow labels follow from the joint's kinematics.</li><li><b>Setup</b> MuJoCo, floating parallel-jaw gripper; replayed from the recorded simulation.</li></ul></div>
+          <p class="v4cap"><b>Simulated training data</b><span>Grasp on our generated asset</span></p>
+        </div>
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-pc-microwave"><video data-auto muted loop playsinline preload="none" poster="assets/video/roll/microwave.jpg" aria-label="Policy episode on a held-out RoboCasa microwave: the door opens to 92% of its range."><source src="assets/video/roll/microwave.mp4" type="video/mp4"></video><span class="v4b v4-ok">&#x2713; Opened 92%</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-pc-microwave" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa microwave, made by artists and held out from training.</li><li><b>Policy</b> Point-cloud policy trained on 10,000 generated assets.</li><li><b>Result</b> 92% of the joint range opened.</li><li><b>Setup</b> MuJoCo, floating parallel-jaw gripper; replayed from the recorded simulation.</li></ul></div>
+          <p class="v4cap"><b>Microwave</b><span>Held-out RoboCasa fixture</span></p>
+        </div>
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-pc-oven_door"><video data-auto muted loop playsinline preload="none" poster="assets/video/roll/oven_door.jpg" aria-label="Policy episode on a held-out RoboCasa oven: the door opens to 96% of its range."><source src="assets/video/roll/oven_door.mp4" type="video/mp4"></video><span class="v4b v4-ok">&#x2713; Opened 96%</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-pc-oven_door" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa oven, made by artists and held out from training.</li><li><b>Policy</b> Point-cloud policy trained on 10,000 generated assets.</li><li><b>Result</b> 96% of the joint range opened.</li><li><b>Setup</b> MuJoCo, floating parallel-jaw gripper; replayed from the recorded simulation.</li></ul></div>
+          <p class="v4cap"><b>Oven door</b><span>Held-out RoboCasa fixture</span></p>
+        </div>
+        <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-pc-oven_rack"><video data-auto muted loop playsinline preload="none" poster="assets/video/roll/oven_rack.jpg" aria-label="Policy episode on a held-out RoboCasa oven: the rack slides out to 94% of its range."><source src="assets/video/roll/oven_rack.mp4" type="video/mp4"></video><span class="v4b v4-ok">&#x2713; Opened 94%</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-pc-oven_rack" role="tooltip"><ul><li><b>Test</b> Pull out the rack of a RoboCasa oven, made by artists and held out from training.</li><li><b>Policy</b> Point-cloud policy trained on 10,000 generated assets.</li><li><b>Result</b> 94% of the joint range opened.</li><li><b>Setup</b> MuJoCo, floating parallel-jaw gripper; replayed from the recorded simulation.</li></ul></div>
+          <p class="v4cap"><b>Oven rack</b><span>Held-out RoboCasa fixture</span></p>
+        </div>
+        <p class="cap v4note">Tests: held-out RoboCasa fixtures; policy trained on 10,000 generated assets.</p>
+        </div>
       </div>
       <div class="frow rv">
         <h3 class="pol-h">VLA (&pi;0.5)</h3>
@@ -3055,8 +3110,7 @@ requestAnimationFrame(tick);
 })();
 
 // ------------------------------------------------------------ rollouts
-document.getElementById("rollgrid").innerHTML = ROLL.map(([k, n, ok, r]) =>
-  `<figure class="vcard">${vid(V + "roll/" + k + ".mp4", V + "roll/" + k + ".jpg", "Policy episode: " + n + ", " + r)}<span class="chip tl">${n}</span><span class="chip bl"><i class="${ok ? "ok" : "no"}"></i>${r}</span></figure>`).join("");
+// 12-09: the point-cloud rollouts are static cards (training data first, as the VLA row); ROLL is kept as the clip list
 document.querySelectorAll("video[data-auto]").forEach(arm);
 
 // ------------------------------------------------------------ real-robot player
@@ -3199,7 +3253,11 @@ function drawLines(scope) {
     p.style.setProperty("--len", n); void p.getBoundingClientRect(); p.classList.add("draw");
   });
 }
-onView(document.querySelector(".cwrap"), still => { if (!still) drawLines(document.querySelector(".cwrap .chartbox:not([hidden])")); });
+onView(document.querySelector(".pol2") || document.querySelector(".cwrap"), still => {   // 12-09: .cwrap is display:contents in .pol2 (no box to observe)
+  if (still) return;
+  drawLines(document.querySelector(".cwrap .chartbox:not([hidden])"));
+  const vb = document.querySelector(".chartbox.vbox"); if (vb) drawLines(vb);
+});
 document.querySelectorAll(".ctabs").forEach(seg => seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
   const w = seg.closest(".cwrap");
   w.querySelectorAll(".chartbox[data-c]").forEach(fg => { fg.hidden = fg.dataset.c !== b.dataset.c; });
