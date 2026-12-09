@@ -207,7 +207,7 @@ svg.chart line.ref, .legend line.ref { stroke: var(--muted); stroke-width: 1.8; 
 svg.chart .lab-ref { fill: var(--muted); }
 svg.chart .pt { cursor: default; }
 svg.chart .pt:hover .mk-ours, svg.chart .pt:hover .mk-hollow, svg.chart .pt:hover .mk-fill { stroke-width: 3.2; }
-.js svg.chart .line.ours.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: drawl 1.5s ease-out forwards; }
+.js svg.chart .line.ours.draw, .js svg.chart .line.art.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: drawl 1.5s ease-out forwards; }
 @keyframes drawl { to { stroke-dashoffset: 0; } }
 @media (max-width: 800px) { .charts { grid-template-columns: 1fr; } }
 
@@ -2097,7 +2097,7 @@ Training: 156,300 steps at every point</title><line class="eb ours" x1="390.0" y
 Test: 56 held-out RoboCasa fixtures, 8 tasks
 Success: 63.4% [59.0, 67.5] (95% CI over test fixtures)</title><line class="ref" x1="54" y1="43.7" x2="406" y2="43.7"/></g>
 <text class="lab lab-ref" x="404.0" y="60.7" text-anchor="end">RoboCasa native</text>
-<polyline class="line art dash" style="stroke:var(--c-art);stroke-width:1.6" points="206.4,262.5 235.5,264.6"/>
+<polyline class="line art" style="stroke:var(--c-art);stroke-width:2.2" points="70.0,308.7 206.4,262.5 235.5,264.6"/>
 <g class="pt art" tabindex="0" data-x="206.4" data-y="262.5"><title>Articraft (existing library): up to 10 qualified assets per task
 40 qualified assets, on 5 of 8 tasks
 MimicGen demos on Articraft assets
@@ -2110,7 +2110,7 @@ MimicGen demos on Articraft assets
 Training: 22,000 steps (scaled to the data), one run
 Success: 10.8% [8.0, 13.5] (95% CI over test fixtures)</title><line class="eb art" x1="235.5" y1="276.4" x2="235.5" y2="253.3"/><line class="eb art" x1="231.5" y1="276.4" x2="239.5" y2="276.4"/><line class="eb art" x1="231.5" y1="253.3" x2="239.5" y2="253.3"/><circle class="ring" cx="235.5" cy="264.6" r="11"/><path class="mk-hollow" d="M235.5,257.6 L242.1,269.5 L228.9,269.5 Z"/></g>
 <text class="lab" x="247.5" y="269.6" text-anchor="start">Articraft</text>
-<polyline class="line ours" points="145.1,243.6 265.2,198.7 376.6,119.3"/>
+<polyline class="line ours" points="70.0,308.7 145.1,243.6 265.2,198.7 376.6,119.3"/>
 <g class="pt ours" tabindex="0" data-x="145.1" data-y="243.6"><title>Ours: 10 generated assets per task (23 qualify)
 MimicGen demos on our assets only
 Training: 9,000 steps (scaled to the data), one run
@@ -2184,6 +2184,11 @@ Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="70.0" cy="308.7" r="9"/
           <p class="v4cap"><b>Synthesized training data</b><span>MimicGen demo on our generated asset</span></p>
         </div>
         <div class="fitem v4c">
+          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-ours100"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_ours100.jpg" aria-label="pi0.5 fine-tuned on 100 of our generated assets per task, from the same start, pulls the held-out toaster oven's door open." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_ours100.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-ok">&#x2713; Success</span><span class="info" aria-hidden="true">i</span></figure>
+          <div class="fpanel" id="fp-v4-ours100" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on 100 of our generated assets per task: 186 qualified, 22 of them toaster ovens.</li><li><b>Result</b> Door open after 8.4 s.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
+          <p class="v4cap"><b>Ours, 100 per task</b><span>186 qualified assets</span></p>
+        </div>
+        <div class="fitem v4c">
           <figure class="vcard" tabindex="0" aria-describedby="fp-v4-ours10"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_ours10.jpg" aria-label="pi0.5 fine-tuned on 10 of our generated assets per task reaches toward a held-out toaster oven but does not open its door." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_ours10.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-no">&#x2717; Failed</span><span class="info" aria-hidden="true">i</span></figure>
           <div class="fpanel" id="fp-v4-ours10" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on 10 of our generated assets per task: 23 qualified over 8 tasks, 3 of them toaster ovens.</li><li><b>Result</b> No success within the 22.5 s limit; the clip stops 4 s after the 100-per-task policy succeeds.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
           <p class="v4cap"><b>Ours, 10 per task</b><span>23 qualified assets</span></p>
@@ -2192,11 +2197,6 @@ Success: 0.3% [0.0, 0.9]</title><circle class="ring" cx="70.0" cy="308.7" r="9"/
           <figure class="vcard" tabindex="0" aria-describedby="fp-v4-art10"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_art10.jpg" aria-label="pi0.5 fine-tuned on Articraft assets, from the same start, does not open the held-out toaster oven either." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_art10.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-no">&#x2717; Failed</span><span class="info" aria-hidden="true">i</span></figure>
           <div class="fpanel" id="fp-v4-art10" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on Articraft assets, up to 10 qualified per task: 40 over 5 of 8 tasks, 7 of them toaster ovens.</li><li><b>Result</b> No success within the 22.5 s limit.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
           <p class="v4cap"><b>Articraft</b><span>40 qualified assets</span></p>
-        </div>
-        <div class="fitem v4c">
-          <figure class="vcard" tabindex="0" aria-describedby="fp-v4-ours100"><video class="v4sync" muted playsinline preload="none" poster="assets/v2/video/pi05_cmp/pi05_tst_ours100.jpg" aria-label="pi0.5 fine-tuned on 100 of our generated assets per task, from the same start, pulls the held-out toaster oven's door open." data-px="256"><source src="assets/v2/video/pi05_cmp/pi05_tst_ours100.mp4" type="video/mp4"></video><span class="chip tl v4s" title="Played at 1.5x speed">&times;1.5</span><span class="v4b v4-ok">&#x2713; Success</span><span class="info" aria-hidden="true">i</span></figure>
-          <div class="fpanel" id="fp-v4-ours100" role="tooltip"><ul><li><b>Test</b> Open the door of a RoboCasa toaster oven made by artists and held out from training; first of 50 test episodes, identical start for all three policies.</li><li><b>Training</b> &pi;0.5 fine-tuned on MimicGen demos on 100 of our generated assets per task: 186 qualified, 22 of them toaster ovens.</li><li><b>Result</b> Door open after 8.4 s.</li><li><b>Setup</b> RoboCasa kitchen in MuJoCo, Franka Panda arm on a mobile base.</li></ul></div>
-          <p class="v4cap"><b>Ours, 100 per task</b><span>186 qualified assets</span></p>
         </div>
         <p class="cap v4note">Tests: one held-out toaster oven, same start for all three.</p>
         </div>
@@ -3248,7 +3248,7 @@ onView(document.querySelector(".stats"), still => {
   });
 });
 function drawLines(scope) {
-  scope.querySelectorAll("svg.chart polyline.line.ours:not(.dash)").forEach(p => {
+  scope.querySelectorAll("svg.chart polyline.line.ours:not(.dash), svg.chart polyline.line.art:not(.dash)").forEach(p => {
     p.classList.remove("draw"); const n = Math.ceil(p.getTotalLength()); if (!n) return;
     p.style.setProperty("--len", n); void p.getBoundingClientRect(); p.classList.add("draw");
   });
