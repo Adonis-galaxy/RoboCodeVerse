@@ -336,6 +336,17 @@ svg.chart.mini .pt.art, svg.chart.mini .pt.pn, svg.chart.mini .lab { transition-
 @media (max-width: 940px) { .minichart { max-width: 520px; } }
 @media (max-width: 480px) { .hero .wrap { padding-block: 24px 36px; gap: 26px; } .hero .sub { font-size: 16.5px; margin-top: 10px; } .authors { margin-top: 14px; font-size: 15px; line-height: 1.55; } .affil { margin-top: 6px; font-size: 13px; line-height: 1.5; } .notes { font-size: 13px; } .links { margin-top: 14px; gap: 8px; } .btn { height: 36px; padding: 0 11px; gap: 6px; font-size: 14px; } .btn .tag { font-size: 10px; } .minichart { margin-top: 12px; } .minichart .mini-h { font-size: 13.5px; } }
 @media (max-width: 380px) { .hero .wrap { padding-top: 12px; } .hero .links { margin-top: 10px; } .minichart { margin-top: 8px; } }   /* 360x780: the whole first-view chart above the fold */
+/* institution logos under the hero: original colours in light mode, white marks (as in the video) in dark mode;
+   equal heights, Google DeepMind 1.22x (the video's logo row) */
+.orgs { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 36px max(20px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 48px; }
+.orgs img { display: block; height: 26px; width: auto; }
+.orgs img.gdm { height: 32px; }
+.orgs .lw { display: none; opacity: 0.9; }
+:root[data-theme="dark"] .orgs .lc { display: none; }
+:root[data-theme="dark"] .orgs .lw { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orgs .lc { display: none; } :root:not([data-theme="light"]) .orgs .lw { display: block; } }
+@media (max-width: 940px) { .orgs { gap: 16px 34px; padding-bottom: 32px; } .orgs img { height: 22px; } .orgs img.gdm { height: 27px; } }
+@media (max-width: 480px) { .orgs { gap: 14px 24px; padding-bottom: 28px; } .orgs img { height: 18px; } .orgs img.gdm { height: 22px; } }
 /* "Why a simulator": native 100 % stacked bar (gen:gates); neutral = also caught elsewhere, accent = simulator only */
 .gates { margin: 0; display: grid; gap: 10px; max-width: 760px; }
 .gates { --g1: #8a90ab; --g2: var(--acc); }
@@ -1511,10 +1522,17 @@ Training: 156,300 steps at every point</title><circle class="ring" cx="420.0" cy
         <a class="btn" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg>Video</a>
         <a class="btn" href="https://github.com/Adonis-galaxy/RoboCodeVerse" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>Code <span class="tag">GitHub</span></a>
         <a class="btn" href="https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 8 2l6 3v6l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>Assets <span class="tag">Hugging Face</span></a>
-        <a class="btn" href="https://huggingface.co/RoboCodeVerse/RoboCodeVerse-policy" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/><path d="M6.5 6.5h3v3h-3zM6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2"/></svg>Checkpoints <span class="tag">Hugging Face</span></a>
         <a class="btn" href="#bibtex"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3zM6 6h4M6 9h4"/></svg>BibTeX</a>
       </div>
     </div>
+  </div>
+  <div class="orgs" role="list" aria-label="Affiliations">
+    <span role="listitem"><img class="lc" src="assets/logos/yale_color.png" width="194" height="84" alt="Yale University" loading="lazy"><img class="lw" src="assets/logos/yale_white.png" width="194" height="84" alt="Yale University" loading="lazy"></span>
+    <span role="listitem"><img class="lc" src="assets/logos/usc_color.png" width="495" height="84" alt="University of Southern California" loading="lazy"><img class="lw" src="assets/logos/usc_white.png" width="495" height="84" alt="University of Southern California" loading="lazy"></span>
+    <span role="listitem"><img class="lc gdm" src="assets/logos/gdm_color.png" width="628" height="102" alt="Google DeepMind" loading="lazy"><img class="lw gdm" src="assets/logos/gdm_white.png" width="628" height="102" alt="Google DeepMind" loading="lazy"></span>
+    <span role="listitem"><img class="lc" src="assets/logos/nvidia_color.png" width="455" height="84" alt="NVIDIA" loading="lazy"><img class="lw" src="assets/logos/nvidia_white.png" width="455" height="84" alt="NVIDIA" loading="lazy"></span>
+    <span role="listitem"><img class="lc" src="assets/logos/meta_color.png" width="417" height="84" alt="Meta Reality Labs" loading="lazy"><img class="lw" src="assets/logos/meta_white.png" width="417" height="84" alt="Meta Reality Labs" loading="lazy"></span>
+    <span role="listitem"><img class="lc" src="assets/logos/a2077_color.png" width="228" height="84" alt="2077AI" loading="lazy"><img class="lw" src="assets/logos/a2077_white.png" width="228" height="84" alt="2077AI" loading="lazy"></span>
   </div>
 </header>
 
