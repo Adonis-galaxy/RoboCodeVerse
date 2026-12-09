@@ -5,12 +5,12 @@
 
 Ziyao Zeng<sup>1,\*,†</sup>, Xinlei Yu<sup>2,\*</sup>, Yipeng Gao<sup>2,\*</sup>, Zeqing Wang<sup>2</sup>, Xiatao Sun<sup>1</sup>,
 Hao Wang<sup>3</sup>, Shenyuan Gao<sup>4</sup>, Ziyu Guo<sup>3</sup>, Yuan Tian<sup>5</sup>, Zihan Wang<sup>6</sup>,
-Fengyu Yang<sup>1</sup>, Renrui Zhang<sup>7</sup>, Yunhao Ge<sup>2</sup>, Heather Culbertson<sup>2</sup>, Daniel Rakita<sup>1</sup>
+Fengyu Yang<sup>1</sup>, Renrui Zhang<sup>7</sup>, Yunhao Ge<sup>2</sup>, Heather Culbertson<sup>2,‡</sup>, Daniel Rakita<sup>1,‡</sup>
 
 <sup>1</sup>Yale University &nbsp; <sup>2</sup>University of Southern California &nbsp; <sup>3</sup>Google DeepMind &nbsp; <sup>4</sup>NVIDIA &nbsp;
 <sup>5</sup>Meta Reality Labs &nbsp; <sup>6</sup>2077AI &nbsp; <sup>7</sup>Independent Researcher
 
-<sup>\*</sup>Equal contribution &nbsp; <sup>†</sup>Project lead
+<sup>\*</sup>Equal contribution &nbsp; <sup>†</sup>Project lead &nbsp; <sup>‡</sup>Equal advising
 
 <p align="center">
   <img src="media/teaser.jpg" width="100%" alt="RoboCodeVerse: (a) generated assets manipulated in simulation, (b) simulator feedback turns a blocked oven door into a verified asset, (c) policy success grows with more generated assets">
