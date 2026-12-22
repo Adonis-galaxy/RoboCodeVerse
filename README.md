@@ -13,6 +13,20 @@ Fengyu Yang<sup>1</sup>, Renrui Zhang<sup>7</sup>, Yunhao Ge<sup>2</sup>, Heathe
 <sup>\*</sup>Equal contribution &nbsp; <sup>†</sup>Project lead &nbsp; <sup>‡</sup>Equal advising
 
 <p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/yale_white.png"><img src="docs/assets/logos/yale_color.png" height="24" alt="Yale University"></picture>
+  &nbsp;&nbsp;&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/usc_white.png"><img src="docs/assets/logos/usc_color.png" height="24" alt="University of Southern California"></picture>
+  &nbsp;&nbsp;&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/gdm_white.png"><img src="docs/assets/logos/gdm_color.png" height="30" alt="Google DeepMind"></picture>
+  &nbsp;&nbsp;&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/nvidia_white.png"><img src="docs/assets/logos/nvidia_color.png" height="24" alt="NVIDIA"></picture>
+  &nbsp;&nbsp;&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/meta_white.png"><img src="docs/assets/logos/meta_color.png" height="24" alt="Meta Reality Labs"></picture>
+  &nbsp;&nbsp;&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/a2077_white.png"><img src="docs/assets/logos/a2077_color.png" height="24" alt="2077AI"></picture>
+</p>
+
+<p align="center">
   <img src="media/teaser.jpg" width="100%" alt="RoboCodeVerse: (a) generated assets manipulated in simulation, (b) simulator feedback turns a blocked oven door into a verified asset, (c) policy success grows with more generated assets">
 </p>
 
